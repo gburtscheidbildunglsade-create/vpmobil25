@@ -533,7 +533,7 @@
         <div id="downloadStatusAnzeige"></div>
 
         <div id="adminUploadContainer" class="admin-upload-box" style="display: none;">
-            <button type="button" id="uploadBtn" class="upload-btn" onclick="veroeffentlicheAllePlaene()">⬆️ Pläne veröffentlichen & hochladen</button>
+            <button type="button" id="uploadBtn" class="upload-btn" onclick="veroeffentlicheAllePlaene()">Pläne veröffentlichen &amp; hochladen</button>
             <span id="entwurfStatusText" class="draft-badge">Alle Pläne sind aktuell veröffentlicht.</span>
         </div>
 
@@ -838,10 +838,10 @@
         }
         box.style.display = 'block';
         if (hatUnveroeffentlichteAenderungen) {
-            statusTxt.innerText = "⚠️ Du hast unveröffentlichte Stunden-Änderungen!";
+            statusTxt.innerText = "Du hast unveröffentlichte Stunden-Änderungen!";
             statusTxt.style.color = "#d35400";
         } else {
-            statusTxt.innerText = "✔️ Alle Pläne sind aktuell veröffentlicht.";
+            statusTxt.innerText = "Alle Pläne sind aktuell veröffentlicht.";
             statusTxt.style.color = "#27ae60";
         }
     }
@@ -1332,7 +1332,7 @@
             var adminTools = '';
             if (istAdmin) {
                 adminTools = 
-                    '<span class="u-admin-icon" onclick="event.stopPropagation(); oeffneUnterrichtEdit(' + idx + ')" title="Bearbeiten">✏️</span>' +
+                    '<span class="u-admin-icon" onclick="event.stopPropagation(); oeffneUnterrichtEdit(' + idx + ')" title="Bearbeiten">Edit</span>' +
                     '<span class="u-admin-icon" style="color:#ff3b30;" onclick="event.stopPropagation(); adminLoescheUnterricht(' + idx + ')" title="Löschen">✕</span>';
             }
 
@@ -1568,7 +1568,7 @@
         var alterBtnText = btn ? btn.innerText : '';
         if (btn) {
             btn.disabled = true;
-            btn.innerText = "⏳ Wird hochgeladen...";
+            btn.innerText = "Wird hochgeladen...";
         }
 
         var zeitstempel = getAktuellenZeitstempel();
@@ -1628,7 +1628,7 @@
             localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
             hatUnveroeffentlichteAenderungen = Object.keys(draftPlaene).length > 0;
             aktualisiereAdminStatusAnzeige();
-            alert("⚠️ Fehler beim Hochladen in die Cloud! Bitte Internetverbindung prüfen und erneut auf Veröffentlichen drücken.");
+            alert("Fehler beim Hochladen in die Cloud! Bitte Internetverbindung prüfen und erneut auf Veröffentlichen drücken.");
             return;
         }
 
@@ -1647,8 +1647,8 @@
         document.getElementById('modalBoxContainer').style.display = 'block';
     }
 
-    var JSONBIN_BIN_ID = "6afb5266ffd5d16053c67bce";
-    var JSONBIN_MASTER_KEY = "$2a$10$Bqwhzn8Fb9ga6ekS1kpXJ.1bbmPlPYhNaEqx20GS62ubHRFCgmSm.";
+    var JSONBIN_BIN_ID = "6b0d92539ae09061bb8c096e";
+    var JSONBIN_MASTER_KEY = "$2a$10$HrxJ2c/H.rRYpOebDjJc0.fYPunLMjNR.6ZOqa.CjKuuw6TDmYNgy";
 
     async function ladeDatenAusCloud(manuell) {
         if (istGeradeAmSpeichern) return;
