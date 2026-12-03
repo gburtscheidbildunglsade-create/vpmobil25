@@ -274,7 +274,7 @@
             font-weight: 500;
         }
 
-        /* AUSWAHL SCREEN (EXAKT WIE VORGABE) */
+        /* AUSWAHL SCREEN */
         #auswahlScreen {
             background-color: #ffffff;
             min-height: 100vh;
@@ -379,7 +379,7 @@
             padding: 12px 16px;
             border-bottom: 1px solid #dcdce0;
             display: flex;
-            justify-content: space-between;
+            justify-content: flex-start;
             align-items: center;
             cursor: pointer;
             font-size: 15.5px;
@@ -387,27 +387,6 @@
         }
         .auswahl-list-item:active {
             background-color: #f2f2f7;
-        }
-        .auswahl-item-right {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .star-btn {
-            font-size: 18px;
-            color: #c7c7cc;
-            cursor: pointer;
-            background: none;
-            border: none;
-            padding: 0 2px;
-            line-height: 1;
-        }
-        .star-btn.favorited { color: #ffcc00; }
-        .auswahl-row-arrow {
-            color: #5c5c60;
-            font-size: 17px;
-            line-height: 1;
-            font-weight: 300;
         }
 
         /* ZUGANGSDATEN & EINSTELLUNGEN */
@@ -874,7 +853,7 @@
 </div>
 
 <!-- HAUPTMENÜ / STARTSEITE -->
-<div id="hauptmenueScreen" class="screen active">
+<div id="hauptmenueScreen" class="screen">
     <div class="home-top-header">
         <span class="home-app-title">VpMobil24</span>
         <span class="home-burger" onclick="zeigeScreen('einstellungenScreen')" title="Menü">
@@ -1249,17 +1228,9 @@
         var banner = document.getElementById('schulBannerText');
         var untertitel = document.getElementById('schulModusUntertitel');
         var einstNr = document.getElementById('einstAktiveSchuleNr');
-        var zugang = schulZugaenge[String(aktiveSchuleId)] || null;
 
         if (einstNr) einstNr.innerText = String(aktiveSchuleId);
-
-        if (zugang && zugang.eingeloggt) {
-            var rolleLabel = zugang.rolle === 'admin' ? 'ADMIN' : (zugang.rolle === 'lehrer' ? 'LEHRER' : 'SCHÜLER');
-            banner.innerText = 'Schule ' + aktiveSchuleId + (zugang.schulnr ? ' (' + zugang.schulnr + ' - ' + rolleLabel + ')' : ' (' + rolleLabel + ')');
-        } else {
-            banner.innerText = 'Schule ' + aktiveSchuleId;
-        }
-
+        if (banner) banner.innerText = 'Schule ' + aktiveSchuleId;
         if (untertitel) {
             untertitel.innerText = getModusBezeichnung(istSchueler ? 'klassen' : aktuellerModus);
         }
@@ -1286,6 +1257,9 @@
     }
 
     function abbrechenZugang() {
+        if (!istEingeloggt && zielSchuleFuerLogin === aktiveSchuleId) {
+            return;
+        }
         zeigeScreen(vorherigerScreenId || 'hauptmenueScreen');
     }
 
@@ -1298,6 +1272,7 @@
             aktualisiereStartStatusZeilen();
             erstelleFavoritenRaster();
         } else {
+            wendeZugangFuerSchuleAn(schuleId);
             oeffneZugangFuerSchule(schuleId);
         }
     }
@@ -1431,7 +1406,7 @@
         delete schulZugaenge[String(aktiveSchuleId)];
         localStorage.setItem('vpmobil24_schul_zugaenge', JSON.stringify(schulZugaenge));
         wendeZugangFuerSchuleAn(aktiveSchuleId);
-        zeigeScreen('hauptmenueScreen');
+        oeffneZugangFuerSchule(aktiveSchuleId);
     }
 
     function erstelleFavoritenRaster() {
@@ -1528,26 +1503,11 @@
                     aktiveModus === 'lehrer' ? datenLehrer : datenRaeume;
 
         liste.filter(function(i) { return i.toLowerCase().includes(term); }).forEach(function(item) {
-            var istFav = favoriten.some(function(f) { return f.name === item && f.modus === aktiveModus; });
             container.innerHTML +=
                 '<div class="auswahl-list-item" onclick="ladePlanAnsicht(\'' + item + '\', \'' + aktiveModus + '\')">' +
                     '<span>' + item + '</span>' +
-                    '<span class="auswahl-item-right">' +
-                        '<button type="button" class="star-btn ' + (istFav ? 'favorited' : '') + '" onclick="toggleFavorit(\'' + item + '\', \'' + aktiveModus + '\', event)" title="Favorit">&#9733;</button>' +
-                        '<span class="auswahl-row-arrow">&rsaquo;</span>' +
-                    '</span>' +
                 '</div>';
         });
-    }
-
-    function toggleFavorit(name, modus, event) {
-        event.stopPropagation();
-        if (istSchueler && modus !== 'klassen') return;
-        var idx = favoriten.findIndex(function(f) { return f.name === name && f.modus === modus; });
-        if (idx > -1) favoriten.splice(idx, 1);
-        else favoriten.push({ name: name, modus: modus });
-        speichereFavoritenLokal();
-        filterListe();
     }
 
     function getUhrzeitKurz() {
@@ -2316,6 +2276,12 @@
         erstelleFavoritenRaster();
         aktualisiereAdminStatusAnzeige();
         aktualisiereStartStatusZeilen();
+
+        if (!istEingeloggt) {
+            oeffneZugangFuerSchule(aktiveSchuleId);
+        } else {
+            zeigeScreen('hauptmenueScreen');
+        }
 
         ladeDatenAusCloud(false);
 
