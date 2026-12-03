@@ -1204,7 +1204,8 @@
     var lastExportToken = localStorage.getItem('vpmobil24_last_export_token') || '';
     var geseheneExportTokens = JSON.parse(localStorage.getItem('vpmobil24_seen_export_tokens') || '[]');
     var lastSearchTime = localStorage.getItem('vpmobil24_last_search_time') || '';
-    var lastDownloadTime = localStorage.getItem('vpmobil24_last_download_time') || '';
+    var sessionDownloadTime = '';
+    var sessionRotBis = 0;
 
     var userUnterrichtFilter = JSON.parse(localStorage.getItem('vpmobil24_ufilter') || '{}');
     var tempUnterrichtSelection = [];
@@ -1222,6 +1223,18 @@
     function aktualisiereSucheZeitstempel() {
         lastSearchTime = getUhrzeitKurz();
         localStorage.setItem('vpmobil24_last_search_time', lastSearchTime);
+        aktualisiereStartStatusZeilen();
+    }
+
+    function leereDownloadAnzeigeBeimVerlassen() {
+        sessionDownloadTime = '';
+        sessionRotBis = 0;
+        localStorage.removeItem('vpmobil24_last_download_time');
+        localStorage.removeItem('vpmobil24_rotanzeige_bis');
+        if (roterBannerTimeout) {
+            clearTimeout(roterBannerTimeout);
+            roterBannerTimeout = null;
+        }
         aktualisiereStartStatusZeilen();
     }
 
@@ -1321,22 +1334,27 @@
         }
     }
 
+    function formatAktualisierungsZeitAusIso(isoStr) {
+        if (!isoStr) return getUhrzeitKurz();
+        var d = new Date(isoStr);
+        if (isNaN(d.getTime())) return getUhrzeitKurz();
+        var std = ("0" + d.getHours()).slice(-2);
+        var min = ("0" + d.getMinutes()).slice(-2);
+        return std + ":" + min;
+    }
+
     function pruefeUndStarteRotanzeigeBeiExport() {
         if (!lastExportToken) return;
         if (geseheneExportTokens.indexOf(lastExportToken) === -1) {
             geseheneExportTokens.push(lastExportToken);
             localStorage.setItem('vpmobil24_seen_export_tokens', JSON.stringify(geseheneExportTokens));
-            if (!lastDownloadTime) {
-                lastDownloadTime = getUhrzeitKurz();
-                localStorage.setItem('vpmobil24_last_download_time', lastDownloadTime);
-            }
-            localStorage.setItem('vpmobil24_rotanzeige_bis', String(Date.now() + 10000));
+            sessionDownloadTime = formatAktualisierungsZeitAusIso(lastPublishedAt);
+            sessionRotBis = Date.now() + 10000;
         }
     }
 
     function istRotanzeigeAktiv() {
-        var bis = parseInt(localStorage.getItem('vpmobil24_rotanzeige_bis') || '0', 10);
-        return !!(bis && Date.now() < bis);
+        return !!(sessionRotBis && Date.now() < sessionRotBis);
     }
 
     function aktualisiereStartStatusZeilen() {
@@ -1347,13 +1365,14 @@
         var downloadHtml = '';
 
         if (istRotanzeigeAktiv()) {
-            var dlTime = lastDownloadTime || getUhrzeitKurz();
-            downloadHtml = '<div class="status-line-red">letzter Download: ' + dlTime + ' Uhr · Plan wird heruntergeladen...</div>';
+            downloadHtml = '<div class="status-line-red">Plan wird heruntergeladen...</div>';
             if (roterBannerTimeout) clearTimeout(roterBannerTimeout);
-            var verbleibend = parseInt(localStorage.getItem('vpmobil24_rotanzeige_bis') || '0', 10) - Date.now();
+            var verbleibend = sessionRotBis - Date.now();
             roterBannerTimeout = setTimeout(function() {
                 aktualisiereStartStatusZeilen();
             }, Math.max(100, verbleibend + 50));
+        } else if (sessionDownloadTime) {
+            downloadHtml = '<div>letzter Download: ' + sessionDownloadTime + ' Uhr</div>';
         }
 
         var html = '';
@@ -2147,12 +2166,13 @@
         }
 
         var zeitstempel = getAktuellenZeitstempel();
-        var dlUhrzeit = getUhrzeitKurz();
-        lastPublishedAt = new Date().toISOString();
+        var jetztIso = new Date().toISOString();
+        var aktualisiertUhrzeit = formatAktualisierungsZeitAusIso(jetztIso);
+        lastPublishedAt = jetztIso;
         localStorage.setItem('vpmobil24_last_published_at', lastPublishedAt);
 
-        lastDownloadTime = dlUhrzeit;
-        localStorage.setItem('vpmobil24_last_download_time', lastDownloadTime);
+        sessionDownloadTime = aktualisiertUhrzeit;
+        sessionRotBis = Date.now() + 10000;
 
         lastExportToken = lastPublishedAt + "_" + Math.random().toString(36).slice(2, 8);
         localStorage.setItem('vpmobil24_last_export_token', lastExportToken);
@@ -2160,7 +2180,6 @@
             geseheneExportTokens.push(lastExportToken);
             localStorage.setItem('vpmobil24_seen_export_tokens', JSON.stringify(geseheneExportTokens));
         }
-        localStorage.setItem('vpmobil24_rotanzeige_bis', String(Date.now() + 10000));
         aktualisiereStartStatusZeilen();
 
         for (var k in draftPlaene) {
@@ -2337,6 +2356,11 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+        localStorage.removeItem('vpmobil24_last_download_time');
+        localStorage.removeItem('vpmobil24_rotanzeige_bis');
+        sessionDownloadTime = '';
+        sessionRotBis = 0;
+
         var loginContainer = document.getElementById('loginFormContainer');
         if (loginContainer) {
             loginContainer.addEventListener('keydown', function(event) {
@@ -2367,8 +2391,13 @@
             if (document.visibilityState === "visible") {
                 ladeDatenAusCloud(false);
                 aktualisiereStartStatusZeilen();
+            } else {
+                leereDownloadAnzeigeBeimVerlassen();
             }
         });
+
+        window.addEventListener("pagehide", leereDownloadAnzeigeBeimVerlassen);
+        window.addEventListener("beforeunload", leereDownloadAnzeigeBeimVerlassen);
     });
 </script>
 </body>
