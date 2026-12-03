@@ -4,43 +4,59 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="VPlan25">
-    <meta name="theme-color" content="#6b9be8">
-    <title>VPlan25</title>
+    <meta name="apple-mobile-web-app-title" content="VpMobil24">
+    <meta name="theme-color" content="#3b73e8">
+    <title>VpMobil24</title>
     <style>
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        body { 
-            font-family: "Helvetica Neue", Arial, Helvetica, sans-serif; 
-            background-color: #9bb5d1; 
-            margin: 0; 
-            padding: 0; 
-            color: #000;
+        body {
+            font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+            color: #000000;
         }
-        
+
+        .screen { display: none; }
+        .screen.active { display: block; }
+
         /* OBERE WEISSE NAVIGATION */
         .ios-top-nav {
             background-color: #ffffff;
-            padding: 9px 14px;
+            padding: 10px 14px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid #b8cae0;
+            border-bottom: 1px solid #d8d8dc;
             font-size: 16px;
         }
-        .ios-link { color: #0066e6; text-decoration: none; cursor: pointer; font-weight: 400; display: inline-flex; align-items: center; gap: 6px; }
-        .ios-week-title { font-weight: 700; font-size: 15px; color: #000; text-align: center; }
+        .ios-link {
+            color: #007aff;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 400;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .ios-chevron-back {
+            font-size: 28px;
+            line-height: 1;
+            font-weight: 300;
+            color: #007aff;
+        }
+        .ios-week-title { font-weight: 700; font-size: 15px; color: #000000; text-align: center; }
 
-        /* BLAUE SUB-LEISTE */
+        /* BLAUE SUB-LEISTE IM PLAN */
         .blue-sub-bar {
-            background-color: #6b9be8;
-            padding: 7px 14px;
+            background-color: #3b73e8;
+            padding: 8px 14px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            color: #000;
+            color: #ffffff;
             font-weight: 700;
             font-size: 15px;
-            border-bottom: 1px solid #5382cf;
         }
         .sub-bar-left { display: flex; align-items: center; gap: 13px; }
         .sub-icon-btn {
@@ -57,116 +73,447 @@
             width: 22px;
             height: 22px;
             border-radius: 50%;
-            border: 1.5px solid #566882;
-            background-color: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid #ffffff;
+            background-color: rgba(255, 255, 255, 0.12);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            color: #566882;
+            color: #ffffff;
             cursor: pointer;
             padding: 0;
         }
-        .status-dot { 
-            width: 20px; 
-            height: 20px; 
-            background-color: #36d947; 
-            border-radius: 50%; 
+        .status-dot {
+            width: 20px;
+            height: 20px;
+            background-color: #34c759;
+            border-radius: 50%;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            border: 1.5px solid #2ab539;
+            border: 1.5px solid #ffffff;
             padding: 0;
         }
-
-        .screen { display: none; }
-        .screen.active { display: block; }
 
         /* HAUPTMENÜ / STARTSEITE */
-        .top-bar { background-color: #6b9be8; color: #000; text-align: center; padding: 12px; font-weight: 700; font-size: 17px; position: relative; border-bottom: 1px solid #5382cf; }
-        .menu-burger { position: absolute; right: 15px; top: 11px; cursor: pointer; font-size: 20px; color: #000; }
-        
-        #hauptmenueScreen { padding: 15px; min-height: 100vh; background-color: #f2f2f7; }
-        .school-banner { background-color: #5584cf; color: white; text-align: center; padding: 12px; border-radius: 8px; margin-bottom: 8px; font-weight: 700; }
-        
-        /* DOWNLOAD STATUS ANZEIGE AUF DER STARTSEITE */
-        #downloadStatusAnzeige {
-            text-align: center;
-            font-size: 13px;
-            margin-bottom: 16px;
+        #hauptmenueScreen {
+            background-color: #ffffff;
+            min-height: 100vh;
+            padding-bottom: 24px;
+        }
+        .home-top-header {
+            background-color: #ffffff;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border-bottom: 1px solid #e5e5ea;
+        }
+        .home-app-title {
+            font-size: 17px;
             font-weight: 700;
-            min-height: 18px;
+            color: #000000;
+        }
+        .home-burger {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            padding: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .home-blue-banner {
+            background-color: #3b73e8;
+            color: #ffffff;
+            text-align: center;
+            padding: 8px 12px 10px 12px;
+            line-height: 1.25;
+        }
+        .home-school-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        .home-mode-subtitle {
+            font-size: 13px;
+            font-weight: 400;
+            color: #ffffff;
+            margin-top: 2px;
+        }
+        .home-content {
+            padding: 14px 12px 10px 12px;
         }
 
         /* ADMIN HOCHLADEN BUTTON */
         .admin-upload-box {
-            background-color: #ffffff;
-            border: 2px solid #2ecc71;
-            border-radius: 10px;
-            padding: 14px;
-            margin-bottom: 18px;
+            background-color: #f8f9fb;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
             text-align: center;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
         }
         .upload-btn {
-            background-color: #2ecc71;
-            color: white;
+            background-color: #34c759;
+            color: #ffffff;
             border: none;
-            padding: 12px 16px;
-            border-radius: 8px;
-            font-size: 15px;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 14px;
             font-weight: 700;
             width: 100%;
             cursor: pointer;
-            box-shadow: 0 2px 4px rgba(46, 204, 113, 0.3);
         }
-        .upload-btn:active { transform: scale(0.98); }
-        .draft-badge { font-size: 12px; color: #d35400; font-weight: 700; margin-top: 8px; display: block; }
+        .draft-badge {
+            font-size: 12px;
+            color: #d35400;
+            font-weight: 700;
+            margin-top: 6px;
+            display: block;
+        }
 
-        .grid-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
-        .tile { background-color: #6b9be8; color: white; border-radius: 10px; height: 90px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; cursor: pointer; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.15); font-weight: 700; }
-        .tile-remove { position: absolute; top: 6px; right: 9px; font-size: 14px; cursor: pointer; opacity: 0.85; }
-        .tile-icon { font-size: 24px; margin-bottom: 4px; }
-        .tile-add { background-color: #34c759; color: white; }
+        .fav-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .fav-tile {
+            background-color: #d4d5d8;
+            color: #ffffff;
+            border-radius: 5px;
+            height: 92px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: pointer;
+            text-align: center;
+            padding: 8px;
+            user-select: none;
+        }
+        .fav-tile.filled {
+            background-color: #5b87e5;
+        }
+        .fav-tile.search-tile {
+            background-color: #3b73e8;
+            color: #ffffff;
+        }
+        .fav-remove-x {
+            position: absolute;
+            top: 6px;
+            right: 8px;
+            font-size: 16px;
+            line-height: 1;
+            color: #ffffff;
+            opacity: 0.9;
+            cursor: pointer;
+            padding: 2px 4px;
+        }
+        .fav-star {
+            font-size: 32px;
+            line-height: 1;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+        .fav-label {
+            font-size: 13px;
+            font-weight: 400;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+        .fav-search-icon {
+            margin-bottom: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
 
-        /* AUSWAHL SCREEN */
-        #auswahlScreen { background: white; min-height: 100vh; }
-        .search-bar-container { padding: 8px 12px; background: #f2f2f7; border-bottom: 1px solid #ddd; }
-        .search-input { width: 100%; padding: 8px 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; outline: none; background: #fff; font-family: "Helvetica Neue", Arial, Helvetica, sans-serif; }
-        .tabs-header { display: flex; background: #f2f2f7; border-bottom: 1px solid #ccc; }
-        .tab-head { flex: 1; text-align: center; padding: 12px; cursor: pointer; font-size: 14px; color: #555; }
-        .tab-head.active { background: white; font-weight: 700; color: #0066e6; border-bottom: 3px solid #0066e6; }
-        .tab-head.disabled { color: #aaa; cursor: not-allowed; background: #e5e5ea; }
-        .list-item { padding: 13px 15px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; cursor: pointer; font-size: 16px; align-items: center; }
-        .star-btn { font-size: 20px; color: #ccc; cursor: pointer; background: none; border: none; }
+        .schools-row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .school-btn {
+            border: none;
+            border-radius: 5px;
+            height: 76px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 6px;
+        }
+        .school-btn-1 { background-color: #3b73e8; }
+        .school-btn-2 { background-color: #78828c; }
+        .school-btn-3 { background-color: #d65b5b; }
+        .school-btn.active-school {
+            outline: 2px solid #000000;
+            outline-offset: -2px;
+        }
+
+        .status-footer-lines {
+            margin-top: 10px;
+            font-size: 12px;
+            line-height: 1.45;
+            color: #111111;
+            text-align: left;
+        }
+        .status-line-red {
+            color: #d92b2b;
+            font-weight: 500;
+        }
+
+        /* AUSWAHL SCREEN (EXAKT WIE VORGABE) */
+        #auswahlScreen {
+            background-color: #ffffff;
+            min-height: 100vh;
+        }
+        .auswahl-top-header {
+            background-color: #ffffff;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 12px;
+            position: relative;
+        }
+        .auswahl-back-btn {
+            background: none;
+            border: none;
+            color: #007aff;
+            font-size: 30px;
+            line-height: 1;
+            padding: 4px 8px 4px 2px;
+            cursor: pointer;
+            z-index: 2;
+        }
+        .auswahl-title {
+            position: absolute;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 700;
+            color: #000000;
+            pointer-events: none;
+        }
+        .segmented-tabs-bar {
+            background-color: #e6e6e9;
+            padding: 2px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0;
+            border-top: 1px solid #d2d2d6;
+            border-bottom: 1px solid #d2d2d6;
+        }
+        .seg-tab {
+            background-color: #e6e6e9;
+            color: #111111;
+            text-align: center;
+            padding: 7px 6px;
+            font-size: 13.5px;
+            font-weight: 400;
+            cursor: pointer;
+            border-radius: 3px;
+            position: relative;
+            user-select: none;
+        }
+        .seg-tab:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: 6px;
+            bottom: 6px;
+            width: 1px;
+            background-color: #c8c8cd;
+        }
+        .seg-tab.active {
+            background-color: #ffffff;
+            font-weight: 500;
+            color: #000000;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+        }
+        .seg-tab.active::after {
+            display: none;
+        }
+        .seg-tab.disabled {
+            color: #9a9aa0;
+            cursor: not-allowed;
+        }
+        .auswahl-search-wrap {
+            background-color: #ffffff;
+            padding: 6px 10px;
+            border-bottom: 1px solid #dcdce0;
+        }
+        .auswahl-search-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #ffffff;
+            border: 1px solid #e5e5ea;
+            border-radius: 6px;
+            padding: 5px 8px;
+        }
+        .auswahl-search-input {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            color: #000000;
+            background: transparent;
+            font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+        }
+        .auswahl-list-item {
+            background-color: #ffffff;
+            padding: 12px 16px;
+            border-bottom: 1px solid #dcdce0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-size: 15.5px;
+            color: #000000;
+        }
+        .auswahl-list-item:active {
+            background-color: #f2f2f7;
+        }
+        .auswahl-item-right {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .star-btn {
+            font-size: 18px;
+            color: #c7c7cc;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0 2px;
+            line-height: 1;
+        }
         .star-btn.favorited { color: #ffcc00; }
+        .auswahl-row-arrow {
+            color: #5c5c60;
+            font-size: 17px;
+            line-height: 1;
+            font-weight: 300;
+        }
 
-        /* SETTINGS & LOGIN */
-        .settings-container { padding: 15px; background: #f2f2f7; min-height: 100vh; }
+        /* ZUGANGSDATEN & EINSTELLUNGEN */
+        #zugangsdatenScreen, #einstellungenScreen {
+            background-color: #f2f2f7;
+            min-height: 100vh;
+        }
+        .zugang-top-nav {
+            background-color: #ffffff;
+            padding: 11px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #d8d8dc;
+        }
+        .zugang-action-link {
+            color: #007aff;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: uppercase;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+        .zugang-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #000000;
+        }
+        .zugang-body {
+            padding: 16px 14px;
+        }
+        .zugang-section-label {
+            font-size: 12.5px;
+            color: #6e6e73;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            padding-left: 4px;
+            font-weight: 500;
+        }
+        .zugang-card {
+            background-color: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+        .zugang-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 11px 14px;
+            border-bottom: 1px solid #e5e5ea;
+            min-height: 46px;
+        }
+        .zugang-row:last-child {
+            border-bottom: none;
+        }
+        .zugang-row-label {
+            width: 125px;
+            flex-shrink: 0;
+            font-size: 14.5px;
+            color: #000000;
+            line-height: 1.2;
+        }
+        .zugang-row-sub {
+            display: block;
+            font-size: 12.5px;
+            color: #6e6e73;
+            margin-top: 2px;
+        }
+        .zugang-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 15px;
+            color: #000000;
+            background: transparent;
+            font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+        }
+        .zugang-hint {
+            text-align: center;
+            font-size: 12px;
+            color: #6e6e73;
+            margin-top: 12px;
+        }
+        .settings-container { padding: 15px; }
         .settings-group { background: white; border-radius: 10px; margin-bottom: 15px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
         .settings-item { padding: 14px 15px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; font-size: 15px; cursor: pointer; }
+        .settings-item:last-child { border-bottom: none; }
         .settings-header-title { font-size: 12px; color: #666; margin-bottom: 6px; font-weight: 700; text-transform: uppercase; padding-left: 5px; }
-        .form-group { padding: 12px 15px; border-bottom: 1px solid #eee; }
-        .form-label { font-size: 12px; color: #666; margin-bottom: 4px; display: block; }
-        .form-input { width: 100%; padding: 6px 0; border: none; font-size: 16px; outline: none; background: transparent; font-family: "Helvetica Neue", Arial, Helvetica, sans-serif; }
-        .action-btn { background: #0066e6; color: white; border: none; padding: 13px; border-radius: 8px; font-weight: 700; font-size: 16px; cursor: pointer; width: 100%; font-family: "Helvetica Neue", Arial, Helvetica, sans-serif; position: relative; z-index: 999; touch-action: manipulation; }
-        .action-btn:active { opacity: 0.85; transform: scale(0.99); }
 
         /* STUNDENPLAN RASTER */
         #planScreen { background-color: #9cb6d4; min-height: 100vh; padding-bottom: 40px; }
         .plan-wrapper { padding: 8px 6px; overflow-x: auto; }
-        .schedule-table { 
-            width: auto; 
-            border-collapse: separate; 
-            border-spacing: 4px; 
-            table-layout: fixed; 
+        .schedule-table {
+            width: auto;
+            border-collapse: separate;
+            border-spacing: 4px;
+            table-layout: fixed;
             font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
         }
-        
-        /* ZEIT-SPALTE LINKS */
-        .hour-col { 
-            background-color: #f9d8a7; 
-            width: 42px; 
+
+        .hour-col {
+            background-color: #f9d8a7;
+            width: 42px;
             min-width: 42px;
             max-width: 42px;
             height: 60px;
@@ -174,15 +521,14 @@
             max-height: 60px;
             border-radius: 5px;
             padding: 3px 2px;
-            text-align: center; 
+            text-align: center;
             vertical-align: middle;
             box-shadow: 0 1px 1.5px rgba(0,0,0,0.08);
         }
         .time-top, .time-bot { font-size: 9.5px; color: #111111; display: block; line-height: 1.15; font-weight: 400; }
         .hour-num { font-size: 13px; font-weight: 700; color: #000000; display: block; margin: 2px 0; line-height: 1.15; }
 
-        /* TAGES-KOPFZEILE OBEN (EXAKT WIE STUNDENBLÖCKE) */
-        .day-header { 
+        .day-header {
             width: 62px;
             min-width: 62px;
             max-width: 62px;
@@ -214,13 +560,12 @@
         .day-date { font-size: 10.5px; font-weight: 700; color: #000; display: block; line-height: 1.15; }
         .day-export-time { font-size: 7.5px; color: #222; display: block; margin-top: 2px; line-height: 1.05; letter-spacing: -0.2px; white-space: nowrap; font-weight: 400; }
 
-        /* STUNDEN-ZELLEN & FELDER */
-        .schedule-table td.slot-cell { 
-            padding: 0; 
+        .schedule-table td.slot-cell {
+            padding: 0;
             width: 62px;
             min-width: 62px;
             max-width: 62px;
-            vertical-align: top; 
+            vertical-align: top;
             text-align: center;
         }
         .slot-stack {
@@ -229,19 +574,19 @@
             gap: 3px;
             width: 62px;
         }
-        .lesson-box { 
-            background-color: #ffffff; 
-            border-radius: 5px; 
-            padding: 3px 2px; 
-            width: 62px; 
-            height: 60px; 
-            display: flex; 
-            flex-direction: column; 
-            justify-content: center; 
-            align-items: center; 
+        .lesson-box {
+            background-color: #ffffff;
+            border-radius: 5px;
+            padding: 3px 2px;
+            width: 62px;
+            height: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
             gap: 1.5px;
             position: relative;
-            cursor: pointer; 
+            cursor: pointer;
             box-shadow: 0 1px 1.5px rgba(0,0,0,0.08);
             overflow: visible;
         }
@@ -253,32 +598,32 @@
             border: 1.5px dashed #e67e22;
             background-color: #fffaf0;
         }
-        
+
         .red-text-thin { color: #b80000 !important; font-weight: 400 !important; }
         .red-text-bold { color: #b80000 !important; font-weight: 700 !important; }
         .black-text-bold { color: #000000 !important; font-weight: 700 !important; }
 
         .lesson-line-1 { font-size: 12px; color: #000000; font-weight: 400; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.18; }
         .lesson-line-2 { font-size: 12.5px; color: #000000; font-weight: 700; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.18; }
-        .lesson-line-3 { font-size: 11.5px; color: #000000; font-weight: 400; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.18; } 
-        
-        .info-icon { 
-            position: absolute; 
-            top: -5px; 
-            right: -5px; 
-            background: #2266cc; 
-            color: #ffffff; 
+        .lesson-line-3 { font-size: 11.5px; color: #000000; font-weight: 400; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.18; }
+
+        .info-icon {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #2266cc;
+            color: #ffffff;
             border: 1.5px solid #ffffff;
-            border-radius: 50%; 
-            width: 15px; 
-            height: 15px; 
-            font-size: 9.5px; 
+            border-radius: 50%;
+            width: 15px;
+            height: 15px;
+            font-size: 9.5px;
             font-family: Georgia, "Times New Roman", serif;
             font-style: italic;
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            font-weight: 700; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
             z-index: 5;
             box-shadow: 0 1px 2px rgba(0,0,0,0.22);
         }
@@ -494,83 +839,143 @@
 </head>
 <body>
 
-<!-- LOGIN SCREEN -->
-<div id="zugangsdatenScreen" class="screen active">
-    <div class="top-bar">VPlan25 Login</div>
-    <div class="settings-container" id="loginFormContainer">
-        <div class="settings-header-title">Zugangsdaten</div>
-        <div class="settings-group">
-            <div class="form-group">
-                <span class="form-label">Schulnummer</span>
-                <input type="text" id="inputSchulnummer" class="form-input" placeholder="Schulnummer eingeben" autocomplete="username">
+<!-- ZUGANGSDATEN / LOGIN SCREEN -->
+<div id="zugangsdatenScreen" class="screen">
+    <div class="zugang-top-nav">
+        <button type="button" class="zugang-action-link" onclick="abbrechenZugang()">ABBRUCH</button>
+        <span class="zugang-title">Zugangsdaten</span>
+        <button type="button" class="zugang-action-link" onclick="speichereZugang()">SPEICHERN</button>
+    </div>
+    <div class="zugang-body" id="loginFormContainer">
+        <div class="zugang-section-label">ZUGANGSDATEN</div>
+        <div class="zugang-card">
+            <div class="zugang-row">
+                <label for="inputSchulnummer" class="zugang-row-label">
+                    Schulnummer
+                    <span class="zugang-row-sub">8-stellig</span>
+                </label>
+                <input type="text" id="inputSchulnummer" class="zugang-input" placeholder="20145862" autocomplete="username">
             </div>
-            <div class="form-group">
-                <span class="form-label">Benutzer-Rolle</span>
-                <select id="inputBenutzer" class="form-input" style="background: white;">
-                    <option value="schueler">Schüler</option>
-                    <option value="lehrer">Lehrer</option>
-                    <option value="admin">Admin</option>
+            <div class="zugang-row">
+                <label for="inputBenutzer" class="zugang-row-label">Benutzer</label>
+                <select id="inputBenutzer" class="zugang-input" style="background: transparent;">
+                    <option value="schueler">schueler</option>
+                    <option value="lehrer">lehrer</option>
+                    <option value="admin">admin</option>
                 </select>
             </div>
-            <div class="form-group">
-                <span class="form-label">Passwort</span>
-                <input type="password" id="inputPasswort" class="form-input" placeholder="Passwort eingeben" autocomplete="current-password">
+            <div class="zugang-row">
+                <label for="inputPasswort" class="zugang-row-label">Passwort</label>
+                <input type="password" id="inputPasswort" class="zugang-input" placeholder="Passwort eingeben" autocomplete="current-password">
             </div>
         </div>
-        <button type="button" id="anmeldenBtn" class="action-btn" onclick="if (typeof speichereZugang === 'function') { speichereZugang(); }">ANMELDEN</button>
+        <div class="zugang-hint">Die Zugangsdaten werden nur von der Schule mitgeteilt!</div>
     </div>
 </div>
 
-<!-- HAUPTMENÜ -->
-<div id="hauptmenueScreen" class="screen">
-    <div class="top-bar">
-        VPlan25
-        <span class="menu-burger" onclick="zeigeScreen('einstellungenScreen')">&#9776;</span>
+<!-- HAUPTMENÜ / STARTSEITE -->
+<div id="hauptmenueScreen" class="screen active">
+    <div class="home-top-header">
+        <span class="home-app-title">VpMobil24</span>
+        <span class="home-burger" onclick="zeigeScreen('einstellungenScreen')" title="Menü">
+            <svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="#3b73e8" stroke-width="1.8" stroke-linecap="round">
+                <line x1="2" y1="3" x2="20" y2="3"></line>
+                <line x1="2" y1="8" x2="20" y2="8"></line>
+                <line x1="2" y1="13" x2="20" y2="13"></line>
+            </svg>
+        </span>
     </div>
-    
-    <div style="padding-top: 5px;">
-        <div class="school-banner" id="schulBannerText">Übersicht</div>
-        <div id="downloadStatusAnzeige"></div>
 
+    <div class="home-blue-banner">
+        <div class="home-school-title" id="schulBannerText">Schule 1</div>
+        <div class="home-mode-subtitle" id="schulModusUntertitel">Lehrer</div>
+    </div>
+
+    <div class="home-content">
         <div id="adminUploadContainer" class="admin-upload-box" style="display: none;">
             <button type="button" id="uploadBtn" class="upload-btn" onclick="veroeffentlicheAllePlaene()">Pläne veröffentlichen &amp; hochladen</button>
             <span id="entwurfStatusText" class="draft-badge">Alle Pläne sind aktuell veröffentlicht.</span>
         </div>
 
-        <div class="grid-container" id="favoritenRaster"></div>
+        <div class="fav-grid" id="favoritenRaster"></div>
+
+        <div class="schools-row">
+            <button type="button" id="schoolBtn1" class="school-btn school-btn-1" onclick="waehleSchule(1)">
+                <svg width="34" height="22" viewBox="0 0 36 24" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round">
+                    <rect x="2" y="10" width="8" height="12"></rect>
+                    <rect x="26" y="10" width="8" height="12"></rect>
+                    <rect x="10" y="6" width="16" height="16"></rect>
+                    <polygon points="10,6 18,1 26,6"></polygon>
+                    <rect x="16" y="16" width="4" height="6"></rect>
+                </svg>
+                <span>Schule 1</span>
+            </button>
+            <button type="button" id="schoolBtn2" class="school-btn school-btn-2" onclick="waehleSchule(2)">
+                <svg width="34" height="22" viewBox="0 0 36 24" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round">
+                    <rect x="2" y="10" width="8" height="12"></rect>
+                    <rect x="26" y="10" width="8" height="12"></rect>
+                    <rect x="10" y="6" width="16" height="16"></rect>
+                    <polygon points="10,6 18,1 26,6"></polygon>
+                    <rect x="16" y="16" width="4" height="6"></rect>
+                </svg>
+                <span>Schule 2</span>
+            </button>
+            <button type="button" id="schoolBtn3" class="school-btn school-btn-3" onclick="waehleSchule(3)">
+                <svg width="34" height="22" viewBox="0 0 36 24" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round">
+                    <rect x="2" y="10" width="8" height="12"></rect>
+                    <rect x="26" y="10" width="8" height="12"></rect>
+                    <rect x="10" y="6" width="16" height="16"></rect>
+                    <polygon points="10,6 18,1 26,6"></polygon>
+                    <rect x="16" y="16" width="4" height="6"></rect>
+                </svg>
+                <span>Schule 3</span>
+            </button>
+        </div>
+
+        <div class="status-footer-lines" id="startStatusZeilen"></div>
     </div>
 </div>
 
 <!-- AUSWAHL SCREEN -->
 <div id="auswahlScreen" class="screen">
-    <div class="ios-top-nav">
-        <span class="ios-link" onclick="zeigeScreen('hauptmenueScreen')">&lsaquo; Start</span>
-        <span style="font-weight:700;">Auswahl</span>
-        <span style="width: 45px;"></span>
+    <div class="auswahl-top-header">
+        <button type="button" class="auswahl-back-btn" onclick="zeigeScreen('hauptmenueScreen')" title="Zurück">&lsaquo;</button>
+        <span class="auswahl-title">Auswahl</span>
+        <span style="width: 28px;"></span>
     </div>
-    <div class="search-bar-container">
-        <input type="text" id="suchFeld" class="search-input" placeholder="Suchen..." oninput="filterListe()">
+    <div class="segmented-tabs-bar">
+        <div class="seg-tab" id="tabLehrerHead" onclick="wechselTab('lehrer')">Lehrer</div>
+        <div class="seg-tab" id="tabKlassenHead" onclick="wechselTab('klassen')">Klassen</div>
+        <div class="seg-tab" id="tabRaeumeHead" onclick="wechselTab('raeume')">Räume</div>
     </div>
-    <div class="tabs-header">
-        <div class="tab-head" id="tabKlassenHead" onclick="wechselTab('klassen')">Klassen</div>
-        <div class="tab-head" id="tabLehrerHead" onclick="wechselTab('lehrer')">Lehrer</div>
-        <div class="tab-head" id="tabRaeumeHead" onclick="wechselTab('raeume')">Räume</div>
+    <div class="auswahl-search-wrap">
+        <div class="auswahl-search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9e9ea4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="10.5" cy="10.5" r="7"></circle>
+                <line x1="15.8" y1="15.8" x2="21" y2="21"></line>
+            </svg>
+            <input type="text" id="suchFeld" class="auswahl-search-input" placeholder="" oninput="filterListe()">
+        </div>
     </div>
-    <div id="auswahlListe" style="max-height: calc(100vh - 120px); overflow-y: auto;"></div>
+    <div id="auswahlListe"></div>
 </div>
 
 <!-- EINSTELLUNGEN SCREEN -->
 <div id="einstellungenScreen" class="screen">
     <div class="ios-top-nav">
-        <span class="ios-link" onclick="zeigeScreen('hauptmenueScreen')">&lsaquo; Start</span>
+        <span class="ios-link" onclick="zeigeScreen('hauptmenueScreen')"><span class="ios-chevron-back">&lsaquo;</span></span>
         <span style="font-weight:700;">Einstellungen</span>
-        <span style="width: 45px;"></span>
+        <span style="width: 28px;"></span>
     </div>
     <div class="settings-container">
-        <div class="settings-header-title">Konto</div>
+        <div class="settings-header-title">Zugang &amp; Schule</div>
         <div class="settings-group">
-            <div class="settings-item" onclick="abmelden()">
-                <span style="color:#ff3b30; font-weight:700;">Abmelden</span>
+            <div class="settings-item" onclick="oeffneZugangFuerSchule(aktiveSchuleId)">
+                <span>Zugangsdaten für Schule <span id="einstAktiveSchuleNr">1</span> bearbeiten</span>
+                <span>&rsaquo;</span>
+            </div>
+            <div class="settings-item" onclick="abmeldenAktiveSchule()">
+                <span style="color:#ff3b30; font-weight:700;">Zugang dieser Schule löschen</span>
                 <span>&rsaquo;</span>
             </div>
         </div>
@@ -583,23 +988,23 @@
         <div style="display:flex; align-items:center; gap:14px;">
             <span class="ios-link" onclick="zeigeScreen('hauptmenueScreen')">Start</span>
             <span class="ios-link" onclick="zeigeAuswahl(aktuellerModus)" title="Suchen">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2679e8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#007aff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="10.5" cy="10.5" r="6.5"></circle>
                     <line x1="15.5" y1="15.5" x2="21" y2="21"></line>
                 </svg>
             </span>
-            <span class="ios-link" onclick="wocheWechseln(-1)" style="font-size:22px; font-weight:400; color:#1f75e8;">&lsaquo;</span>
+            <span class="ios-link" onclick="wocheWechseln(-1)" style="font-size:22px; font-weight:400; color:#007aff;">&lsaquo;</span>
         </div>
         <div class="ios-week-title" id="planWocheTitel">23. Nov. - 27. Nov. 2026 (A)</div>
         <div>
-            <span class="ios-link" onclick="wocheWechseln(1)" style="font-size:22px; font-weight:400; color:#1f75e8;">&rsaquo;</span>
+            <span class="ios-link" onclick="wocheWechseln(1)" style="font-size:22px; font-weight:400; color:#007aff;">&rsaquo;</span>
         </div>
     </div>
 
     <div class="blue-sub-bar">
         <div class="sub-bar-left">
             <button type="button" class="sub-icon-btn" onclick="zeigeAuswahl('klassen')" title="Klassen">
-                <svg width="17" height="15" viewBox="0 0 17 15" fill="#4f5661">
+                <svg width="17" height="15" viewBox="0 0 17 15" fill="#ffffff">
                     <rect x="0" y="0" width="4.2" height="2.8" rx="0.4"></rect>
                     <rect x="6.4" y="0" width="4.2" height="2.8" rx="0.4"></rect>
                     <rect x="12.8" y="0" width="4.2" height="2.8" rx="0.4"></rect>
@@ -612,7 +1017,7 @@
                 </svg>
             </button>
             <button type="button" class="sub-icon-btn" onclick="zeigeAuswahl('lehrer')" title="Lehrer">
-                <svg width="18" height="15" viewBox="0 0 18 15" fill="#525863">
+                <svg width="18" height="15" viewBox="0 0 18 15" fill="#ffffff">
                     <rect x="0" y="0" width="18" height="3.2" rx="0.6"></rect>
                     <rect x="0" y="5.9" width="18" height="3.2" rx="0.6"></rect>
                     <rect x="0" y="11.8" width="18" height="3.2" rx="0.6"></rect>
@@ -620,19 +1025,19 @@
             </button>
             <span id="planObjektTitel">06/1</span>
             <button type="button" class="user-filter-icon" onclick="oeffneUnterrichtAuswahl()" title="Unterricht filtern">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5c687a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="8.5" r="3.8"></circle>
                     <path d="M5.5 19.5c0-3.2 2.9-5.5 6.5-5.5s6.5 2.3 6.5 5.5"></path>
                 </svg>
             </button>
             <button type="button" class="status-dot" onclick="oeffneUnterrichtAuswahl()" title="Unterricht auswählen">
-                <svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="#78e884" stroke-width="2.2" stroke-linecap="round">
+                <svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round">
                     <line x1="7" y1="2" x2="7" y2="12"></line>
                     <line x1="2" y1="7" x2="12" y2="7"></line>
                 </svg>
             </button>
         </div>
-        <span onclick="ladeDatenAusCloud(true)" style="cursor:pointer; font-size:18px; color:#1867d9;" title="Aktualisieren">&#8635;</span>
+        <span onclick="ladeDatenAusCloud(true)" style="cursor:pointer; font-size:18px; color:#ffffff;" title="Aktualisieren">&#8635;</span>
     </div>
 
     <div class="plan-wrapper">
@@ -688,9 +1093,8 @@
     <div class="modal-content" id="modalBoxContainer">
         <div class="modal-title" id="modalTitle">Information</div>
         <div id="modalInfoBox" class="modal-info-text" style="display:none;"></div>
-        
+
         <div id="adminBearbeitenArea" style="display:none;">
-            <!-- BLOCK 1 -->
             <div class="sub-section-title">Block 1 (Hauptzeile)</div>
             <div style="display:flex; gap:6px;">
                 <input type="text" id="editFach1" class="modal-input" placeholder="Fach">
@@ -703,7 +1107,6 @@
                 <label style="margin-left:8px;"><input type="checkbox" id="checkRedRaum1"> Rot (Raum)</label>
             </div>
 
-            <!-- BLOCK 2 -->
             <div class="sub-section-title">Block 2 (Darunter)</div>
             <div style="display:flex; gap:6px;">
                 <input type="text" id="editFach2" class="modal-input" placeholder="Fach">
@@ -716,7 +1119,6 @@
                 <label style="margin-left:8px;"><input type="checkbox" id="checkRedRaum2"> Rot (Raum)</label>
             </div>
 
-            <!-- BLOCK 3 -->
             <div class="sub-section-title">Block 3 (Darunter)</div>
             <div style="display:flex; gap:6px;">
                 <input type="text" id="editFach3" class="modal-input" placeholder="Fach">
@@ -764,32 +1166,39 @@
 <script>
     var datenKlassen = [
         "01/1", "01/2", "01/3", "01/4", "02/1", "02/2", "02/3", "02/4", "03/1", "03/2", "03/3", "03/4", "04/1", "04/2", "04/3", "04/4",
-        "05/1", "05/2", "05/3", "05/4", "05/5", "06/1", "06/2", "06/3", "06/4", "06/5", 
-        "07/1", "07/2", "07/3", "07/4", "08/1", "08/2", "08/3", "08/4", "09/1", "09/2", 
+        "05/1", "05/2", "05/3", "05/4", "05/5", "06/1", "06/2", "06/3", "06/4", "06/5",
+        "07/1", "07/2", "07/3", "07/4", "08/1", "08/2", "08/3", "08/4", "09/1", "09/2",
         "09/3", "09/4", "09/5", "10/1", "10/2", "10/3", "10/4", "11", "12", "AG", "SE", "Daz"
     ];
 
     var datenLehrer = [
-        "?", "Aam", "Aai", "Bau", "Brn", "Brs", "Brt", "Czo", "Dif", "Doe", "Fil", "Föl", "Fra", "Gen", "Ger", 
-        "Ghd", "Gig", "Gla", "Gos", "Gro", "Gut", "Hlb", "Hön", "Hzg", "Jae", "Kan", "Kas", 
-        "Kem", "Kiw", "Kle", "Kls", "Kut", "Lbe", "Ldm", "Leh", "Lkb", "Lie", "Lin", "Lip", "Lis", 
-        "Lüb", "Mai", "Mcl", "Mes", "Mik", "Mco", "Mun", "Nai", "Neu", "Nik", "Ott", "Pab", 
-        "Pap", "Pat", "Pre", "Pwl", "Red", "Reg", "Rei", "Rie", "Rml", "Rös", "Sbg", "Snd", 
+        "?", "Aam", "Aai", "Bau", "Brn", "Brs", "Brt", "Czo", "Dif", "Doe", "Fil", "Föl", "Fra", "Gen", "Ger",
+        "Ghd", "Gig", "Gla", "Gos", "Gro", "Gut", "Hlb", "Hön", "Hzg", "Jae", "Kan", "Kas",
+        "Kem", "Kiw", "Kle", "Kls", "Kut", "Lbe", "Ldm", "Leh", "Lkb", "Lie", "Lin", "Lip", "Lis",
+        "Lüb", "Mai", "Mcl", "Mes", "Mik", "Mco", "Mun", "Nai", "Neu", "Nik", "Ott", "Pab",
+        "Pap", "Pat", "Pre", "Pwl", "Red", "Reg", "Rei", "Rie", "Rml", "Rös", "Sbg", "Snd",
         "Son", "Sta", "Sub", "Tep", "Wai", "Win", "Wld", "Zan"
     ];
 
     var datenRaeume = [
-        "101", "102", "103", "104", "105", "107", "111a", "123", "124", "201", "203", "205", 
-        "206", "207", "208", "210", "211", "212", "213", "214", "215", "216", "217", "218", 
-        "219", "220", "222", "223", "224", "301", "303", "305", "306", "308", "310", "311", 
-        "312", "313", "314", "315", "316", "317", "318", "319", "320", "322", "323", "324", 
+        "101", "102", "103", "104", "105", "107", "111a", "123", "124", "201", "203", "205",
+        "206", "207", "208", "210", "211", "212", "213", "214", "215", "216", "217", "218",
+        "219", "220", "222", "223", "224", "301", "303", "305", "306", "308", "310", "311",
+        "312", "313", "314", "315", "316", "317", "318", "319", "320", "322", "323", "324",
         "401", "402", "403", "404", "Aula", "Aula1", "Aula2", "Aula3", "Mensa", "Flur", "SH", "TU 1", "TU 2"
     ];
+
+    var aktiveSchuleId = parseInt(localStorage.getItem('vpmobil24_aktive_schule') || '1', 10);
+    if ([1, 2, 3].indexOf(aktiveSchuleId) === -1) aktiveSchuleId = 1;
+
+    var schulZugaenge = JSON.parse(localStorage.getItem('vpmobil24_schul_zugaenge') || '{}');
+    var zielSchuleFuerLogin = aktiveSchuleId;
+    var vorherigerScreenId = 'hauptmenueScreen';
 
     var favoriten = JSON.parse(localStorage.getItem('vpmobil24_favoriten') || '[]');
     var aktuellerModus = 'klassen';
     var aktuellesObjekt = '';
-    var schnelleWocheOffset = 0; 
+    var schnelleWocheOffset = 0;
     var istEingeloggt = false;
     var istAdmin = false;
     var istSchueler = false;
@@ -799,14 +1208,137 @@
 
     var publishedPlaene = JSON.parse(localStorage.getItem('vpmobil24_published') || '{}');
     var draftPlaene = JSON.parse(localStorage.getItem('vpmobil24_drafts') || '{}');
-    var dayMeta = JSON.parse(localStorage.getItem('vpmobil24_daymeta') || '{}'); 
-    var klassenUnterricht = JSON.parse(localStorage.getItem('vpmobil24_unterricht') || '{}'); 
+    var dayMeta = JSON.parse(localStorage.getItem('vpmobil24_daymeta') || '{}');
+    var klassenUnterricht = JSON.parse(localStorage.getItem('vpmobil24_unterricht') || '{}');
     var lastPublishedAt = localStorage.getItem('vpmobil24_last_published_at') || '';
-    
+    var lastExportToken = localStorage.getItem('vpmobil24_last_export_token') || '';
+    var geseheneExportTokens = JSON.parse(localStorage.getItem('vpmobil24_seen_export_tokens') || '[]');
+    var lastSearchTime = localStorage.getItem('vpmobil24_last_search_time') || '';
+    var lastDownloadTime = localStorage.getItem('vpmobil24_last_download_time') || '';
+
     var userUnterrichtFilter = JSON.parse(localStorage.getItem('vpmobil24_ufilter') || '{}');
     var tempUnterrichtSelection = [];
     var hatUnveroeffentlichteAenderungen = Object.keys(draftPlaene).length > 0;
     var istGeradeAmSpeichern = false;
+    var roterBannerTimeout = null;
+
+    function getModusBezeichnung(modus) {
+        if (modus === 'lehrer') return 'Lehrer';
+        if (modus === 'raeume') return 'Räume';
+        return 'Klassen';
+    }
+
+    function wendeZugangFuerSchuleAn(schuleId) {
+        var zugang = schulZugaenge[String(schuleId)] || null;
+        if (zugang && zugang.eingeloggt) {
+            istEingeloggt = true;
+            istAdmin = zugang.rolle === 'admin';
+            istSchueler = zugang.rolle === 'schueler';
+            if (istSchueler && aktuellerModus !== 'klassen') {
+                aktuellerModus = 'klassen';
+            }
+        } else {
+            istEingeloggt = false;
+            istAdmin = false;
+            istSchueler = false;
+        }
+        aktualisiereSchulHeader();
+    }
+
+    function aktualisiereSchulHeader() {
+        var banner = document.getElementById('schulBannerText');
+        var untertitel = document.getElementById('schulModusUntertitel');
+        var einstNr = document.getElementById('einstAktiveSchuleNr');
+        var zugang = schulZugaenge[String(aktiveSchuleId)] || null;
+
+        if (einstNr) einstNr.innerText = String(aktiveSchuleId);
+
+        if (zugang && zugang.eingeloggt) {
+            var rolleLabel = zugang.rolle === 'admin' ? 'ADMIN' : (zugang.rolle === 'lehrer' ? 'LEHRER' : 'SCHÜLER');
+            banner.innerText = 'Schule ' + aktiveSchuleId + (zugang.schulnr ? ' (' + zugang.schulnr + ' - ' + rolleLabel + ')' : ' (' + rolleLabel + ')');
+        } else {
+            banner.innerText = 'Schule ' + aktiveSchuleId;
+        }
+
+        if (untertitel) {
+            untertitel.innerText = getModusBezeichnung(istSchueler ? 'klassen' : aktuellerModus);
+        }
+
+        [1, 2, 3].forEach(function(id) {
+            var btn = document.getElementById('schoolBtn' + id);
+            if (!btn) return;
+            if (id === aktiveSchuleId) btn.classList.add('active-school');
+            else btn.classList.remove('active-school');
+        });
+    }
+
+    function oeffneZugangFuerSchule(schuleId) {
+        zielSchuleFuerLogin = schuleId;
+        var aktiverScreen = document.querySelector('.screen.active');
+        if (aktiverScreen && aktiverScreen.id !== 'zugangsdatenScreen') {
+            vorherigerScreenId = aktiverScreen.id;
+        }
+        var bestehender = schulZugaenge[String(schuleId)];
+        document.getElementById('inputSchulnummer').value = bestehender ? bestehender.schulnr : '';
+        document.getElementById('inputBenutzer').value = bestehender ? bestehender.rolle : 'lehrer';
+        document.getElementById('inputPasswort').value = bestehender ? bestehender.passwort : '';
+        zeigeScreen('zugangsdatenScreen');
+    }
+
+    function abbrechenZugang() {
+        zeigeScreen(vorherigerScreenId || 'hauptmenueScreen');
+    }
+
+    function waehleSchule(schuleId) {
+        aktiveSchuleId = schuleId;
+        localStorage.setItem('vpmobil24_aktive_schule', String(aktiveSchuleId));
+        var zugang = schulZugaenge[String(schuleId)];
+        if (zugang && zugang.eingeloggt) {
+            wendeZugangFuerSchuleAn(schuleId);
+            aktualisiereStartStatusZeilen();
+            erstelleFavoritenRaster();
+        } else {
+            oeffneZugangFuerSchule(schuleId);
+        }
+    }
+
+    function pruefeUndStarteRotanzeigeBeiExport() {
+        if (!lastExportToken) return;
+        if (geseheneExportTokens.indexOf(lastExportToken) === -1) {
+            geseheneExportTokens.push(lastExportToken);
+            localStorage.setItem('vpmobil24_seen_export_tokens', JSON.stringify(geseheneExportTokens));
+            localStorage.setItem('vpmobil24_rotanzeige_bis', String(Date.now() + 10000));
+        }
+    }
+
+    function istRotanzeigeAktiv() {
+        var bis = parseInt(localStorage.getItem('vpmobil24_rotanzeige_bis') || '0', 10);
+        return !!(bis && Date.now() < bis);
+    }
+
+    function aktualisiereStartStatusZeilen() {
+        var el = document.getElementById('startStatusZeilen');
+        if (!el) return;
+
+        var sucheText = lastSearchTime ? ('letzte Suche: ' + lastSearchTime + ' Uhr') : '';
+        var downloadHtml = '';
+
+        if (istRotanzeigeAktiv()) {
+            downloadHtml = '<div class="status-line-red">Plan wird heruntergeladen...</div>';
+            if (roterBannerTimeout) clearTimeout(roterBannerTimeout);
+            var verbleibend = parseInt(localStorage.getItem('vpmobil24_rotanzeige_bis') || '0', 10) - Date.now();
+            roterBannerTimeout = setTimeout(function() {
+                aktualisiereStartStatusZeilen();
+            }, Math.max(100, verbleibend + 50));
+        } else if (lastDownloadTime) {
+            downloadHtml = '<div>letzter Download: ' + lastDownloadTime + ' Uhr</div>';
+        }
+
+        var html = '';
+        if (sucheText) html += '<div>' + sucheText + '</div>';
+        if (downloadHtml) html += downloadHtml;
+        el.innerHTML = html;
+    }
 
     function speichereFavoritenLokal() {
         localStorage.setItem('vpmobil24_favoriten', JSON.stringify(favoriten));
@@ -846,47 +1378,14 @@
         }
     }
 
-    function aktualisiereDownloadStatusAnzeige(neuHeruntergeladen) {
-        var el = document.getElementById('downloadStatusAnzeige');
-        if (!el) return;
-
-        if (istAdmin) {
-            el.innerHTML = '';
-            return;
-        }
-
-        var planKey = aktuellesObjekt ? getKlassenPlanKey() : ('global_' + getGlobalWeekId());
-        var downloadedPlans = JSON.parse(localStorage.getItem('vpmobil24_downloaded_plans') || '{}');
-        var eintrag = downloadedPlans[planKey];
-
-        if (!eintrag || (lastPublishedAt && eintrag.version !== lastPublishedAt)) {
-            var jetzt = getAktuellenZeitstempel();
-            downloadedPlans[planKey] = { time: jetzt, version: lastPublishedAt || jetzt };
-            localStorage.setItem('vpmobil24_downloaded_plans', JSON.stringify(downloadedPlans));
-            el.style.color = "#ff3b30";
-            el.style.fontWeight = "700";
-            el.innerText = "Plan heruntergeladen: " + jetzt;
-        } else {
-            var zeitAnzeige = typeof eintrag === 'string' ? eintrag : eintrag.time;
-            if (neuHeruntergeladen) {
-                var aktualisiert = getAktuellenZeitstempel();
-                downloadedPlans[planKey] = { time: aktualisiert, version: lastPublishedAt || (eintrag.version || aktualisiert) };
-                localStorage.setItem('vpmobil24_downloaded_plans', JSON.stringify(downloadedPlans));
-                zeitAnzeige = aktualisiert;
-            }
-            el.style.color = "#000000";
-            el.style.fontWeight = "400";
-            el.innerText = "Letzter Download: " + zeitAnzeige;
-        }
-    }
-
     function zeigeScreen(screenId) {
         document.querySelectorAll('.screen').forEach(function(s) { s.classList.remove('active'); });
         document.getElementById(screenId).classList.add('active');
         if (screenId === 'hauptmenueScreen') {
+            aktualisiereSchulHeader();
             erstelleFavoritenRaster();
             aktualisiereAdminStatusAnzeige();
-            aktualisiereDownloadStatusAnzeige(false);
+            aktualisiereStartStatusZeilen();
         }
     }
 
@@ -899,59 +1398,79 @@
         var rolle = rolleEl ? rolleEl.value.trim().toLowerCase() : '';
         var pass = passEl ? passEl.value.trim() : '';
 
+        var gueltig = false;
         if (schulnr === "20145862" && pass === "XcU55qtP" && rolle === "admin") {
-            istEingeloggt = true;
-            istAdmin = true;
-            istSchueler = false;
-            document.getElementById('schulBannerText').innerHTML = 'Schule: ' + schulnr + ' (ADMIN)';
-            zeigeScreen('hauptmenueScreen');
+            gueltig = true;
+        } else if (rolle === "lehrer" && pass === "Y32-8911") {
+            gueltig = true;
+        } else if (rolle === "schueler" && pass === "Y34-1312") {
+            gueltig = true;
+        }
+
+        if (!gueltig) {
+            alert("Falsches Passwort oder ungültige Zugangsdaten!");
             return;
         }
 
-        if (rolle === "lehrer" && pass === "Y32-8911") {
-            istEingeloggt = true;
-            istAdmin = false;
-            istSchueler = false;
-            document.getElementById('schulBannerText').innerHTML = 'Schule: ' + (schulnr || 'Allgemein') + ' (LEHRER)';
-            zeigeScreen('hauptmenueScreen');
-            return;
-        }
+        aktiveSchuleId = zielSchuleFuerLogin;
+        localStorage.setItem('vpmobil24_aktive_schule', String(aktiveSchuleId));
 
-        if (rolle === "schueler" && pass === "Y34-1312") {
-            istEingeloggt = true;
-            istAdmin = false;
-            istSchueler = true;
-            document.getElementById('schulBannerText').innerHTML = 'Schule: ' + (schulnr || 'Allgemein') + ' (SCHÜLER)';
-            zeigeScreen('hauptmenueScreen');
-            return;
-        }
+        schulZugaenge[String(aktiveSchuleId)] = {
+            eingeloggt: true,
+            schulnr: schulnr,
+            rolle: rolle,
+            passwort: pass
+        };
+        localStorage.setItem('vpmobil24_schul_zugaenge', JSON.stringify(schulZugaenge));
 
-        alert("Falsches Passwort oder ungültige Zugangsdaten!");
+        wendeZugangFuerSchuleAn(aktiveSchuleId);
+        zeigeScreen('hauptmenueScreen');
     }
 
-    function abmelden() {
-        istEingeloggt = false;
-        istAdmin = false;
-        istSchueler = false;
-        document.getElementById('inputSchulnummer').value = '';
-        document.getElementById('inputPasswort').value = '';
-        zeigeScreen('zugangsdatenScreen');
+    function abmeldenAktiveSchule() {
+        delete schulZugaenge[String(aktiveSchuleId)];
+        localStorage.setItem('vpmobil24_schul_zugaenge', JSON.stringify(schulZugaenge));
+        wendeZugangFuerSchuleAn(aktiveSchuleId);
+        zeigeScreen('hauptmenueScreen');
     }
 
     function erstelleFavoritenRaster() {
         var raster = document.getElementById('favoritenRaster');
         raster.innerHTML = '';
-        favoriten.forEach(function(fav, index) {
-            if (istSchueler && fav.modus !== 'klassen') return;
-            raster.innerHTML += '<div class="tile" onclick="ladePlanAnsicht(\'' + fav.name + '\', \'' + fav.modus + '\')">' +
-                '<span class="tile-remove" onclick="event.stopPropagation(); loescheFavoriten(' + index + ')">✕</span>' +
-                '<span class="tile-icon">☆</span>' +
-                '<span>' + fav.name + '</span>' +
-                '</div>';
+
+        var sichtbareFavs = favoriten.filter(function(fav) {
+            return !(istSchueler && fav.modus !== 'klassen');
         });
-        raster.innerHTML += '<div class="tile tile-add" onclick="zeigeAuswahl(\'klassen\')">' +
-            '<span class="tile-icon">+</span>' +
-            '<span>Plan auswählen</span>' +
+
+        for (var i = 0; i < 5; i++) {
+            var fav = sichtbareFavs[i] || null;
+            if (fav) {
+                var realIdx = favoriten.indexOf(fav);
+                raster.innerHTML +=
+                    '<div class="fav-tile filled" onclick="ladePlanAnsicht(\'' + fav.name + '\', \'' + fav.modus + '\')">' +
+                        '<span class="fav-remove-x" onclick="event.stopPropagation(); loescheFavoriten(' + realIdx + ')">&times;</span>' +
+                        '<span class="fav-star">&#9734;</span>' +
+                        '<span class="fav-label">' + fav.name + '</span>' +
+                    '</div>';
+            } else {
+                raster.innerHTML +=
+                    '<div class="fav-tile" onclick="zeigeAuswahl(istSchueler ? \'klassen\' : aktuellerModus)">' +
+                        '<span class="fav-remove-x" onclick="event.stopPropagation(); zeigeAuswahl(istSchueler ? \'klassen\' : aktuellerModus)">&times;</span>' +
+                        '<span class="fav-star">&#9734;</span>' +
+                        '<span class="fav-label">Favorit festlegen</span>' +
+                    '</div>';
+            }
+        }
+
+        raster.innerHTML +=
+            '<div class="fav-tile search-tile" onclick="zeigeAuswahl(istSchueler ? \'klassen\' : aktuellerModus)">' +
+                '<span class="fav-search-icon">' +
+                    '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' +
+                        '<circle cx="10.5" cy="10.5" r="7"></circle>' +
+                        '<line x1="15.8" y1="15.8" x2="21" y2="21"></line>' +
+                    '</svg>' +
+                '</span>' +
+                '<span class="fav-label">Plan anzeigen</span>' +
             '</div>';
     }
 
@@ -962,22 +1481,28 @@
     }
 
     function zeigeAuswahl(modus) {
+        if (!istEingeloggt) {
+            oeffneZugangFuerSchule(aktiveSchuleId);
+            return;
+        }
         if (istSchueler && modus !== 'klassen') modus = 'klassen';
-        aktuellerModus = modus;
+        aktuellerModus = modus || 'klassen';
+        aktualisiereSchulHeader();
         zeigeScreen('auswahlScreen');
-        wechselTab(modus);
+        wechselTab(aktuellerModus);
     }
 
     function wechselTab(modus) {
         if (istSchueler && modus !== 'klassen') return;
         aktuellerModus = modus;
-        
-        var tabKlassen = document.getElementById('tabKlassenHead');
+        aktualisiereSchulHeader();
+
         var tabLehrer = document.getElementById('tabLehrerHead');
+        var tabKlassen = document.getElementById('tabKlassenHead');
         var tabRaeume = document.getElementById('tabRaeumeHead');
 
-        tabKlassen.classList.remove('active', 'disabled');
         tabLehrer.classList.remove('active', 'disabled');
+        tabKlassen.classList.remove('active', 'disabled');
         tabRaeume.classList.remove('active', 'disabled');
 
         if (istSchueler) {
@@ -986,9 +1511,9 @@
             tabKlassen.classList.add('active');
             aktuellerModus = 'klassen';
         } else {
-            if(modus === 'klassen') tabKlassen.classList.add('active');
-            if(modus === 'lehrer') tabLehrer.classList.add('active');
-            if(modus === 'raeume') tabRaeume.classList.add('active');
+            if (modus === 'lehrer') tabLehrer.classList.add('active');
+            if (modus === 'klassen') tabKlassen.classList.add('active');
+            if (modus === 'raeume') tabRaeume.classList.add('active');
         }
         filterListe();
     }
@@ -1004,9 +1529,13 @@
 
         liste.filter(function(i) { return i.toLowerCase().includes(term); }).forEach(function(item) {
             var istFav = favoriten.some(function(f) { return f.name === item && f.modus === aktiveModus; });
-            container.innerHTML += '<div class="list-item">' +
-                '<span style="flex:1;" onclick="ladePlanAnsicht(\'' + item + '\', \'' + aktiveModus + '\')">' + item + '</span>' +
-                '<button class="star-btn ' + (istFav ? 'favorited' : '') + '" onclick="toggleFavorit(\'' + item + '\', \'' + aktiveModus + '\', event)">★</button>' +
+            container.innerHTML +=
+                '<div class="auswahl-list-item" onclick="ladePlanAnsicht(\'' + item + '\', \'' + aktiveModus + '\')">' +
+                    '<span>' + item + '</span>' +
+                    '<span class="auswahl-item-right">' +
+                        '<button type="button" class="star-btn ' + (istFav ? 'favorited' : '') + '" onclick="toggleFavorit(\'' + item + '\', \'' + aktiveModus + '\', event)" title="Favorit">&#9733;</button>' +
+                        '<span class="auswahl-row-arrow">&rsaquo;</span>' +
+                    '</span>' +
                 '</div>';
         });
     }
@@ -1021,23 +1550,38 @@
         filterListe();
     }
 
+    function getUhrzeitKurz() {
+        var now = new Date();
+        var std = ("0" + now.getHours()).slice(-2);
+        var min = ("0" + now.getMinutes()).slice(-2);
+        return std + ":" + min;
+    }
+
     function ladePlanAnsicht(name, modus) {
         if (!istEingeloggt) {
-            alert("Bitte zuerst einloggen!");
-            zeigeScreen('zugangsdatenScreen');
+            oeffneZugangFuerSchule(aktiveSchuleId);
             return;
         }
         if (istSchueler && modus !== 'klassen') return;
         aktuellesObjekt = name;
         aktuellerModus = modus || 'klassen';
-        schnelleWocheOffset = 0; 
-        aktualisiereDownloadStatusAnzeige(true);
+        aktualisiereSchulHeader();
+        schnelleWocheOffset = 0;
+
+        var uhrzeit = getUhrzeitKurz();
+        lastSearchTime = uhrzeit;
+        localStorage.setItem('vpmobil24_last_search_time', lastSearchTime);
+
+        if (!istRotanzeigeAktiv()) {
+            lastDownloadTime = uhrzeit;
+            localStorage.setItem('vpmobil24_last_download_time', lastDownloadTime);
+        }
+        aktualisiereStartStatusZeilen();
         zeigePlan();
     }
 
     function wocheWechseln(richtung) {
         schnelleWocheOffset += richtung;
-        aktualisiereDownloadStatusAnzeige(false);
         zeigePlan();
     }
 
@@ -1046,21 +1590,21 @@
         var d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
         var day = d.getDay();
         var diffToMon = (day === 0 ? -6 : 1) - day;
-        
+
         var montag = new Date(d.getFullYear(), d.getMonth(), d.getDate() + diffToMon + (offset * 7));
         var wochenTyp = "A";
 
         var monateKurz = ["Jan.", "Feb.", "Mär.", "Apr.", "Mai", "Jun.", "Jul.", "Aug.", "Sep.", "Okt.", "Nov.", "Dez."];
         var tage = [];
         var tageNamen = ["Mo.", "Di.", "Mi.", "Do.", "Fr."];
-        
+
         for (var i = 0; i < 5; i++) {
             var temp = new Date(montag.getFullYear(), montag.getMonth(), montag.getDate() + i);
             var tagKurzDatum = temp.getDate() + "." + (temp.getMonth() + 1) + ".";
             var titelDatum = temp.getDate() + ". " + monateKurz[temp.getMonth()];
-            tage.push({ 
-                kurz: tageNamen[i], 
-                datum: tagKurzDatum, 
+            tage.push({
+                kurz: tageNamen[i],
+                datum: tagKurzDatum,
                 titelDatum: titelDatum,
                 jahr: temp.getFullYear(),
                 wochenTyp: wochenTyp,
@@ -1177,7 +1721,7 @@
             var infoBadge = meta.info ? '<div class="info-icon">i</div>' : '';
             var exportText = meta.exportTime ? meta.exportTime : "&nbsp;";
 
-            document.getElementById('th_' + t).innerHTML = 
+            document.getElementById('th_' + t).innerHTML =
                 '<div class="day-box">' +
                     infoBadge +
                     '<span class="day-name">' + wochenDaten[t].kurz + '</span>' +
@@ -1229,7 +1773,7 @@
                 var cellKey = s.stunde + '_' + tag;
                 var rawBlock = aktiverPlanDaten[cellKey] || null;
                 var blockDaten = normalisiereBlockDaten(rawBlock);
-                
+
                 if (blockDaten && !istBlockSichtbarFuerNutzer(blockDaten)) {
                     blockDaten = null;
                 }
@@ -1296,7 +1840,7 @@
         if (!aktuellesObjekt) return;
         var bezeichnung = datenKlassen.indexOf(aktuellesObjekt) !== -1 ? ("Klasse " + aktuellesObjekt) : aktuellesObjekt;
         document.getElementById('unterrichtScreenTitel').innerText = "Unterricht auswählen (" + bezeichnung + ")";
-        
+
         document.getElementById('uAdminAddBar').style.display = istAdmin ? 'flex' : 'none';
         document.getElementById('uInputFach').value = '';
         document.getElementById('uInputKuerzel').value = '';
@@ -1331,15 +1875,15 @@
             var zebraClass = isAltRow ? ' zebra-alt' : '';
             var adminTools = '';
             if (istAdmin) {
-                adminTools = 
+                adminTools =
                     '<span class="u-admin-icon" onclick="event.stopPropagation(); oeffneUnterrichtEdit(' + idx + ')" title="Bearbeiten">Edit</span>' +
-                    '<span class="u-admin-icon" style="color:#ff3b30;" onclick="event.stopPropagation(); adminLoescheUnterricht(' + idx + ')" title="Löschen">✕</span>';
+                    '<span class="u-admin-icon" style="color:#ff3b30;" onclick="event.stopPropagation(); adminLoescheUnterricht(' + idx + ')" title="Löschen">&times;</span>';
             }
 
-            container.innerHTML += 
+            container.innerHTML +=
                 '<div class="u-card' + zebraClass + '" onclick="toggleUnterrichtItem(' + idx + ')">' +
                     '<div class="u-card-left">' +
-                        '<span class="u-check-badge ' + (checked ? '' : 'unchecked') + '">' + (checked ? '✓' : '') + '</span>' +
+                        '<span class="u-check-badge ' + (checked ? '' : 'unchecked') + '">' + (checked ? '&#10003;' : '') + '</span>' +
                         '<span class="u-card-label">' + item.fach + ' (' + kuerzel + ')</span>' +
                     '</div>' +
                     '<div class="u-card-actions">' +
@@ -1496,7 +2040,7 @@
         } else {
             document.getElementById('modalInfoBox').style.display = 'none';
         }
-        
+
         document.getElementById('adminBearbeitenArea').style.display = 'block';
         for (var i = 1; i <= 3; i++) {
             document.getElementById('editFach' + i).value = d['fach' + i] || '';
@@ -1513,7 +2057,7 @@
         if (!istAdmin || !aktuellerCellKey) return;
         var planKey = getKlassenPlanKey();
         var tagIndex = parseInt(aktuellerCellKey.split('_')[1], 10);
-        
+
         if (!draftPlaene[planKey]) {
             draftPlaene[planKey] = JSON.parse(JSON.stringify(publishedPlaene[planKey] || {}));
         }
@@ -1535,7 +2079,7 @@
         markiereTagAlsGeaendert(planKey, tagIndex);
         hatUnveroeffentlichteAenderungen = true;
         localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
-        
+
         aktualisiereAdminStatusAnzeige();
         speichereDatenInCloud();
         closeModal();
@@ -1546,7 +2090,7 @@
         if (!istAdmin || !aktuellerCellKey) return;
         var planKey = getKlassenPlanKey();
         var tagIndex = parseInt(aktuellerCellKey.split('_')[1], 10);
-        
+
         if (!draftPlaene[planKey]) {
             draftPlaene[planKey] = JSON.parse(JSON.stringify(publishedPlaene[planKey] || {}));
         }
@@ -1574,6 +2118,15 @@
         var zeitstempel = getAktuellenZeitstempel();
         lastPublishedAt = new Date().toISOString();
         localStorage.setItem('vpmobil24_last_published_at', lastPublishedAt);
+
+        lastExportToken = lastPublishedAt + "_" + Math.random().toString(36).slice(2, 8);
+        localStorage.setItem('vpmobil24_last_export_token', lastExportToken);
+        if (geseheneExportTokens.indexOf(lastExportToken) === -1) {
+            geseheneExportTokens.push(lastExportToken);
+            localStorage.setItem('vpmobil24_seen_export_tokens', JSON.stringify(geseheneExportTokens));
+        }
+        localStorage.setItem('vpmobil24_rotanzeige_bis', String(Date.now() + 10000));
+        aktualisiereStartStatusZeilen();
 
         for (var k in draftPlaene) {
             publishedPlaene[k] = JSON.parse(JSON.stringify(draftPlaene[k]));
@@ -1672,7 +2225,17 @@
                         lastPublishedAt = data.record.lastPublishedAt;
                         localStorage.setItem('vpmobil24_last_published_at', lastPublishedAt);
                     }
-                    
+
+                    if (data.record.lastExportToken) {
+                        lastExportToken = data.record.lastExportToken;
+                        localStorage.setItem('vpmobil24_last_export_token', lastExportToken);
+                        pruefeUndStarteRotanzeigeBeiExport();
+                    } else if (lastPublishedAt && !lastExportToken) {
+                        lastExportToken = lastPublishedAt;
+                        localStorage.setItem('vpmobil24_last_export_token', lastExportToken);
+                        pruefeUndStarteRotanzeigeBeiExport();
+                    }
+
                     if (data.record.dayMeta) {
                         for (let k in data.record.dayMeta) {
                             if (!dayMeta[k] || !dayMeta[k].dirty) {
@@ -1686,12 +2249,11 @@
                         klassenUnterricht = data.record.klassenUnterricht;
                         localStorage.setItem('vpmobil24_unterricht', JSON.stringify(klassenUnterricht));
                     }
-                    
+
                     if (istAdmin) {
                         aktualisiereAdminStatusAnzeige();
-                    } else {
-                        aktualisiereDownloadStatusAnzeige(!!manuell);
                     }
+                    aktualisiereStartStatusZeilen();
 
                     var hatSichGeaendert = (alterPlanString !== JSON.stringify(publishedPlaene)) || (alterMetaString !== JSON.stringify(dayMeta));
                     if (hatSichGeaendert && document.getElementById('planScreen').classList.contains('active') && aktuellesObjekt) {
@@ -1713,7 +2275,8 @@
                 draftPlaene: draftPlaene,
                 dayMeta: dayMeta,
                 klassenUnterricht: klassenUnterricht,
-                lastPublishedAt: lastPublishedAt
+                lastPublishedAt: lastPublishedAt,
+                lastExportToken: lastExportToken
             };
 
             let response = await fetch(responseUrl, {
@@ -1749,13 +2312,19 @@
             });
         }
 
+        wendeZugangFuerSchuleAn(aktiveSchuleId);
+        erstelleFavoritenRaster();
+        aktualisiereAdminStatusAnzeige();
+        aktualisiereStartStatusZeilen();
+
         ladeDatenAusCloud(false);
-        
+
         setInterval(() => ladeDatenAusCloud(false), 60000);
-        
+
         document.addEventListener("visibilitychange", () => {
             if (document.visibilityState === "visible") {
                 ladeDatenAusCloud(false);
+                aktualisiereStartStatusZeilen();
             }
         });
     });
