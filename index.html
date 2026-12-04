@@ -4,9 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="VpMobil24">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Vplan25">
+    <meta name="application-name" content="Vplan25">
     <meta name="theme-color" content="#6e9be8">
-    <title>VpMobil24</title>
+    <title>Vplan25</title>
     <style>
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         body {
@@ -124,6 +126,16 @@
             font-size: 17px;
             font-weight: 700;
             color: #000000;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .home-title-logo {
+            width: 22px;
+            height: 22px;
+            border-radius: 5px;
+            display: inline-block;
+            vertical-align: middle;
         }
         .home-burger {
             position: absolute;
@@ -859,7 +871,10 @@
 <!-- HAUPTMENÜ / STARTSEITE -->
 <div id="hauptmenueScreen" class="screen">
     <div class="home-top-header">
-        <span class="home-app-title">VpMobil24</span>
+        <span class="home-app-title">
+            <img id="headerLogoImg" class="home-title-logo" alt="Vplan25 Logo">
+            <span>Vplan25</span>
+        </span>
         <span class="home-burger" onclick="zeigeScreen('einstellungenScreen')" title="Menü">
             <svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="#3b73e8" stroke-width="1.8" stroke-linecap="round">
                 <line x1="2" y1="3" x2="20" y2="3"></line>
@@ -1151,6 +1166,86 @@
 </div>
 
 <script>
+    function erzeugeLogoSvgString(size) {
+        var s = size || 512;
+        return (
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="' + s + '" height="' + s + '">' +
+                '<rect width="200" height="200" rx="36" fill="#ffffff"/>' +
+                '<polygon points="20,24 44,24 44,126 86,126 86,148 20,148" fill="#1857ff"/>' +
+                '<polygon points="94,24 118,24 136,84 154,24 178,24 178,148 158,148 158,64 140,122 132,122 114,64 114,148 94,148" fill="#1857ff"/>' +
+                '<line x1="16" y1="184" x2="184" y2="16" stroke="#c7ccd4" stroke-width="4.5" stroke-linecap="round"/>' +
+                '<text x="58" y="168" font-family="Comic Sans MS, Chalkboard SE, Helvetica Neue, Arial, sans-serif" font-style="italic" font-weight="700" font-size="38" fill="#0d0d0d">25</text>' +
+                '<text x="96" y="166" font-family="Comic Sans MS, Chalkboard SE, Helvetica Neue, Arial, sans-serif" font-style="italic" font-weight="700" font-size="68" fill="#0d0d0d">Vp</text>' +
+            '</svg>'
+        );
+    }
+
+    function logoSvgZuDataUrl(size) {
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(erzeugeLogoSvgString(size || 512));
+    }
+
+    function initialisiereAppIconsUndManifest() {
+        var iconUrl = logoSvgZuDataUrl(512);
+        var headerImg = document.getElementById('headerLogoImg');
+        if (headerImg) {
+            headerImg.src = iconUrl;
+        }
+
+        function setLinkTag(rel, sizes, href, type) {
+            var selector = sizes ? ('link[rel="' + rel + '"][sizes="' + sizes + '"]') : ('link[rel="' + rel + '"]');
+            var el = document.querySelector(selector);
+            if (!el) {
+                el = document.createElement('link');
+                el.rel = rel;
+                if (sizes) el.sizes = sizes;
+                document.head.appendChild(el);
+            }
+            if (type) el.type = type;
+            el.href = href;
+        }
+
+        setLinkTag('icon', null, iconUrl, 'image/svg+xml');
+        setLinkTag('shortcut icon', null, iconUrl, 'image/svg+xml');
+        setLinkTag('apple-touch-icon', null, iconUrl, null);
+        setLinkTag('apple-touch-icon', '180x180', iconUrl, null);
+        setLinkTag('apple-touch-icon', '152x152', iconUrl, null);
+
+        var manifestObj = {
+            name: "Vplan25",
+            short_name: "Vplan25",
+            start_url: "./",
+            scope: "./",
+            display: "standalone",
+            background_color: "#ffffff",
+            theme_color: "#6e9be8",
+            icons: [
+                {
+                    src: logoSvgZuDataUrl(192),
+                    sizes: "192x192",
+                    type: "image/svg+xml",
+                    purpose: "any maskable"
+                },
+                {
+                    src: logoSvgZuDataUrl(512),
+                    sizes: "512x512",
+                    type: "image/svg+xml",
+                    purpose: "any maskable"
+                }
+            ]
+        };
+
+        var manifestUrl = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
+        var manifestLink = document.querySelector('link[rel="manifest"]');
+        if (!manifestLink) {
+            manifestLink = document.createElement('link');
+            manifestLink.rel = 'manifest';
+            document.head.appendChild(manifestLink);
+        }
+        manifestLink.href = manifestUrl;
+    }
+
+    initialisiereAppIconsUndManifest();
+
     var datenKlassen = [
         "01/1", "01/2", "01/3", "01/4", "02/1", "02/2", "02/3", "02/4", "03/1", "03/2", "03/3", "03/4", "04/1", "04/2", "04/3", "04/4",
         "05/1", "05/2", "05/3", "05/4", "05/5", "06/1", "06/2", "06/3", "06/4", "06/5",
@@ -2356,6 +2451,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+        initialisiereAppIconsUndManifest();
         localStorage.removeItem('vpmobil24_last_download_time');
         localStorage.removeItem('vpmobil24_rotanzeige_bis');
         sessionDownloadTime = '';
