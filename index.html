@@ -1024,11 +1024,11 @@
             <span id="entwurfStatusText" class="draft-badge">Alle Pläne sind aktuell veröffentlicht.</span>
         </div>
 
-        <!-- STUNDENPLAN-ZUGANG BEREICH: DATUM ZU DATUM & STAMMDATEN -->
+        <!-- STUNDENPLAN-ZUGANG BEREICH: REGULÄREN PLAN FÜR ZEITRAUM ANLEGEN (OHNE ROT) -->
         <div id="stundenplanZugangContainer" class="stp-panel-box" style="display: none;">
-            <div class="stp-panel-title">Stundenplan anlegen (von Datum zu Datum)</div>
+            <div class="stp-panel-title">Stundenplan für Zeitraum (ohne Rot)</div>
             <div style="margin-bottom:8px;">
-                <label class="stp-mini-label">Klasse / Plan auswählen</label>
+                <label class="stp-mini-label">Klasse auswählen</label>
                 <select id="stpZielKlasseSelect" class="stp-input"></select>
             </div>
             <div class="stp-date-grid">
@@ -1045,7 +1045,7 @@
 
             <div class="stp-btn-row">
                 <button type="button" class="stp-btn stp-btn-blue" onclick="oeffneStammdatenScreen()">Klassen, Kürzel &amp; Räume</button>
-                <button type="button" class="stp-btn stp-btn-gray" onclick="oeffneStundenplanKlasseDirekt()">Klasse im Plan öffnen</button>
+                <button type="button" class="stp-btn stp-btn-gray" onclick="oeffneStundenplanKlasseDirekt()">Plan im Zeitraum öffnen</button>
             </div>
         </div>
 
@@ -1304,7 +1304,7 @@
             <button type="button" class="modal-btn" style="background:#34c759; margin-top:10px;" onclick="speichereAdminOeffentlichesDatum()">Datum übernehmen</button>
         </div>
 
-        <!-- STUNDE BEARBEITEN (ADMIN & STUNDENPLAN-ZUGANG) -->
+        <!-- STUNDE BEARBEITEN (ADMIN = VERTRETUNG IN ROT, STUNDENPLAN = REGULÄR OHNE ROT) -->
         <div id="adminBearbeitenArea" style="display:none;">
             <div class="sub-section-title">Auswahlhilfe (Kürzel / Fach / Raum)</div>
             <div id="schnellAuswahlKuerzel" class="quick-pick-row"></div>
@@ -1317,7 +1317,7 @@
                 <input type="text" id="editLehrer1" class="modal-input" placeholder="Kürzel (z.B. Kut Brt)">
                 <input type="text" id="editRaum1" class="modal-input" placeholder="Raum (z.B. SH 124)">
             </div>
-            <div style="font-size:11px; margin-top:3px;">
+            <div id="redCheckRow1" style="font-size:11px; margin-top:3px;">
                 <label><input type="checkbox" id="checkRedFach1"> Rot (Fach)</label>
                 <label style="margin-left:8px;"><input type="checkbox" id="checkRedLehrer1"> Rot (Kürzel)</label>
                 <label style="margin-left:8px;"><input type="checkbox" id="checkRedRaum1"> Rot (Raum)</label>
@@ -1329,7 +1329,7 @@
                 <input type="text" id="editLehrer2" class="modal-input" placeholder="Kürzel">
                 <input type="text" id="editRaum2" class="modal-input" placeholder="Raum">
             </div>
-            <div style="font-size:11px; margin-top:3px;">
+            <div id="redCheckRow2" style="font-size:11px; margin-top:3px;">
                 <label><input type="checkbox" id="checkRedFach2"> Rot (Fach)</label>
                 <label style="margin-left:8px;"><input type="checkbox" id="checkRedLehrer2"> Rot (Kürzel)</label>
                 <label style="margin-left:8px;"><input type="checkbox" id="checkRedRaum2"> Rot (Raum)</label>
@@ -1341,7 +1341,7 @@
                 <input type="text" id="editLehrer3" class="modal-input" placeholder="Kürzel">
                 <input type="text" id="editRaum3" class="modal-input" placeholder="Raum">
             </div>
-            <div style="font-size:11px; margin-top:3px;">
+            <div id="redCheckRow3" style="font-size:11px; margin-top:3px;">
                 <label><input type="checkbox" id="checkRedFach3"> Rot (Fach)</label>
                 <label style="margin-left:8px;"><input type="checkbox" id="checkRedLehrer3"> Rot (Kürzel)</label>
                 <label style="margin-left:8px;"><input type="checkbox" id="checkRedRaum3"> Rot (Raum)</label>
@@ -1456,7 +1456,6 @@
     var datenKlassen = JSON.parse(localStorage.getItem('vplan25_klassen_list') || 'null') || defaultKlassen.slice();
     var klassenPasswoerter = JSON.parse(localStorage.getItem('vplan25_klassen_pass') || '{}');
 
-    // Struktur: { "Brt": { name: "Herr Burtscheid", passwort: "" } }
     var lehrerMeta = JSON.parse(localStorage.getItem('vplan25_lehrer_meta') || 'null');
     if (!lehrerMeta) {
         lehrerMeta = {};
@@ -1803,6 +1802,22 @@
         closeModal();
     }
 
+    function bereinigeOhneRot(planObj) {
+        var sauber = JSON.parse(JSON.stringify(planObj || {}));
+        for (var cKey in sauber) {
+            var blk = normalisiereBlockDaten(sauber[cKey]);
+            if (blk) {
+                for (var i = 1; i <= 3; i++) {
+                    blk['redF' + i] = false;
+                    blk['redL' + i] = false;
+                    blk['redR' + i] = false;
+                }
+                sauber[cKey] = blk;
+            }
+        }
+        return sauber;
+    }
+
     function speichereStundenplanZeitraum() {
         if (!istStundenplanZugang) return;
         var klasse = document.getElementById('stpZielKlasseSelect').value;
@@ -1824,7 +1839,7 @@
         var basisPlan = {};
         for (var k in publishedPlaene) {
             if (k.indexOf(klasse + "_") === 0) {
-                basisPlan = JSON.parse(JSON.stringify(publishedPlaene[k]));
+                basisPlan = bereinigeOhneRot(publishedPlaene[k]);
                 break;
             }
         }
@@ -1844,7 +1859,7 @@
         }
 
         gesammelteWochenKeys.forEach(function(pKey) {
-            publishedPlaene[pKey] = JSON.parse(JSON.stringify(basisPlan));
+            publishedPlaene[pKey] = bereinigeOhneRot(basisPlan);
         });
 
         localStorage.setItem('vpmobil24_published', JSON.stringify(publishedPlaene));
@@ -1852,12 +1867,28 @@
 
         aktuellesObjekt = klasse;
         aktuellerModus = 'klassen';
-        zeigeAppleInfoPopup("Stundenplan für " + klasse + " von " + vonStr + " bis " + bisStr + " gespeichert");
+        zeigeAppleInfoPopup("Stundenplan für " + klasse + " von " + vonStr + " bis " + bisStr + " gespeichert (ohne Rot)");
     }
 
     function oeffneStundenplanKlasseDirekt() {
         var klasse = document.getElementById('stpZielKlasseSelect').value || datenKlassen[0];
-        ladePlanAnsicht(klasse, 'klassen');
+        var vonStr = document.getElementById('stpVonDatum').value;
+        var offset = 0;
+        if (vonStr) {
+            var targetMon = getMontagIsoFuerDatum(new Date(vonStr + "T00:00:00"));
+            var curMon = getIsoWochenId(0);
+            var dTarget = new Date(targetMon + "T00:00:00");
+            var dCur = new Date(curMon + "T00:00:00");
+            offset = Math.round((dTarget - dCur) / (7 * 86400000));
+        }
+        ladePlanAnsicht(klasse, 'klassen', offset);
+    }
+
+    function getMontagIsoFuerDatum(dt) {
+        var day = dt.getDay();
+        var diffToMon = (day === 0 ? -6 : 1) - day;
+        var mon = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + diffToMon);
+        return mon.getFullYear() + '-' + String(mon.getMonth() + 1).padStart(2, '0') + '-' + String(mon.getDate()).padStart(2, '0');
     }
 
     function oeffneStammdatenScreen() {
@@ -2274,13 +2305,13 @@
             }
             auswahlAlsFavoritModus = false;
             aktiverFavoritSlotIndex = null;
-            ladePlanAnsicht(name, modus);
+            ladePlanAnsicht(name, modus, 0);
         };
 
         pruefeObjektZugriffUndAusfuehren(name, modus, fortsetzen);
     }
 
-    function ladePlanAnsicht(name, modus) {
+    function ladePlanAnsicht(name, modus, customOffset) {
         if (!istEingeloggt) {
             oeffneZugangFuerSchule(aktiveSchuleId);
             return;
@@ -2291,7 +2322,7 @@
             aktuellesObjekt = name;
             aktuellerModus = modus || 'klassen';
             aktualisiereSchulHeader();
-            schnelleWocheOffset = 0;
+            schnelleWocheOffset = (typeof customOffset === 'number') ? customOffset : 0;
 
             aktualisiereSucheZeitstempel();
             zeigePlan();
@@ -2431,7 +2462,7 @@
         document.getElementById('planWocheTitel').innerText = wochenDaten[0].titelDatum + " - " + wochenDaten[4].titelDatum + " " + wochenDaten[4].jahr + " (" + wochenDaten[0].wochenTyp + ")";
 
         var planKey = getKlassenPlanKey();
-        var aktiverPlanDaten = (istAdmin || istStundenplanZugang)
+        var aktiverPlanDaten = istAdmin
             ? (draftPlaene[planKey] || publishedPlaene[planKey] || {})
             : (publishedPlaene[planKey] || {});
 
@@ -2500,7 +2531,7 @@
 
                 var rawPub = (publishedPlaene[planKey] && publishedPlaene[planKey][cellKey]) || null;
                 var pubBlock = normalisiereBlockDaten(rawPub);
-                var istEntwurf = (istAdmin || istStundenplanZugang) && (JSON.stringify(blockDaten) !== JSON.stringify(pubBlock));
+                var istEntwurf = istAdmin && (JSON.stringify(blockDaten) !== JSON.stringify(pubBlock));
 
                 row += '<td class="slot-cell">' + renderBlockHtml(blockDaten, cellKey, istEntwurf) + '</td>';
             }
@@ -2519,9 +2550,10 @@
         if (f1Raw === '…' || f1Raw === '...') {
             var hasAusfallInfo = !!d.info;
             var badgeAusfall = hasAusfallInfo ? '<div class="info-icon">i</div>' : '';
+            var ausfallClass = istStundenplanZugang ? '' : ' red-text-thin';
             return '<div class="lesson-box' + draftClass + '" onclick="klickeZelle(\'' + cellKey + '\')">' +
                 badgeAusfall +
-                '<div class="lesson-line-1 red-text-thin">…</div>' +
+                '<div class="lesson-line-1' + ausfallClass + '">…</div>' +
                 '</div>';
         }
 
@@ -2540,9 +2572,9 @@
                 continue;
             }
 
-            var fClass = d['redF' + i] ? "red-text-thin" : "";
-            var rClass = d['redR' + i] ? "red-text-thin" : "";
-            var lClass = d['redL' + i] ? "red-text-bold" : "black-text-bold";
+            var fClass = (!istStundenplanZugang && d['redF' + i]) ? "red-text-thin" : "";
+            var rClass = (!istStundenplanZugang && d['redR' + i]) ? "red-text-thin" : "";
+            var lClass = (!istStundenplanZugang && d['redL' + i]) ? "red-text-bold" : "black-text-bold";
             var hasInfo = (boxes.length === 0 && d.info) ? '<div class="info-icon">i</div>' : "";
 
             boxes.push(
@@ -2732,7 +2764,7 @@
                         if (k1Abgewaehlt) {
                             var name1 = getLehrerAnzeigeName(k1);
                             blk.lehrer1 = k2;
-                            blk.redL1 = true;
+                            blk.redL1 = !istStundenplanZugang;
                             if (!blk.info) {
                                 blk.info = "für Fach " + name1;
                             }
@@ -2748,7 +2780,7 @@
                         localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
                         aktualisiereAdminStatusAnzeige();
                     } else {
-                        publishedPlaene[planKey] = planObj;
+                        publishedPlaene[planKey] = bereinigeOhneRot(planObj);
                         localStorage.setItem('vpmobil24_published', JSON.stringify(publishedPlaene));
                     }
                 }
@@ -2820,7 +2852,9 @@
         if (!el) return;
         if (wert === '…') {
             el.value = '…';
-            document.getElementById('checkRedFach1').checked = true;
+            if (istAdmin) {
+                document.getElementById('checkRedFach1').checked = true;
+            }
             return;
         }
         var cur = el.value.trim();
@@ -2838,7 +2872,7 @@
         aktuellerCellKey = cellKey;
         aktuellerTagIndex = null;
         var planKey = getKlassenPlanKey();
-        var aktiverPlan = (istAdmin || istStundenplanZugang)
+        var aktiverPlan = istAdmin
             ? (draftPlaene[planKey] || publishedPlaene[planKey] || {})
             : (publishedPlaene[planKey] || {});
         var rawD = aktiverPlan[cellKey] || null;
@@ -2852,8 +2886,16 @@
         }
 
         zeigeStandardModal();
-        document.getElementById('modalTitle').innerText = "Stunde bearbeiten (" + aktuellesObjekt + ")";
+        document.getElementById('modalTitle').innerText = istAdmin
+            ? ("Vertretung bearbeiten (" + aktuellesObjekt + ")")
+            : ("Stundenplan bearbeiten (" + aktuellesObjekt + ")");
         renderSchnellAuswahlLeisten();
+
+        // Bei stundenplan komplett ohne Rot-Checkboxen
+        for (var rIdx = 1; rIdx <= 3; rIdx++) {
+            var rowEl = document.getElementById('redCheckRow' + rIdx);
+            if (rowEl) rowEl.style.display = istAdmin ? 'block' : 'none';
+        }
 
         if (d.info) {
             document.getElementById('modalInfoBox').style.display = 'block';
@@ -2865,9 +2907,9 @@
             document.getElementById('editFach' + i).value = d['fach' + i] || '';
             document.getElementById('editLehrer' + i).value = d['lehrer' + i] || '';
             document.getElementById('editRaum' + i).value = d['raum' + i] || '';
-            document.getElementById('checkRedFach' + i).checked = !!d['redF' + i];
-            document.getElementById('checkRedLehrer' + i).checked = !!d['redL' + i];
-            document.getElementById('checkRedRaum' + i).checked = !!d['redR' + i];
+            document.getElementById('checkRedFach' + i).checked = istAdmin ? !!d['redF' + i] : false;
+            document.getElementById('checkRedLehrer' + i).checked = istAdmin ? !!d['redL' + i] : false;
+            document.getElementById('checkRedRaum' + i).checked = istAdmin ? !!d['redR' + i] : false;
         }
         document.getElementById('editInfo').value = ohnePunktAmEnde(d.info || '');
     }
@@ -2876,10 +2918,6 @@
         if ((!istAdmin && !istStundenplanZugang) || !aktuellerCellKey) return;
         var planKey = getKlassenPlanKey();
         var tagIndex = parseInt(aktuellerCellKey.split('_')[1], 10);
-
-        if (!draftPlaene[planKey]) {
-            draftPlaene[planKey] = JSON.parse(JSON.stringify(publishedPlaene[planKey] || {}));
-        }
 
         var rawInfo = ohnePunktAmEnde(document.getElementById('editInfo').value.trim());
         var newData = {
@@ -2895,15 +2933,15 @@
                 fVal = '…';
                 lVal = '';
                 rVal = '';
-                document.getElementById('checkRedFach' + i).checked = true;
+                if (istAdmin) document.getElementById('checkRedFach' + i).checked = true;
             }
 
             newData['fach' + i] = fVal;
             newData['lehrer' + i] = lVal;
             newData['raum' + i] = rVal;
-            newData['redF' + i] = document.getElementById('checkRedFach' + i).checked;
-            newData['redL' + i] = document.getElementById('checkRedLehrer' + i).checked;
-            newData['redR' + i] = document.getElementById('checkRedRaum' + i).checked;
+            newData['redF' + i] = istAdmin ? document.getElementById('checkRedFach' + i).checked : false;
+            newData['redL' + i] = istAdmin ? document.getElementById('checkRedLehrer' + i).checked : false;
+            newData['redR' + i] = istAdmin ? document.getElementById('checkRedRaum' + i).checked : false;
         }
 
         var lTokens = (newData.lehrer1 || '').trim().split(/\s+/).filter(Boolean);
@@ -2912,13 +2950,26 @@
             newData.info = "für Fach " + ausfallName;
         }
 
-        draftPlaene[planKey][aktuellerCellKey] = newData;
-        markiereTagAlsGeaendert(planKey, tagIndex);
-        hatUnveroeffentlichteAenderungen = true;
-        localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
+        if (istAdmin) {
+            if (!draftPlaene[planKey]) {
+                draftPlaene[planKey] = JSON.parse(JSON.stringify(publishedPlaene[planKey] || {}));
+            }
+            draftPlaene[planKey][aktuellerCellKey] = newData;
+            markiereTagAlsGeaendert(planKey, tagIndex);
+            hatUnveroeffentlichteAenderungen = true;
+            localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
+            aktualisiereAdminStatusAnzeige();
+            speichereDatenInCloud();
+        } else {
+            // stundenplan-Zugang speichert regulären Plan direkt ohne Rot
+            if (!publishedPlaene[planKey]) {
+                publishedPlaene[planKey] = {};
+            }
+            publishedPlaene[planKey][aktuellerCellKey] = bereinigeOhneRot({ [aktuellerCellKey]: newData })[aktuellerCellKey];
+            localStorage.setItem('vpmobil24_published', JSON.stringify(publishedPlaene));
+            speichereDatenInCloud();
+        }
 
-        aktualisiereAdminStatusAnzeige();
-        speichereDatenInCloud();
         closeModal();
         zeigePlan();
     }
@@ -2928,17 +2979,24 @@
         var planKey = getKlassenPlanKey();
         var tagIndex = parseInt(aktuellerCellKey.split('_')[1], 10);
 
-        if (!draftPlaene[planKey]) {
-            draftPlaene[planKey] = JSON.parse(JSON.stringify(publishedPlaene[planKey] || {}));
+        if (istAdmin) {
+            if (!draftPlaene[planKey]) {
+                draftPlaene[planKey] = JSON.parse(JSON.stringify(publishedPlaene[planKey] || {}));
+            }
+            delete draftPlaene[planKey][aktuellerCellKey];
+            markiereTagAlsGeaendert(planKey, tagIndex);
+            hatUnveroeffentlichteAenderungen = true;
+            localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
+            aktualisiereAdminStatusAnzeige();
+            speichereDatenInCloud();
+        } else {
+            if (publishedPlaene[planKey]) {
+                delete publishedPlaene[planKey][aktuellerCellKey];
+                localStorage.setItem('vpmobil24_published', JSON.stringify(publishedPlaene));
+                speichereDatenInCloud();
+            }
         }
 
-        delete draftPlaene[planKey][aktuellerCellKey];
-        markiereTagAlsGeaendert(planKey, tagIndex);
-        hatUnveroeffentlichteAenderungen = true;
-        localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
-
-        aktualisiereAdminStatusAnzeige();
-        speichereDatenInCloud();
         closeModal();
         zeigePlan();
     }
