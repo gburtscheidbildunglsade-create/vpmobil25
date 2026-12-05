@@ -780,10 +780,11 @@
             gap: 6px;
             margin: 8px 0 12px 0;
             align-items: stretch;
+            flex-wrap: wrap;
         }
         .u-input {
             flex: 1;
-            min-width: 0;
+            min-width: 80px;
             background: #ffffff;
             border: 1px solid #c7c7cc;
             border-radius: 6px;
@@ -893,7 +894,7 @@
 
         /* POPUP / MODAL */
         .modal { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.35); justify-content:center; align-items:center; z-index:1000; padding: 15px; }
-        .modal-content { background:white; padding:18px; border-radius:12px; width:100%; max-width:380px; text-align:left; box-shadow: 0 8px 25px rgba(0,0,0,0.3); max-height: 90vh; overflow-y: auto; }
+        .modal-content { background:white; padding:18px; border-radius:12px; width:100%; max-width:390px; text-align:left; box-shadow: 0 8px 25px rgba(0,0,0,0.3); max-height: 90vh; overflow-y: auto; }
         .modal-content.apple-alert {
             background-color: rgba(242, 243, 247, 0.96);
             backdrop-filter: blur(16px);
@@ -1131,11 +1132,12 @@
     </div>
 
     <div class="stamm-box">
-        <div class="modal-title">Kürzel (alphabetisch · Kürzel, Name, Passwort)</div>
-        <div style="display:grid; grid-template-columns: 1fr 1.3fr 1fr auto; gap:6px; margin-bottom:8px;">
+        <div class="modal-title">Kürzel (alphabetisch · Kürzel, Name, Passwort, Raum)</div>
+        <div style="display:grid; grid-template-columns: 1fr 1.2fr 1fr 0.9fr auto; gap:6px; margin-bottom:8px;">
             <input type="text" id="neuKuerzelInput" class="stp-input" placeholder="Kürzel (z.B. Kut)">
             <input type="text" id="neuKuerzelNameInput" class="stp-input" placeholder="Name (z.B. Herr Burtscheid)">
             <input type="password" id="neuKuerzelPassInput" class="stp-input" placeholder="Passwort">
+            <input type="text" id="neuKuerzelRaumInput" class="stp-input" placeholder="Raum (z.B. 224)">
             <button type="button" class="stamm-btn-sm" style="background:#2ecc71;" onclick="addKuerzelStamm()">+</button>
         </div>
         <div id="listeKuerzelStamm"></div>
@@ -1268,6 +1270,8 @@
             <div id="uAdminAddBar" class="u-admin-add-row" style="display: none;">
                 <input type="text" id="uInputFach" class="u-input" placeholder="Fach (z.B. Bio)">
                 <input type="text" id="uInputKuerzel" class="u-input" placeholder="Kürzel (z.B. Kle)">
+                <input type="text" id="uInputRaum" class="u-input" placeholder="Raum (z.B. 124)">
+                <input type="password" id="uInputPasswort" class="u-input" placeholder="Passwort">
                 <button type="button" class="u-add-btn" onclick="adminFuegeUnterrichtHinzu()">
                     <span>+</span>
                     <span>Neu</span>
@@ -1367,6 +1371,10 @@
             <input type="text" id="editUFach" class="modal-input">
             <label class="stp-mini-label" style="margin-top:8px;">Kürzel:</label>
             <input type="text" id="editUKuerzel" class="modal-input">
+            <label class="stp-mini-label" style="margin-top:8px;">Raum:</label>
+            <input type="text" id="editURaum" class="modal-input" placeholder="z.B. 224">
+            <label class="stp-mini-label" style="margin-top:8px;">Passwort:</label>
+            <input type="password" id="editUPasswort" class="modal-input" placeholder="Passwort für Kürzel">
             <button class="modal-btn" style="background:#34c759;" onclick="speichereUnterrichtEdit()">Speichern</button>
         </div>
 
@@ -1451,25 +1459,23 @@
 
     var faecherAuswahlListe = ["Deu", "Mat", "Eng", "Bio", "Che", "Phy", "Spo", "Geo", "Ges", "Eth", "Kun", "Mus", "Inf", "…"];
 
-    // Stammdaten mit Namen & Passwörtern
     var datenKlassen = JSON.parse(localStorage.getItem('vplan25_klassen_list') || 'null') || defaultKlassen.slice();
     var klassenPasswoerter = JSON.parse(localStorage.getItem('vplan25_klassen_pass') || '{}');
 
-    // Struktur: { "Brt": { name: "Herr Burtscheid", passwort: "123" } }
+    // Struktur: { "Brt": { name: "Herr Burtscheid", passwort: "", raum: "224" } }
     var lehrerMeta = JSON.parse(localStorage.getItem('vplan25_lehrer_meta') || 'null');
     if (!lehrerMeta) {
         lehrerMeta = {};
         defaultLehrerKuerzel.forEach(function(k) {
-            lehrerMeta[k] = { name: k, passwort: "" };
+            lehrerMeta[k] = { name: k, passwort: "", raum: "" };
         });
     }
-    if (!lehrerMeta["Brt"]) lehrerMeta["Brt"] = { name: "Herr Burtscheid", passwort: "" };
-    if (!lehrerMeta["Kut"]) lehrerMeta["Kut"] = { name: "Herr Kut", passwort: "" };
+    if (!lehrerMeta["Brt"]) lehrerMeta["Brt"] = { name: "Herr Burtscheid", passwort: "", raum: "224" };
+    if (!lehrerMeta["Kut"]) lehrerMeta["Kut"] = { name: "Herr Kut", passwort: "", raum: "" };
 
     var datenLehrer = Object.keys(lehrerMeta);
     var datenRaeume = JSON.parse(localStorage.getItem('vplan25_raeume_list') || 'null') || defaultRaeume.slice();
 
-    // Einmalig pro Gerät freigeschaltete Kürzel / Klassen
     var freigeschalteteObjekte = JSON.parse(localStorage.getItem('vplan25_unlocked_objs') || '[]');
     var pendingObjektCallback = null;
 
@@ -1617,13 +1623,7 @@
         var einstNr = document.getElementById('einstAktiveSchuleNr');
 
         if (einstNr) einstNr.innerText = String(aktiveSchuleId);
-        if (banner) {
-            var suffix = "";
-            if (istAdmin) suffix = " · Admin";
-            else if (istStundenplanZugang) suffix = " · Stundenplan";
-            else if (istEingeloggt) suffix = " · " + (schulZugaenge[String(aktiveSchuleId)] ? schulZugaenge[String(aktiveSchuleId)].rolle : "");
-            banner.innerText = 'Schule ' + aktiveSchuleId + suffix;
-        }
+        if (banner) banner.innerText = 'Schule ' + aktiveSchuleId;
 
         [1, 2, 3].forEach(function(id) {
             var btn = document.getElementById('schoolBtn' + id);
@@ -1809,7 +1809,6 @@
         closeModal();
     }
 
-    // Stundenplan von Datum zu Datum speichern
     function speichereStundenplanZeitraum() {
         if (!istStundenplanZugang) return;
         var klasse = document.getElementById('stpZielKlasseSelect').value;
@@ -1828,7 +1827,6 @@
             return;
         }
 
-        // Basisplan der ausgewählten Klasse im aktuellen Plan als Vorlage nehmen
         var basisPlan = {};
         for (var k in publishedPlaene) {
             if (k.indexOf(klasse + "_") === 0) {
@@ -1868,7 +1866,6 @@
         ladePlanAnsicht(klasse, 'klassen');
     }
 
-    // Stammdaten-Verwaltung (alphabetisch)
     function oeffneStammdatenScreen() {
         if (!istStundenplanZugang) return;
         renderStammdatenListen();
@@ -1899,10 +1896,14 @@
 
         kuDiv.innerHTML = '';
         datenLehrer.forEach(function(kr) {
-            var meta = lehrerMeta[kr] || { name: kr, passwort: "" };
+            var meta = lehrerMeta[kr] || { name: kr, passwort: "", raum: "" };
+            var extras = [];
+            if (meta.name && meta.name !== kr) extras.push(meta.name);
+            if (meta.raum) extras.push("Raum " + meta.raum);
+            if (meta.passwort) extras.push("PW");
             kuDiv.innerHTML +=
                 '<div class="stamm-row">' +
-                    '<span><strong>' + kr + '</strong> · ' + (meta.name || kr) + (meta.passwort ? ' · <small>PW</small>' : '') + '</span>' +
+                    '<span><strong>' + kr + '</strong>' + (extras.length ? (' · <small>' + extras.join(' · ') + '</small>') : '') + '</span>' +
                     '<div style="display:flex; gap:5px;">' +
                         '<button type="button" class="stamm-btn-sm" style="background:#3b73e8;" onclick="editKuerzelStamm(\'' + kr + '\')">Bearbeiten</button>' +
                         '<button type="button" class="stamm-btn-sm" style="background:#ef4444;" onclick="delKuerzelStamm(\'' + kr + '\')">Löschen</button>' +
@@ -1938,9 +1939,8 @@
 
     function editKlasseStamm(altKl) {
         var neuKl = prompt("Klasse ändern:", altKl);
-        if (!neuKl) return;
+        if (!neuKl || !neuKl.trim()) return;
         neuKl = neuKl.trim();
-        if (!neuKl) return;
         var neuPw = prompt("Passwort für Klasse " + neuKl + " (leer = kein PW):", klassenPasswoerter[altKl] || "");
         var idx = datenKlassen.indexOf(altKl);
         if (idx > -1) datenKlassen[idx] = neuKl;
@@ -1963,31 +1963,40 @@
         var kr = document.getElementById('neuKuerzelInput').value.trim();
         var nm = document.getElementById('neuKuerzelNameInput').value.trim();
         var pw = document.getElementById('neuKuerzelPassInput').value.trim();
+        var rm = document.getElementById('neuKuerzelRaumInput').value.trim();
         if (!kr) return;
         lehrerMeta[kr] = {
             name: ohnePunktAmEnde(nm || kr),
-            passwort: pw || ""
+            passwort: pw || "",
+            raum: rm || ""
         };
+        if (rm && datenRaeume.indexOf(rm) === -1) datenRaeume.push(rm);
         document.getElementById('neuKuerzelInput').value = '';
         document.getElementById('neuKuerzelNameInput').value = '';
         document.getElementById('neuKuerzelPassInput').value = '';
+        document.getElementById('neuKuerzelRaumInput').value = '';
         speichereStammdatenLokal();
         renderStammdatenListen();
         speichereDatenInCloud();
     }
 
     function editKuerzelStamm(altKr) {
-        var cur = lehrerMeta[altKr] || { name: altKr, passwort: "" };
+        var cur = lehrerMeta[altKr] || { name: altKr, passwort: "", raum: "" };
         var neuKr = prompt("Kürzel:", altKr);
         if (!neuKr || !neuKr.trim()) return;
         neuKr = neuKr.trim();
         var neuName = prompt("Name (ohne Punkt):", cur.name || neuKr);
         var neuPw = prompt("Passwort des Kürzels:", cur.passwort || "");
+        var neuRaum = prompt("Raum des Kürzels:", cur.raum || "");
         delete lehrerMeta[altKr];
         lehrerMeta[neuKr] = {
             name: ohnePunktAmEnde(neuName || neuKr),
-            passwort: (neuPw || "").trim()
+            passwort: (neuPw || "").trim(),
+            raum: (neuRaum || "").trim()
         };
+        if (neuRaum && neuRaum.trim() && datenRaeume.indexOf(neuRaum.trim()) === -1) {
+            datenRaeume.push(neuRaum.trim());
+        }
         speichereStammdatenLokal();
         renderStammdatenListen();
         speichereDatenInCloud();
@@ -2027,7 +2036,6 @@
         speichereDatenInCloud();
     }
 
-    // Passwort-Prüfung für Kürzel / Klasse ("Immer", aber einmal freigeschaltet dann direkt per Favorit/Anzeige)
     function getBenötigtesObjektPasswort(name, modus) {
         if (modus === 'lehrer') {
             var m = lehrerMeta[name];
@@ -2523,7 +2531,6 @@
             return '<div class="lesson-box empty-slot' + draftClass + '" onclick="klickeZelle(\'' + cellKey + '\')"></div>';
         }
 
-        // Kompletter Ausfall: wenn Fach "…" ist, nur "…" in Rot und nichts weiter
         var f1Raw = (d.fach1 || '').trim();
         if (f1Raw === '…' || f1Raw === '...') {
             var hasAusfallInfo = !!d.info;
@@ -2583,6 +2590,8 @@
         document.getElementById('uAdminAddBar').style.display = (istAdmin || istStundenplanZugang) ? 'flex' : 'none';
         document.getElementById('uInputFach').value = '';
         document.getElementById('uInputKuerzel').value = '';
+        document.getElementById('uInputRaum').value = '';
+        document.getElementById('uInputPasswort').value = '';
 
         var liste = klassenUnterricht[aktuellesObjekt] || [];
         var deaktivierte = userUnterrichtFilter[aktuellesObjekt] || [];
@@ -2610,6 +2619,7 @@
         liste.forEach(function(item, idx) {
             var checked = tempUnterrichtSelection[idx];
             var kuerzel = getItemKuerzel(item);
+            var raumTxt = item.raum ? (' · ' + item.raum) : '';
             var isAltRow = (Math.floor(idx / 2) % 2 === 1);
             var zebraClass = isAltRow ? ' zebra-alt' : '';
             var adminTools = '';
@@ -2623,7 +2633,7 @@
                 '<div class="u-card' + zebraClass + '" onclick="toggleUnterrichtItem(' + idx + ')">' +
                     '<div class="u-card-left">' +
                         '<span class="u-check-badge ' + (checked ? '' : 'unchecked') + '">' + (checked ? '&#10003;' : '') + '</span>' +
-                        '<span class="u-card-label">' + item.fach + ' (' + kuerzel + ')</span>' +
+                        '<span class="u-card-label">' + item.fach + ' (' + kuerzel + raumTxt + ')</span>' +
                     '</div>' +
                     '<div class="u-card-actions">' +
                         adminTools +
@@ -2647,17 +2657,33 @@
         if (!istAdmin && !istStundenplanZugang) return;
         var fach = document.getElementById('uInputFach').value.trim();
         var kuerzel = document.getElementById('uInputKuerzel').value.trim();
+        var raum = document.getElementById('uInputRaum').value.trim();
+        var passwort = document.getElementById('uInputPasswort').value.trim();
+
         if (!fach || !kuerzel) {
             alert("Bitte Fach und Kürzel eingeben!");
             return;
         }
         if (!klassenUnterricht[aktuellesObjekt]) klassenUnterricht[aktuellesObjekt] = [];
-        klassenUnterricht[aktuellesObjekt].push({ fach: fach, kuerzel: kuerzel });
+        klassenUnterricht[aktuellesObjekt].push({ fach: fach, kuerzel: kuerzel, raum: raum });
         tempUnterrichtSelection.push(true);
+
+        if (!lehrerMeta[kuerzel]) {
+            lehrerMeta[kuerzel] = { name: kuerzel, passwort: passwort || "", raum: raum || "" };
+        } else {
+            if (passwort) lehrerMeta[kuerzel].passwort = passwort;
+            if (raum) lehrerMeta[kuerzel].raum = raum;
+        }
+        if (raum && datenRaeume.indexOf(raum) === -1) {
+            datenRaeume.push(raum);
+        }
+        speichereStammdatenLokal();
 
         localStorage.setItem('vpmobil24_unterricht', JSON.stringify(klassenUnterricht));
         document.getElementById('uInputFach').value = '';
         document.getElementById('uInputKuerzel').value = '';
+        document.getElementById('uInputRaum').value = '';
+        document.getElementById('uInputPasswort').value = '';
         renderUnterrichtKarten();
         speichereDatenInCloud();
     }
@@ -2675,20 +2701,38 @@
         if (!istAdmin && !istStundenplanZugang) return;
         aktuellerUEditIndex = idx;
         var item = klassenUnterricht[aktuellesObjekt][idx];
+        var kr = getItemKuerzel(item);
+        var m = lehrerMeta[kr] || { name: kr, passwort: "", raum: "" };
+
         zeigeStandardModal();
         document.getElementById('modalTitle').innerText = "Eintrag bearbeiten";
         document.getElementById('adminUnterrichtEditArea').style.display = 'block';
 
         document.getElementById('editUFach').value = item.fach;
-        document.getElementById('editUKuerzel').value = getItemKuerzel(item);
+        document.getElementById('editUKuerzel').value = kr;
+        document.getElementById('editURaum').value = item.raum || m.raum || '';
+        document.getElementById('editUPasswort').value = m.passwort || '';
     }
 
     function speichereUnterrichtEdit() {
         if ((!istAdmin && !istStundenplanZugang) || aktuellerUEditIndex === null) return;
         var f = document.getElementById('editUFach').value.trim();
         var k = document.getElementById('editUKuerzel').value.trim();
+        var r = document.getElementById('editURaum').value.trim();
+        var pw = document.getElementById('editUPasswort').value.trim();
+
         if (f && k) {
-            klassenUnterricht[aktuellesObjekt][aktuellerUEditIndex] = { fach: f, kuerzel: k };
+            klassenUnterricht[aktuellesObjekt][aktuellerUEditIndex] = { fach: f, kuerzel: k, raum: r };
+            if (!lehrerMeta[k]) {
+                lehrerMeta[k] = { name: k, passwort: pw, raum: r };
+            } else {
+                lehrerMeta[k].passwort = pw;
+                if (r) lehrerMeta[k].raum = r;
+            }
+            if (r && datenRaeume.indexOf(r) === -1) {
+                datenRaeume.push(r);
+            }
+            speichereStammdatenLokal();
             localStorage.setItem('vpmobil24_unterricht', JSON.stringify(klassenUnterricht));
             renderUnterrichtKarten();
             speichereDatenInCloud();
@@ -2708,7 +2752,6 @@
             userUnterrichtFilter[aktuellesObjekt] = deaktivierte;
             localStorage.setItem('vpmobil24_ufilter', JSON.stringify(userUnterrichtFilter));
 
-            // Wenn beim Abwählen eines Fachs (Kürzels) in der aktuellen Woche ein 1. Kürzel ausfällt und ein 2. Kürzel bleibt:
             var planKey = getKlassenPlanKey();
             var planObj = draftPlaene[planKey] || publishedPlaene[planKey];
             if (planObj) {
@@ -2899,7 +2942,6 @@
             newData['redR' + i] = document.getElementById('checkRedRaum' + i).checked;
         }
 
-        // Regel für 2 Kürzel (z. B. "Brt Doe") und Ausfall eines Kürzels im Info-Feld
         var lTokens = (newData.lehrer1 || '').trim().split(/\s+/).filter(Boolean);
         if (!newData.info && lTokens.length >= 2 && newData.redL1) {
             var ausfallName = getLehrerAnzeigeName(lTokens[0]);
