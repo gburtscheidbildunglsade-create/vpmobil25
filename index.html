@@ -1024,24 +1024,24 @@
             <span id="entwurfStatusText" class="draft-badge">Alle Pläne sind aktuell veröffentlicht.</span>
         </div>
 
-        <!-- STUNDENPLAN-ZUGANG BEREICH: REGULÄREN PLAN FÜR ZEITRAUM ANLEGEN (OHNE ROT) -->
+        <!-- STUNDENPLAN-ZUGANG BEREICH: DATUM AN DER STARTSEITE EINTIPPEN & BIS ENDDATUM HOCHLADEN (OHNE ROT) -->
         <div id="stundenplanZugangContainer" class="stp-panel-box" style="display: none;">
-            <div class="stp-panel-title">Stundenplan für Zeitraum (ohne Rot)</div>
+            <div class="stp-panel-title">Stundenplan für Zeitraum hochladen (ohne Rot)</div>
             <div style="margin-bottom:8px;">
                 <label class="stp-mini-label">Klasse auswählen</label>
                 <select id="stpZielKlasseSelect" class="stp-input"></select>
             </div>
             <div class="stp-date-grid">
                 <div>
-                    <label class="stp-mini-label">Von Datum</label>
+                    <label class="stp-mini-label">Startdatum (Datum eintippen)</label>
                     <input type="date" id="stpVonDatum" class="stp-input">
                 </div>
                 <div>
-                    <label class="stp-mini-label">Bis Datum</label>
+                    <label class="stp-mini-label">Enddatum (bis Datum)</label>
                     <input type="date" id="stpBisDatum" class="stp-input">
                 </div>
             </div>
-            <button type="button" class="stp-btn stp-btn-green" style="width:100%;" onclick="speichereStundenplanZeitraum()">Stundenplan für Zeitraum speichern</button>
+            <button type="button" class="stp-btn stp-btn-green" style="width:100%;" onclick="speichereStundenplanZeitraum()">Gesamten Stundenplan für Zeitraum hochladen</button>
 
             <div class="stp-btn-row">
                 <button type="button" class="stp-btn stp-btn-blue" onclick="oeffneStammdatenScreen()">Klassen, Kürzel &amp; Räume</button>
@@ -1304,7 +1304,7 @@
             <button type="button" class="modal-btn" style="background:#34c759; margin-top:10px;" onclick="speichereAdminOeffentlichesDatum()">Datum übernehmen</button>
         </div>
 
-        <!-- STUNDE BEARBEITEN (ADMIN = VERTRETUNG IN ROT, STUNDENPLAN = REGULÄR OHNE ROT) -->
+        <!-- STUNDE BEARBEITEN (ADMIN = VERTRETUNG IN ROT FÜR DIESEN TAG, STUNDENPLAN = REGULÄR OHNE ROT) -->
         <div id="adminBearbeitenArea" style="display:none;">
             <div class="sub-section-title">Auswahlhilfe (Kürzel / Fach / Raum)</div>
             <div id="schnellAuswahlKuerzel" class="quick-pick-row"></div>
@@ -1352,12 +1352,12 @@
                 <input type="text" id="editInfo" class="modal-input" placeholder="z.B. Deu Herr Burtscheid fällt aus">
             </div>
 
-            <button class="modal-btn" style="background:#34c759; margin-top:12px;" onclick="speichereEntwurfBlock()">Stunde speichern</button>
-            <button class="modal-btn" style="background:#ff3b30;" onclick="loescheEntwurfBlock()">Stunde komplett löschen</button>
+            <button class="modal-btn" style="background:#34c759; margin-top:12px;" onclick="speichereEntwurfBlock()">Stunde für diesen Tag speichern</button>
+            <button class="modal-btn" style="background:#ff3b30;" onclick="loescheEntwurfBlock()">Stunde für diesen Tag löschen</button>
         </div>
 
         <div id="adminTagArea" style="display:none;">
-            <label class="stp-mini-label">Tages-Info / Hinweis (gilt für ALLE Klassen an diesem Tag):</label>
+            <label class="stp-mini-label">Tages-Info / Hinweis (gilt für diesen Tag):</label>
             <textarea id="editTagInfo" class="modal-input" rows="3" placeholder="z.B. Projekttag oder Ausfall..."></textarea>
             <button class="modal-btn" style="background:#34c759; margin-top:8px;" onclick="speichereTagInfo()">Tages-Info speichern</button>
         </div>
@@ -1512,11 +1512,21 @@
     var aktuellerTagIndex = null;
     var aktuellerUEditIndex = null;
 
+    // Basis-Stundenplan von "stundenplan" (bleibt bei stundenplan-Aktionen stabil)
+    var stundenplanBasis = JSON.parse(localStorage.getItem('vplan25_stp_basis') || '{}');
+    // Unveröffentlichter Admin-Entwurf des gesamten Zeitraum-Plans (mit Tages-Änderungen in Rot)
+    var adminEntwurfPlaene = JSON.parse(localStorage.getItem('vplan25_admin_entwurf') || '{}');
+    // Veröffentlichte Pläne für Schüler/Lehrer/Räume
     var publishedPlaene = JSON.parse(localStorage.getItem('vpmobil24_published') || '{}');
+    // Legacy draftPlaene Sync
     var draftPlaene = JSON.parse(localStorage.getItem('vpmobil24_drafts') || '{}');
+
     var dayMeta = JSON.parse(localStorage.getItem('vpmobil24_daymeta') || '{}');
     var klassenUnterricht = JSON.parse(localStorage.getItem('vpmobil24_unterricht') || '{}');
     var adminOeffentlichesDatum = localStorage.getItem('vplan25_admin_pub_date') || '';
+    var stpStartDatum = localStorage.getItem('vplan25_stp_start_date') || '';
+    var stpEndDatum = localStorage.getItem('vplan25_stp_end_date') || '';
+
     var lastPublishedAt = localStorage.getItem('vpmobil24_last_published_at') || '';
     var lastExportToken = localStorage.getItem('vpmobil24_last_export_token') || '';
     var geseheneExportTokens = JSON.parse(localStorage.getItem('vpmobil24_seen_export_tokens') || '[]');
@@ -1526,7 +1536,7 @@
 
     var userUnterrichtFilter = JSON.parse(localStorage.getItem('vpmobil24_ufilter') || '{}');
     var tempUnterrichtSelection = [];
-    var hatUnveroeffentlichteAenderungen = Object.keys(draftPlaene).length > 0;
+    var hatUnveroeffentlichteAenderungen = Object.keys(adminEntwurfPlaene).length > 0 || Object.keys(draftPlaene).length > 0;
     var istGeradeAmSpeichern = false;
     var roterBannerTimeout = null;
 
@@ -1594,6 +1604,10 @@
         if (stpBox) {
             stpBox.style.display = istStundenplanZugang ? 'block' : 'none';
         }
+        var vonInput = document.getElementById('stpVonDatum');
+        var bisInput = document.getElementById('stpBisDatum');
+        if (vonInput && stpStartDatum) vonInput.value = stpStartDatum;
+        if (bisInput && stpEndDatum) bisInput.value = stpEndDatum;
         aktualisiereAdminStatusAnzeige();
     }
 
@@ -1776,8 +1790,9 @@
         if (datumBtn) {
             datumBtn.innerText = adminOeffentlichesDatum ? ('Datum: ' + adminOeffentlichesDatum + ' (tippen)') : 'Datum wählen (tippen)';
         }
+        hatUnveroeffentlichteAenderungen = Object.keys(adminEntwurfPlaene).length > 0 || Object.keys(draftPlaene).length > 0;
         if (hatUnveroeffentlichteAenderungen) {
-            statusTxt.innerText = "Unveröffentlichte Vertretungen vorhanden!";
+            statusTxt.innerText = "Unveröffentlichter Zeitraum-Plan / Änderungen bereit zum Veröffentlichen!";
             statusTxt.style.color = "#d35400";
         } else {
             statusTxt.innerText = "Alle Pläne sind aktuell veröffentlicht.";
@@ -1825,22 +1840,36 @@
         var bisStr = document.getElementById('stpBisDatum').value;
 
         if (!klasse || !vonStr || !bisStr) {
-            alert("Bitte Klasse, Von-Datum und Bis-Datum wählen!");
+            alert("Bitte Klasse, Startdatum und Enddatum eingeben!");
             return;
         }
 
         var vonDate = new Date(vonStr + "T00:00:00");
         var bisDate = new Date(bisStr + "T00:00:00");
         if (vonDate > bisDate) {
-            alert("Von-Datum darf nicht nach Bis-Datum liegen!");
+            alert("Startdatum darf nicht nach Enddatum liegen!");
             return;
         }
 
+        stpStartDatum = vonStr;
+        stpEndDatum = bisStr;
+        localStorage.setItem('vplan25_stp_start_date', stpStartDatum);
+        localStorage.setItem('vplan25_stp_end_date', stpEndDatum);
+
+        // Basisplan für die Klasse holen (komplett ohne Rot)
         var basisPlan = {};
-        for (var k in publishedPlaene) {
-            if (k.indexOf(klasse + "_") === 0) {
-                basisPlan = bereinigeOhneRot(publishedPlaene[k]);
+        for (var bKey in stundenplanBasis) {
+            if (bKey.indexOf(klasse + "_") === 0) {
+                basisPlan = bereinigeOhneRot(stundenplanBasis[bKey]);
                 break;
+            }
+        }
+        if (Object.keys(basisPlan).length === 0) {
+            for (var pKeyExisting in publishedPlaene) {
+                if (pKeyExisting.indexOf(klasse + "_") === 0) {
+                    basisPlan = bereinigeOhneRot(publishedPlaene[pKeyExisting]);
+                    break;
+                }
             }
         }
 
@@ -1851,28 +1880,34 @@
             var diffToMon = (day === 0 ? -6 : 1) - day;
             var mon = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + diffToMon);
             var wId = mon.getFullYear() + '-' + String(mon.getMonth() + 1).padStart(2, '0') + '-' + String(mon.getDate()).padStart(2, '0');
-            var pKey = klasse + '_' + wId;
-            if (gesammelteWochenKeys.indexOf(pKey) === -1) {
-                gesammelteWochenKeys.push(pKey);
+            var key = klasse + '_' + wId;
+            if (gesammelteWochenKeys.indexOf(key) === -1) {
+                gesammelteWochenKeys.push(key);
             }
             cur.setDate(cur.getDate() + 1);
         }
 
-        gesammelteWochenKeys.forEach(function(pKey) {
-            publishedPlaene[pKey] = bereinigeOhneRot(basisPlan);
+        // 1. Bei stundenplan den regulären Basisplan speichern (unverändert, ohne Rot)
+        // 2. Für admin den gesamten Zeitraum-Plan als UNVERÖFFENTLICHTEN Entwurf bereitstellen
+        gesammelteWochenKeys.forEach(function(key) {
+            var saubererPlan = bereinigeOhneRot(basisPlan);
+            stundenplanBasis[key] = JSON.parse(JSON.stringify(saubererPlan));
+            adminEntwurfPlaene[key] = JSON.parse(JSON.stringify(saubererPlan));
         });
 
-        localStorage.setItem('vpmobil24_published', JSON.stringify(publishedPlaene));
+        localStorage.setItem('vplan25_stp_basis', JSON.stringify(stundenplanBasis));
+        localStorage.setItem('vplan25_admin_entwurf', JSON.stringify(adminEntwurfPlaene));
+        aktualisiereAdminStatusAnzeige();
         speichereDatenInCloud();
 
         aktuellesObjekt = klasse;
         aktuellerModus = 'klassen';
-        zeigeAppleInfoPopup("Stundenplan für " + klasse + " von " + vonStr + " bis " + bisStr + " gespeichert (ohne Rot)");
+        zeigeAppleInfoPopup("Stundenplan für " + klasse + " von " + vonStr + " bis " + bisStr + " hochgeladen (bei Admin unveröffentlicht bereit)");
     }
 
     function oeffneStundenplanKlasseDirekt() {
         var klasse = document.getElementById('stpZielKlasseSelect').value || datenKlassen[0];
-        var vonStr = document.getElementById('stpVonDatum').value;
+        var vonStr = document.getElementById('stpVonDatum').value || stpStartDatum;
         var offset = 0;
         if (vonStr) {
             var targetMon = getMontagIsoFuerDatum(new Date(vonStr + "T00:00:00"));
@@ -2454,6 +2489,16 @@
         return false;
     }
 
+    function getAktivenPlanFuerRolle(planKey) {
+        if (istStundenplanZugang) {
+            return stundenplanBasis[planKey] || publishedPlaene[planKey] || {};
+        }
+        if (istAdmin) {
+            return adminEntwurfPlaene[planKey] || draftPlaene[planKey] || stundenplanBasis[planKey] || publishedPlaene[planKey] || {};
+        }
+        return publishedPlaene[planKey] || {};
+    }
+
     function zeigePlan() {
         if (!aktuellesObjekt) return;
         document.getElementById('planObjektTitel').innerText = aktuellesObjekt;
@@ -2462,9 +2507,7 @@
         document.getElementById('planWocheTitel').innerText = wochenDaten[0].titelDatum + " - " + wochenDaten[4].titelDatum + " " + wochenDaten[4].jahr + " (" + wochenDaten[0].wochenTyp + ")";
 
         var planKey = getKlassenPlanKey();
-        var aktiverPlanDaten = istAdmin
-            ? (draftPlaene[planKey] || publishedPlaene[planKey] || {})
-            : (publishedPlaene[planKey] || {});
+        var aktiverPlanDaten = getAktivenPlanFuerRolle(planKey);
 
         for (var t = 0; t < 5; t++) {
             var metaKey = getDayMetaKey(t);
@@ -2749,7 +2792,10 @@
             localStorage.setItem('vpmobil24_ufilter', JSON.stringify(userUnterrichtFilter));
 
             var planKey = getKlassenPlanKey();
-            var planObj = draftPlaene[planKey] || publishedPlaene[planKey];
+            var planObj = istAdmin
+                ? (adminEntwurfPlaene[planKey] || stundenplanBasis[planKey] || publishedPlaene[planKey])
+                : (stundenplanBasis[planKey] || publishedPlaene[planKey]);
+
             if (planObj) {
                 var geaendert = false;
                 for (var cKey in planObj) {
@@ -2775,13 +2821,12 @@
                 }
                 if (geaendert) {
                     if (istAdmin) {
-                        draftPlaene[planKey] = planObj;
-                        hatUnveroeffentlichteAenderungen = true;
-                        localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
+                        adminEntwurfPlaene[planKey] = planObj;
+                        localStorage.setItem('vplan25_admin_entwurf', JSON.stringify(adminEntwurfPlaene));
                         aktualisiereAdminStatusAnzeige();
-                    } else {
-                        publishedPlaene[planKey] = bereinigeOhneRot(planObj);
-                        localStorage.setItem('vpmobil24_published', JSON.stringify(publishedPlaene));
+                    } else if (istStundenplanZugang) {
+                        stundenplanBasis[planKey] = bereinigeOhneRot(planObj);
+                        localStorage.setItem('vplan25_stp_basis', JSON.stringify(stundenplanBasis));
                     }
                 }
             }
@@ -2872,9 +2917,7 @@
         aktuellerCellKey = cellKey;
         aktuellerTagIndex = null;
         var planKey = getKlassenPlanKey();
-        var aktiverPlan = istAdmin
-            ? (draftPlaene[planKey] || publishedPlaene[planKey] || {})
-            : (publishedPlaene[planKey] || {});
+        var aktiverPlan = getAktivenPlanFuerRolle(planKey);
         var rawD = aktiverPlan[cellKey] || null;
         var d = normalisiereBlockDaten(rawD) || { fach1: "", lehrer1: "", raum1: "", info: "" };
 
@@ -2885,13 +2928,16 @@
             return;
         }
 
+        var wochenDaten = getWochenTageDaten(schnelleWocheOffset);
+        var tagIdx = parseInt(cellKey.split('_')[1], 10);
+        var tagLabel = (wochenDaten[tagIdx] ? (wochenDaten[tagIdx].kurz + " " + wochenDaten[tagIdx].datum) : "");
+
         zeigeStandardModal();
         document.getElementById('modalTitle').innerText = istAdmin
-            ? ("Vertretung bearbeiten (" + aktuellesObjekt + ")")
-            : ("Stundenplan bearbeiten (" + aktuellesObjekt + ")");
+            ? ("Vertretung / Stunde (" + aktuellesObjekt + " · " + tagLabel + ")")
+            : ("Stundenplan (" + aktuellesObjekt + " · " + tagLabel + ")");
         renderSchnellAuswahlLeisten();
 
-        // Bei stundenplan komplett ohne Rot-Checkboxen
         for (var rIdx = 1; rIdx <= 3; rIdx++) {
             var rowEl = document.getElementById('redCheckRow' + rIdx);
             if (rowEl) rowEl.style.display = istAdmin ? 'block' : 'none';
@@ -2951,22 +2997,22 @@
         }
 
         if (istAdmin) {
-            if (!draftPlaene[planKey]) {
-                draftPlaene[planKey] = JSON.parse(JSON.stringify(publishedPlaene[planKey] || {}));
+            // Änderung nur in adminEntwurfPlaene für diesen Tag speichern; stundenplanBasis bleibt unberührt
+            if (!adminEntwurfPlaene[planKey]) {
+                adminEntwurfPlaene[planKey] = JSON.parse(JSON.stringify(stundenplanBasis[planKey] || publishedPlaene[planKey] || {}));
             }
-            draftPlaene[planKey][aktuellerCellKey] = newData;
+            adminEntwurfPlaene[planKey][aktuellerCellKey] = newData;
             markiereTagAlsGeaendert(planKey, tagIndex);
-            hatUnveroeffentlichteAenderungen = true;
-            localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
+            localStorage.setItem('vplan25_admin_entwurf', JSON.stringify(adminEntwurfPlaene));
             aktualisiereAdminStatusAnzeige();
             speichereDatenInCloud();
-        } else {
-            // stundenplan-Zugang speichert regulären Plan direkt ohne Rot
-            if (!publishedPlaene[planKey]) {
-                publishedPlaene[planKey] = {};
+        } else if (istStundenplanZugang) {
+            // stundenplan ändert den regulären Basisplan (ohne Rot)
+            if (!stundenplanBasis[planKey]) {
+                stundenplanBasis[planKey] = {};
             }
-            publishedPlaene[planKey][aktuellerCellKey] = bereinigeOhneRot({ [aktuellerCellKey]: newData })[aktuellerCellKey];
-            localStorage.setItem('vpmobil24_published', JSON.stringify(publishedPlaene));
+            stundenplanBasis[planKey][aktuellerCellKey] = bereinigeOhneRot({ [aktuellerCellKey]: newData })[aktuellerCellKey];
+            localStorage.setItem('vplan25_stp_basis', JSON.stringify(stundenplanBasis));
             speichereDatenInCloud();
         }
 
@@ -2980,19 +3026,18 @@
         var tagIndex = parseInt(aktuellerCellKey.split('_')[1], 10);
 
         if (istAdmin) {
-            if (!draftPlaene[planKey]) {
-                draftPlaene[planKey] = JSON.parse(JSON.stringify(publishedPlaene[planKey] || {}));
+            if (!adminEntwurfPlaene[planKey]) {
+                adminEntwurfPlaene[planKey] = JSON.parse(JSON.stringify(stundenplanBasis[planKey] || publishedPlaene[planKey] || {}));
             }
-            delete draftPlaene[planKey][aktuellerCellKey];
+            delete adminEntwurfPlaene[planKey][aktuellerCellKey];
             markiereTagAlsGeaendert(planKey, tagIndex);
-            hatUnveroeffentlichteAenderungen = true;
-            localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
+            localStorage.setItem('vplan25_admin_entwurf', JSON.stringify(adminEntwurfPlaene));
             aktualisiereAdminStatusAnzeige();
             speichereDatenInCloud();
-        } else {
-            if (publishedPlaene[planKey]) {
-                delete publishedPlaene[planKey][aktuellerCellKey];
-                localStorage.setItem('vpmobil24_published', JSON.stringify(publishedPlaene));
+        } else if (istStundenplanZugang) {
+            if (stundenplanBasis[planKey]) {
+                delete stundenplanBasis[planKey][aktuellerCellKey];
+                localStorage.setItem('vplan25_stp_basis', JSON.stringify(stundenplanBasis));
                 speichereDatenInCloud();
             }
         }
@@ -3027,8 +3072,10 @@
         }
         aktualisiereStartStatusZeilen();
 
-        for (var k in draftPlaene) {
-            publishedPlaene[k] = JSON.parse(JSON.stringify(draftPlaene[k]));
+        var quellePlaene = Object.keys(adminEntwurfPlaene).length > 0 ? adminEntwurfPlaene : draftPlaene;
+
+        for (var k in quellePlaene) {
+            publishedPlaene[k] = JSON.parse(JSON.stringify(quellePlaene[k]));
 
             var parts = k.split('_');
             if (parts.length >= 2) {
@@ -3064,8 +3111,10 @@
         localStorage.setItem('vpmobil24_published', JSON.stringify(publishedPlaene));
         localStorage.setItem('vpmobil24_daymeta', JSON.stringify(dayMeta));
 
-        var draftsBackup = JSON.parse(JSON.stringify(draftPlaene));
+        var draftsBackup = JSON.parse(JSON.stringify(adminEntwurfPlaene));
+        adminEntwurfPlaene = {};
         draftPlaene = {};
+        localStorage.removeItem('vplan25_admin_entwurf');
         localStorage.removeItem('vpmobil24_drafts');
 
         var success = await speichereDatenInCloud();
@@ -3076,15 +3125,13 @@
         }
 
         if (success === false) {
-            draftPlaene = draftsBackup;
-            localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
-            hatUnveroeffentlichteAenderungen = Object.keys(draftPlaene).length > 0;
+            adminEntwurfPlaene = draftsBackup;
+            localStorage.setItem('vplan25_admin_entwurf', JSON.stringify(adminEntwurfPlaene));
             aktualisiereAdminStatusAnzeige();
             alert("Fehler beim Hochladen in die Cloud! Bitte Internetverbindung prüfen und erneut auf Veröffentlichen drücken.");
             return;
         }
 
-        hatUnveroeffentlichteAenderungen = false;
         aktualisiereAdminStatusAnzeige();
 
         if (document.getElementById('planScreen').classList.contains('active') && aktuellesObjekt) {
@@ -3119,6 +3166,16 @@
                     if (data.record.publishedPlaene) {
                         publishedPlaene = data.record.publishedPlaene;
                         localStorage.setItem('vpmobil24_published', JSON.stringify(publishedPlaene));
+                    }
+
+                    if (data.record.stundenplanBasis) {
+                        stundenplanBasis = data.record.stundenplanBasis;
+                        localStorage.setItem('vplan25_stp_basis', JSON.stringify(stundenplanBasis));
+                    }
+
+                    if (data.record.adminEntwurfPlaene) {
+                        adminEntwurfPlaene = data.record.adminEntwurfPlaene;
+                        localStorage.setItem('vplan25_admin_entwurf', JSON.stringify(adminEntwurfPlaene));
                     }
 
                     if (data.record.lastPublishedAt) {
@@ -3172,6 +3229,8 @@
             let responseUrl = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`;
             let payload = {
                 publishedPlaene: publishedPlaene,
+                stundenplanBasis: stundenplanBasis,
+                adminEntwurfPlaene: adminEntwurfPlaene,
                 draftPlaene: draftPlaene,
                 dayMeta: dayMeta,
                 klassenUnterricht: klassenUnterricht,
