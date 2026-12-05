@@ -188,6 +188,25 @@
             text-align: center;
         }
 
+        .stp-panel-box {
+            background-color: #f4f7fc;
+            border: 1px solid #c7d7f5;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+        }
+        .stp-btn {
+            border: none;
+            border-radius: 6px;
+            padding: 9px 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            color: #ffffff;
+            width: 100%;
+            background-color: #3b73e8;
+        }
+
         .fav-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -400,9 +419,10 @@
             background-color: #f2f2f7;
         }
 
-        #zugangsdatenScreen, #einstellungenScreen {
+        #zugangsdatenScreen, #einstellungenScreen, #stammdatenScreen {
             background-color: #f2f2f7;
             min-height: 100vh;
+            padding-bottom: 24px;
         }
         .zugang-top-nav {
             background-color: #ffffff;
@@ -483,6 +503,44 @@
             color: #6e6e73;
             margin-top: 12px;
         }
+
+        .stamm-box {
+            background: #ffffff;
+            margin: 12px;
+            border-radius: 10px;
+            padding: 12px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+        }
+        .stamm-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 4px;
+            border-bottom: 1px solid #ececef;
+            gap: 8px;
+            font-size: 14px;
+        }
+        .stamm-row:last-child { border-bottom: none; }
+        .stamm-input {
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 7px 8px;
+            font-size: 13px;
+            background: #ffffff;
+            color: #000000;
+            width: 100%;
+        }
+        .stamm-btn-sm {
+            border: none;
+            border-radius: 5px;
+            padding: 6px 9px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            color: #ffffff;
+            white-space: nowrap;
+        }
+
         .settings-container { padding: 15px; }
         .settings-group { background: white; border-radius: 10px; margin-bottom: 15px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
         .settings-item { padding: 14px 15px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; font-size: 15px; cursor: pointer; }
@@ -844,7 +902,12 @@
             </div>
             <div class="zugang-row">
                 <label for="inputBenutzer" class="zugang-row-label">Benutzer</label>
-                <input type="text" id="inputBenutzer" class="zugang-input" placeholder="Benutzername" autocomplete="off">
+                <select id="inputBenutzer" class="zugang-input" style="background: transparent;">
+                    <option value="schueler" selected>schueler</option>
+                    <option value="lehrer">lehrer</option>
+                    <option value="stundenplan">stundenplan</option>
+                    <option value="admin">admin</option>
+                </select>
             </div>
             <div class="zugang-row">
                 <label for="inputPasswort" class="zugang-row-label">Passwort</label>
@@ -879,6 +942,10 @@
         <div id="adminUploadContainer" class="admin-upload-box" style="display: none;">
             <button type="button" id="uploadBtn" class="upload-btn" onclick="veroeffentlicheAllePlaene()">Alle Pläne veröffentlichen</button>
             <span id="entwurfStatusText" class="draft-badge">Alle Pläne sind aktuell veröffentlicht.</span>
+        </div>
+
+        <div id="stundenplanPasswortBox" class="stp-panel-box" style="display: none;">
+            <button type="button" class="stp-btn" onclick="oeffnePasswortVerwaltung()">Passwörter (Lehrer, Klassen &amp; Räume)</button>
         </div>
 
         <div class="fav-grid" id="favoritenRaster"></div>
@@ -917,6 +984,45 @@
         </div>
 
         <div class="status-footer-lines" id="startStatusZeilen"></div>
+    </div>
+</div>
+
+<!-- PASSWÖRTER FÜR LEHRER, KLASSEN & RÄUME VERWALTEN -->
+<div id="stammdatenScreen" class="screen">
+    <div class="ios-top-nav">
+        <span class="ios-link" onclick="zeigeScreen('hauptmenueScreen')"><span class="ios-chevron-back">&lsaquo;</span></span>
+        <span style="font-weight:700;">Passwörter verwalten</span>
+        <span style="width:28px;"></span>
+    </div>
+
+    <div class="stamm-box">
+        <div class="modal-title">Lehrer-Passwörter</div>
+        <div style="display:grid; grid-template-columns: 1fr 1.2fr auto; gap:6px; margin-bottom:8px;">
+            <input type="text" id="neuLehrerPwKuerzel" class="stamm-input" placeholder="Lehrer (z.B. Brt)">
+            <input type="text" id="neuLehrerPwWert" class="stamm-input" placeholder="Passwort">
+            <button type="button" class="stamm-btn-sm" style="background:#2ecc71;" onclick="speichereLehrerPasswortNeu()">Speichern</button>
+        </div>
+        <div id="listeLehrerPasswoerter"></div>
+    </div>
+
+    <div class="stamm-box">
+        <div class="modal-title">Klassen-Passwörter</div>
+        <div style="display:grid; grid-template-columns: 1fr 1.2fr auto; gap:6px; margin-bottom:8px;">
+            <input type="text" id="neuKlassePwName" class="stamm-input" placeholder="Klasse (z.B. 06/1)">
+            <input type="text" id="neuKlassePwWert" class="stamm-input" placeholder="Passwort">
+            <button type="button" class="stamm-btn-sm" style="background:#2ecc71;" onclick="speichereKlassePasswortNeu()">Speichern</button>
+        </div>
+        <div id="listeKlassePasswoerter"></div>
+    </div>
+
+    <div class="stamm-box">
+        <div class="modal-title">Raum-Passwörter</div>
+        <div style="display:grid; grid-template-columns: 1fr 1.2fr auto; gap:6px; margin-bottom:8px;">
+            <input type="text" id="neuRaumPwName" class="stamm-input" placeholder="Raum (z.B. 123)">
+            <input type="text" id="neuRaumPwWert" class="stamm-input" placeholder="Passwort">
+            <button type="button" class="stamm-btn-sm" style="background:#2ecc71;" onclick="speichereRaumPasswortNeu()">Speichern</button>
+        </div>
+        <div id="listeRaumPasswoerter"></div>
     </div>
 </div>
 
@@ -1083,6 +1189,12 @@
         <div class="modal-title" id="modalTitle">Information</div>
         <div id="modalInfoBox" class="modal-info-text" style="display:none;"></div>
 
+        <div id="objektPasswortArea" style="display:none;">
+            <label id="objektPasswortLabel" style="font-size:12px; font-weight:700; color:#666; display:block;">Passwort:</label>
+            <input type="password" id="objektPasswortInput" class="modal-input" placeholder="Passwort eintragen">
+            <button type="button" class="modal-btn" style="background:#007aff; margin-top:10px;" onclick="pruefeObjektPasswort()">OK</button>
+        </div>
+
         <div id="adminBearbeitenArea" style="display:none;">
             <div class="sub-section-title">Block 1 (Hauptzeile)</div>
             <div style="display:flex; gap:6px;">
@@ -1200,7 +1312,7 @@
 
     initialisiereAppIconsUndManifest();
 
-    var datenKlassen = [
+    var datenKlassen = JSON.parse(localStorage.getItem('vplan25_klassen_list') || 'null') || [
         "01/1", "01/2", "01/3", "01/4", "02/1", "02/2", "02/3", "02/4", "03/1", "03/2", "03/3", "03/4", "04/1", "04/2", "04/3", "04/4",
         "05/1", "05/2", "05/3", "05/4", "05/5", "06/1", "06/2", "06/3", "06/4", "06/5",
         "07/1", "07/2", "07/3", "07/4", "08/1", "08/2", "08/3", "08/4", "09/1", "09/2",
@@ -1228,13 +1340,36 @@
 
     var datenLehrer = Object.keys(lehrerMeta);
 
-    var datenRaeume = [
+    var datenRaeume = JSON.parse(localStorage.getItem('vplan25_raeume_list') || 'null') || [
         "101", "102", "103", "104", "105", "107", "111a", "123", "124", "201", "203", "205",
         "206", "207", "208", "210", "211", "212", "213", "214", "215", "216", "217", "218",
         "219", "220", "222", "223", "224", "301", "303", "305", "306", "308", "310", "311",
         "312", "313", "314", "315", "316", "317", "318", "319", "320", "322", "323", "324",
         "401", "402", "403", "404", "Aula", "Aula1", "Aula2", "Aula3", "Mensa", "Flur", "SH", "TU 1", "TU 2"
     ];
+
+    var klassenPasswoerter = JSON.parse(localStorage.getItem('vplan25_klassen_pass') || '{}');
+    var raumPasswoerter = JSON.parse(localStorage.getItem('vplan25_raum_pass') || '{}');
+    var freigeschalteteObjekte = JSON.parse(localStorage.getItem('vplan25_unlocked_objs') || '[]');
+    var pendingObjektCallback = null;
+
+    function speichereAllePasswoerterLokal() {
+        datenKlassen = datenKlassen.slice().sort(function(a, b) {
+            return String(a).localeCompare(String(b), 'de', { sensitivity: 'base', numeric: true });
+        });
+        datenLehrer = Object.keys(lehrerMeta).sort(function(a, b) {
+            return String(a).localeCompare(String(b), 'de', { sensitivity: 'base', numeric: true });
+        });
+        datenRaeume = datenRaeume.slice().sort(function(a, b) {
+            return String(a).localeCompare(String(b), 'de', { sensitivity: 'base', numeric: true });
+        });
+
+        localStorage.setItem('vplan25_klassen_list', JSON.stringify(datenKlassen));
+        localStorage.setItem('vplan25_lehrer_meta', JSON.stringify(lehrerMeta));
+        localStorage.setItem('vplan25_raeume_list', JSON.stringify(datenRaeume));
+        localStorage.setItem('vplan25_klassen_pass', JSON.stringify(klassenPasswoerter));
+        localStorage.setItem('vplan25_raum_pass', JSON.stringify(raumPasswoerter));
+    }
 
     var aktiveSchuleId = parseInt(localStorage.getItem('vpmobil24_aktive_schule') || '1', 10);
     if ([1, 2, 3].indexOf(aktiveSchuleId) === -1) aktiveSchuleId = 1;
@@ -1252,6 +1387,7 @@
     var schnelleWocheOffset = 0;
     var istEingeloggt = false;
     var istAdmin = false;
+    var istStundenplanZugang = false;
     var istSchueler = false;
     var aktuellerCellKey = null;
     var aktuellerTagIndex = null;
@@ -1319,6 +1455,7 @@
         if (zugang && zugang.eingeloggt) {
             istEingeloggt = true;
             istAdmin = zugang.rolle === 'admin';
+            istStundenplanZugang = zugang.rolle === 'stundenplan';
             istSchueler = zugang.rolle === 'schueler';
             if (istSchueler && aktuellerModus !== 'klassen') {
                 aktuellerModus = 'klassen';
@@ -1326,6 +1463,7 @@
         } else {
             istEingeloggt = false;
             istAdmin = false;
+            istStundenplanZugang = false;
             istSchueler = false;
         }
         aktualisiereSchulHeader();
@@ -1355,7 +1493,7 @@
         }
         var bestehender = schulZugaenge[String(schuleId)];
         document.getElementById('inputSchulnummer').value = bestehender ? bestehender.schulnr : '';
-        document.getElementById('inputBenutzer').value = bestehender ? bestehender.rolle : '';
+        document.getElementById('inputBenutzer').value = bestehender ? bestehender.rolle : 'schueler';
         document.getElementById('inputPasswort').value = bestehender ? bestehender.passwort : '';
         zeigeScreen('zugangsdatenScreen');
     }
@@ -1476,6 +1614,7 @@
     function zeigeStandardModal() {
         document.getElementById('appleAlertContainer').style.display = 'none';
         document.getElementById('modalBoxContainer').style.display = 'block';
+        document.getElementById('objektPasswortArea').style.display = 'none';
         document.getElementById('adminBearbeitenArea').style.display = 'none';
         document.getElementById('adminTagArea').style.display = 'none';
         document.getElementById('adminUnterrichtEditArea').style.display = 'none';
@@ -1486,6 +1625,10 @@
     function aktualisiereAdminStatusAnzeige() {
         var box = document.getElementById('adminUploadContainer');
         var statusTxt = document.getElementById('entwurfStatusText');
+        var stpBox = document.getElementById('stundenplanPasswortBox');
+        if (stpBox) {
+            stpBox.style.display = istStundenplanZugang ? 'block' : 'none';
+        }
         if (!istAdmin) {
             if (box) box.style.display = 'none';
             return;
@@ -1501,6 +1644,179 @@
         }
     }
 
+    function oeffnePasswortVerwaltung() {
+        if (!istStundenplanZugang) return;
+        renderPasswortListen();
+        zeigeScreen('stammdatenScreen');
+    }
+
+    function renderPasswortListen() {
+        speichereAllePasswoerterLokal();
+
+        var lDiv = document.getElementById('listeLehrerPasswoerter');
+        var kDiv = document.getElementById('listeKlassePasswoerter');
+        var rDiv = document.getElementById('listeRaumPasswoerter');
+
+        lDiv.innerHTML = '';
+        datenLehrer.forEach(function(kr) {
+            var pw = (lehrerMeta[kr] && lehrerMeta[kr].passwort) ? lehrerMeta[kr].passwort : '';
+            lDiv.innerHTML +=
+                '<div class="stamm-row">' +
+                    '<span><strong>' + kr + '</strong> · Passwort: <code>' + (pw || '(keins)') + '</code></span>' +
+                    '<button type="button" class="stamm-btn-sm" style="background:#3b73e8;" onclick="bearbeitePasswort(\'lehrer\', \'' + kr + '\')">Passwort ändern</button>' +
+                '</div>';
+        });
+
+        kDiv.innerHTML = '';
+        datenKlassen.forEach(function(kl) {
+            var pw = klassenPasswoerter[kl] || '';
+            kDiv.innerHTML +=
+                '<div class="stamm-row">' +
+                    '<span><strong>' + kl + '</strong> · Passwort: <code>' + (pw || '(keins)') + '</code></span>' +
+                    '<button type="button" class="stamm-btn-sm" style="background:#3b73e8;" onclick="bearbeitePasswort(\'klassen\', \'' + kl + '\')">Passwort ändern</button>' +
+                '</div>';
+        });
+
+        rDiv.innerHTML = '';
+        datenRaeume.forEach(function(rm) {
+            var pw = raumPasswoerter[rm] || '';
+            rDiv.innerHTML +=
+                '<div class="stamm-row">' +
+                    '<span><strong>' + rm + '</strong> · Passwort: <code>' + (pw || '(keins)') + '</code></span>' +
+                    '<button type="button" class="stamm-btn-sm" style="background:#3b73e8;" onclick="bearbeitePasswort(\'raeume\', \'' + rm + '\')">Passwort ändern</button>' +
+                '</div>';
+        });
+    }
+
+    function speichereLehrerPasswortNeu() {
+        var kr = document.getElementById('neuLehrerPwKuerzel').value.trim();
+        var pw = document.getElementById('neuLehrerPwWert').value.trim();
+        if (!kr) return;
+        if (!lehrerMeta[kr]) lehrerMeta[kr] = { name: kr, passwort: pw };
+        else lehrerMeta[kr].passwort = pw;
+        document.getElementById('neuLehrerPwKuerzel').value = '';
+        document.getElementById('neuLehrerPwWert').value = '';
+        speichereAllePasswoerterLokal();
+        renderPasswortListen();
+        speichereDatenInCloud();
+    }
+
+    function speichereKlassePasswortNeu() {
+        var kl = document.getElementById('neuKlassePwName').value.trim();
+        var pw = document.getElementById('neuKlassePwWert').value.trim();
+        if (!kl) return;
+        if (datenKlassen.indexOf(kl) === -1) datenKlassen.push(kl);
+        if (pw) klassenPasswoerter[kl] = pw;
+        else delete klassenPasswoerter[kl];
+        document.getElementById('neuKlassePwName').value = '';
+        document.getElementById('neuKlassePwWert').value = '';
+        speichereAllePasswoerterLokal();
+        renderPasswortListen();
+        speichereDatenInCloud();
+    }
+
+    function speichereRaumPasswortNeu() {
+        var rm = document.getElementById('neuRaumPwName').value.trim();
+        var pw = document.getElementById('neuRaumPwWert').value.trim();
+        if (!rm) return;
+        if (datenRaeume.indexOf(rm) === -1) datenRaeume.push(rm);
+        if (pw) raumPasswoerter[rm] = pw;
+        else delete raumPasswoerter[rm];
+        document.getElementById('neuRaumPwName').value = '';
+        document.getElementById('neuRaumPwWert').value = '';
+        speichereAllePasswoerterLokal();
+        renderPasswortListen();
+        speichereDatenInCloud();
+    }
+
+    function bearbeitePasswort(typ, name) {
+        var altPw = '';
+        if (typ === 'lehrer') altPw = (lehrerMeta[name] && lehrerMeta[name].passwort) ? lehrerMeta[name].passwort : '';
+        if (typ === 'klassen') altPw = klassenPasswoerter[name] || '';
+        if (typ === 'raeume') altPw = raumPasswoerter[name] || '';
+
+        var neuPw = prompt("Neues Passwort für " + name + " (leer = kein Passwort):", altPw);
+        if (neuPw === null) return;
+        neuPw = neuPw.trim();
+
+        if (typ === 'lehrer') {
+            if (!lehrerMeta[name]) lehrerMeta[name] = { name: name, passwort: neuPw };
+            else lehrerMeta[name].passwort = neuPw;
+        } else if (typ === 'klassen') {
+            if (neuPw) klassenPasswoerter[name] = neuPw;
+            else delete klassenPasswoerter[name];
+        } else if (typ === 'raeume') {
+            if (neuPw) raumPasswoerter[name] = neuPw;
+            else delete raumPasswoerter[name];
+        }
+
+        speichereAllePasswoerterLokal();
+        renderPasswortListen();
+        speichereDatenInCloud();
+    }
+
+    function getBenoetigtesObjektPasswort(name, modus) {
+        if (modus === 'lehrer') {
+            var m = lehrerMeta[name];
+            return (m && m.passwort) ? m.passwort : "";
+        }
+        if (modus === 'klassen') {
+            return klassenPasswoerter[name] || "";
+        }
+        if (modus === 'raeume') {
+            return raumPasswoerter[name] || "";
+        }
+        return "";
+    }
+
+    function pruefeObjektZugriffUndAusfuehren(name, modus, onSuccess) {
+        if (istAdmin || istStundenplanZugang) {
+            onSuccess();
+            return;
+        }
+        var pwErforderlich = getBenoetigtesObjektPasswort(name, modus);
+        var lockKey = modus + ":" + name;
+        if (!pwErforderlich || freigeschalteteObjekte.indexOf(lockKey) !== -1) {
+            onSuccess();
+            return;
+        }
+
+        pendingObjektCallback = { key: lockKey, fn: onSuccess };
+        zeigeStandardModal();
+        document.getElementById('modalTitle').innerText = "Passwort eintragen";
+        document.getElementById('modalInfoBox').style.display = 'none';
+        document.getElementById('objektPasswortArea').style.display = 'block';
+        document.getElementById('objektPasswortLabel').innerText = "Passwort für " + name + ":";
+        document.getElementById('objektPasswortInput').value = "";
+        setTimeout(function() {
+            document.getElementById('objektPasswortInput').focus();
+        }, 50);
+    }
+
+    function pruefeObjektPasswort() {
+        if (!pendingObjektCallback) return;
+        var eingegeben = document.getElementById('objektPasswortInput').value.trim();
+        var parts = pendingObjektCallback.key.split(":");
+        var modus = parts[0];
+        var name = parts.slice(1).join(":");
+        var richtig = getBenoetigtesObjektPasswort(name, modus);
+
+        if (eingegeben !== richtig) {
+            alert("Falsches Passwort für " + name + "!");
+            return;
+        }
+
+        if (freigeschalteteObjekte.indexOf(pendingObjektCallback.key) === -1) {
+            freigeschalteteObjekte.push(pendingObjektCallback.key);
+            localStorage.setItem('vplan25_unlocked_objs', JSON.stringify(freigeschalteteObjekte));
+        }
+
+        var cb = pendingObjektCallback.fn;
+        pendingObjektCallback = null;
+        closeModal();
+        cb();
+    }
+
     function zeigeScreen(screenId) {
         document.querySelectorAll('.screen').forEach(function(s) { s.classList.remove('active'); });
         document.getElementById(screenId).classList.add('active');
@@ -1514,11 +1830,11 @@
 
     function speichereZugang() {
         var schulnrEl = document.getElementById('inputSchulnummer');
-        var benutzerEl = document.getElementById('inputBenutzer');
+        var rolleEl = document.getElementById('inputBenutzer');
         var passEl = document.getElementById('inputPasswort');
 
         var schulnr = schulnrEl ? schulnrEl.value.trim() : '';
-        var rolle = benutzerEl ? benutzerEl.value.trim().toLowerCase() : '';
+        var rolle = rolleEl ? rolleEl.value.trim().toLowerCase() : '';
         var pass = passEl ? passEl.value.trim() : '';
 
         var gueltig = false;
@@ -1679,23 +1995,25 @@
     }
 
     function waehleAuswahlEintrag(name, modus) {
-        if (auswahlAlsFavoritModus) {
-            var bestehenderIdx = favoriten.findIndex(function(f) { return f.name === name && f.modus === modus; });
-            if (bestehenderIdx > -1) {
-                favoriten.splice(bestehenderIdx, 1);
-            } else {
-                if (typeof aktiverFavoritSlotIndex === 'number' && aktiverFavoritSlotIndex >= 0 && aktiverFavoritSlotIndex < 5) {
-                    favoriten.splice(aktiverFavoritSlotIndex, 0, { name: name, modus: modus });
-                    if (favoriten.length > 5) favoriten.pop();
+        pruefeObjektZugriffUndAusfuehren(name, modus, function() {
+            if (auswahlAlsFavoritModus) {
+                var bestehenderIdx = favoriten.findIndex(function(f) { return f.name === name && f.modus === modus; });
+                if (bestehenderIdx > -1) {
+                    favoriten.splice(bestehenderIdx, 1);
                 } else {
-                    favoriten.push({ name: name, modus: modus });
+                    if (typeof aktiverFavoritSlotIndex === 'number' && aktiverFavoritSlotIndex >= 0 && aktiverFavoritSlotIndex < 5) {
+                        favoriten.splice(aktiverFavoritSlotIndex, 0, { name: name, modus: modus });
+                        if (favoriten.length > 5) favoriten.pop();
+                    } else {
+                        favoriten.push({ name: name, modus: modus });
+                    }
                 }
+                speichereFavoritenLokal();
             }
-            speichereFavoritenLokal();
-        }
-        auswahlAlsFavoritModus = false;
-        aktiverFavoritSlotIndex = null;
-        ladePlanAnsicht(name, modus, 0);
+            auswahlAlsFavoritModus = false;
+            aktiverFavoritSlotIndex = null;
+            ladePlanAnsicht(name, modus, 0);
+        });
     }
 
     function ladePlanAnsicht(name, modus, customOffset) {
@@ -1705,13 +2023,15 @@
         }
         if (istSchueler && modus !== 'klassen') return;
 
-        aktuellesObjekt = name;
-        aktuellerModus = modus || 'klassen';
-        aktualisiereSchulHeader();
-        schnelleWocheOffset = (typeof customOffset === 'number') ? customOffset : 0;
+        pruefeObjektZugriffUndAusfuehren(name, modus, function() {
+            aktuellesObjekt = name;
+            aktuellerModus = modus || 'klassen';
+            aktualisiereSchulHeader();
+            schnelleWocheOffset = (typeof customOffset === 'number') ? customOffset : 0;
 
-        aktualisiereSucheZeitstempel();
-        zeigePlan();
+            aktualisiereSucheZeitstempel();
+            zeigePlan();
+        });
     }
 
     function wocheWechseln(richtung) {
@@ -2063,7 +2383,7 @@
 
         if (!lehrerMeta[kuerzel]) {
             lehrerMeta[kuerzel] = { name: kuerzel, passwort: "" };
-            localStorage.setItem('vplan25_lehrer_meta', JSON.stringify(lehrerMeta));
+            speichereAllePasswoerterLokal();
         }
 
         localStorage.setItem('vpmobil24_unterricht', JSON.stringify(klassenUnterricht));
@@ -2111,7 +2431,7 @@
                 name: nm || k,
                 passwort: pw
             };
-            localStorage.setItem('vplan25_lehrer_meta', JSON.stringify(lehrerMeta));
+            speichereAllePasswoerterLokal();
             localStorage.setItem('vpmobil24_unterricht', JSON.stringify(klassenUnterricht));
             renderUnterrichtKarten();
             speichereDatenInCloud();
