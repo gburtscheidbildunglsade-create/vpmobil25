@@ -1353,7 +1353,7 @@
     var freigeschalteteObjekte = JSON.parse(localStorage.getItem('vplan25_unlocked_objs') || '[]');
     var pendingObjektCallback = null;
 
-    function speichereAllePasswoerterLokal() {
+    function sortiereListenUndSpeichereLokal() {
         datenKlassen = datenKlassen.slice().sort(function(a, b) {
             return String(a).localeCompare(String(b), 'de', { sensitivity: 'base', numeric: true });
         });
@@ -1651,7 +1651,7 @@
     }
 
     function renderPasswortListen() {
-        speichereAllePasswoerterLokal();
+        sortiereListenUndSpeichereLokal();
 
         var lDiv = document.getElementById('listeLehrerPasswoerter');
         var kDiv = document.getElementById('listeKlassePasswoerter');
@@ -1696,7 +1696,7 @@
         else lehrerMeta[kr].passwort = pw;
         document.getElementById('neuLehrerPwKuerzel').value = '';
         document.getElementById('neuLehrerPwWert').value = '';
-        speichereAllePasswoerterLokal();
+        sortiereListenUndSpeichereLokal();
         renderPasswortListen();
         speichereDatenInCloud();
     }
@@ -1710,7 +1710,7 @@
         else delete klassenPasswoerter[kl];
         document.getElementById('neuKlassePwName').value = '';
         document.getElementById('neuKlassePwWert').value = '';
-        speichereAllePasswoerterLokal();
+        sortiereListenUndSpeichereLokal();
         renderPasswortListen();
         speichereDatenInCloud();
     }
@@ -1724,7 +1724,7 @@
         else delete raumPasswoerter[rm];
         document.getElementById('neuRaumPwName').value = '';
         document.getElementById('neuRaumPwWert').value = '';
-        speichereAllePasswoerterLokal();
+        sortiereListenUndSpeichereLokal();
         renderPasswortListen();
         speichereDatenInCloud();
     }
@@ -1750,7 +1750,7 @@
             else delete raumPasswoerter[name];
         }
 
-        speichereAllePasswoerterLokal();
+        sortiereListenUndSpeichereLokal();
         renderPasswortListen();
         speichereDatenInCloud();
     }
@@ -2383,7 +2383,7 @@
 
         if (!lehrerMeta[kuerzel]) {
             lehrerMeta[kuerzel] = { name: kuerzel, passwort: "" };
-            speichereAllePasswoerterLokal();
+            sortiereListenUndSpeichereLokal();
         }
 
         localStorage.setItem('vpmobil24_unterricht', JSON.stringify(klassenUnterricht));
@@ -2431,7 +2431,7 @@
                 name: nm || k,
                 passwort: pw
             };
-            speichereAllePasswoerterLokal();
+            sortiereListenUndSpeichereLokal();
             localStorage.setItem('vpmobil24_unterricht', JSON.stringify(klassenUnterricht));
             renderUnterrichtKarten();
             speichereDatenInCloud();
@@ -2739,6 +2739,41 @@
                         localStorage.setItem('vpmobil24_unterricht', JSON.stringify(klassenUnterricht));
                     }
 
+                    if (data.record.lehrerMeta) {
+                        Object.keys(data.record.lehrerMeta).forEach(function(kr) {
+                            var remoteM = data.record.lehrerMeta[kr];
+                            var localM = lehrerMeta[kr] || { name: kr, passwort: "" };
+                            lehrerMeta[kr] = {
+                                name: remoteM.name || localM.name || kr,
+                                passwort: (remoteM.passwort !== undefined && remoteM.passwort !== "") ? remoteM.passwort : (localM.passwort || "")
+                            };
+                        });
+                    }
+                    if (Array.isArray(data.record.datenKlassen)) {
+                        data.record.datenKlassen.forEach(function(kl) {
+                            if (datenKlassen.indexOf(kl) === -1) datenKlassen.push(kl);
+                        });
+                    }
+                    if (Array.isArray(data.record.datenRaeume)) {
+                        data.record.datenRaeume.forEach(function(rm) {
+                            if (datenRaeume.indexOf(rm) === -1) datenRaeume.push(rm);
+                        });
+                    }
+                    if (data.record.klassenPasswoerter) {
+                        klassenPasswoerter = Object.assign({}, klassenPasswoerter, data.record.klassenPasswoerter);
+                    }
+                    if (data.record.raumPasswoerter) {
+                        raumPasswoerter = Object.assign({}, raumPasswoerter, data.record.raumPasswoerter);
+                    }
+                    sortiereListenUndSpeichereLokal();
+
+                    if (document.getElementById('stammdatenScreen').classList.contains('active') && istStundenplanZugang) {
+                        renderPasswortListen();
+                    }
+                    if (document.getElementById('auswahlScreen').classList.contains('active')) {
+                        filterListe();
+                    }
+
                     if (istAdmin) {
                         aktualisiereAdminStatusAnzeige();
                     }
@@ -2765,7 +2800,12 @@
                 dayMeta: dayMeta,
                 klassenUnterricht: klassenUnterricht,
                 lastPublishedAt: lastPublishedAt,
-                lastExportToken: lastExportToken
+                lastExportToken: lastExportToken,
+                lehrerMeta: lehrerMeta,
+                datenKlassen: datenKlassen,
+                datenRaeume: datenRaeume,
+                klassenPasswoerter: klassenPasswoerter,
+                raumPasswoerter: raumPasswoerter
             };
 
             let response = await fetch(responseUrl, {
