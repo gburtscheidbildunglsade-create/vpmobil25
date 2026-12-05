@@ -49,7 +49,7 @@
         }
         .ios-week-title { font-weight: 700; font-size: 15px; color: #000000; text-align: center; }
 
-        /* SUB-LEISTE IM PLAN (EXAKT WIE VPMOBIL24 ORIGINAL) */
+        /* SUB-LEISTE IM PLAN */
         .blue-sub-bar {
             background-color: #6e9be8;
             padding: 7px 14px;
@@ -61,7 +61,7 @@
             font-size: 15px;
             border-bottom: 1px solid #5982cb;
         }
-        .sub-bar-left { display: flex; align-items: center; gap: 14px; }
+        .sub-bar-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
         .sub-icon-btn {
             background: none;
             border: none;
@@ -164,14 +164,32 @@
             padding: 14px 12px 10px 12px;
         }
 
-        /* ADMIN HOCHLADEN BUTTON */
+        /* ADMIN HOCHLADEN & DATUM FREIGEBEN */
         .admin-upload-box {
             background-color: #f8f9fb;
             border: 1px solid #d1d5db;
-            border-radius: 6px;
+            border-radius: 8px;
             padding: 10px 12px;
             margin-bottom: 12px;
-            text-align: center;
+        }
+        .admin-date-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        .admin-date-pill {
+            background-color: #e8f0fe;
+            color: #1a56db;
+            border: 1px solid #93c5fd;
+            border-radius: 6px;
+            padding: 6px 10px;
+            font-weight: 700;
+            cursor: pointer;
+            flex: 1;
+            text-align: left;
         }
         .upload-btn {
             background-color: #34c759;
@@ -190,7 +208,63 @@
             font-weight: 700;
             margin-top: 6px;
             display: block;
+            text-align: center;
         }
+
+        /* STUNDENPLAN-ZUGANG BEREICH */
+        .stp-panel-box {
+            background-color: #f4f7fc;
+            border: 1px solid #c7d7f5;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+        .stp-panel-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 8px;
+        }
+        .stp-date-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .stp-mini-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #4b5563;
+            display: block;
+            margin-bottom: 2px;
+        }
+        .stp-input {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 7px 8px;
+            font-size: 13px;
+            background: #ffffff;
+            color: #000000;
+        }
+        .stp-btn-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .stp-btn {
+            border: none;
+            border-radius: 6px;
+            padding: 9px 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            color: #ffffff;
+        }
+        .stp-btn-blue { background-color: #3b73e8; }
+        .stp-btn-green { background-color: #2ecc71; }
+        .stp-btn-gray { background-color: #64748b; }
 
         .fav-grid {
             display: grid;
@@ -395,7 +469,7 @@
             padding: 12px 16px;
             border-bottom: 1px solid #dcdce0;
             display: flex;
-            justify-content: flex-start;
+            justify-content: space-between;
             align-items: center;
             cursor: pointer;
             font-size: 15.5px;
@@ -403,6 +477,38 @@
         }
         .auswahl-list-item:active {
             background-color: #f2f2f7;
+        }
+
+        /* STAMMDATEN VERWALTEN SCREEN (STUNDENPLAN-ZUGANG) */
+        #stammdatenScreen {
+            background-color: #f2f2f7;
+            min-height: 100vh;
+            padding-bottom: 30px;
+        }
+        .stamm-box {
+            background: #ffffff;
+            margin: 12px;
+            border-radius: 10px;
+            padding: 12px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+        }
+        .stamm-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 9px 6px;
+            border-bottom: 1px solid #ececef;
+            gap: 8px;
+        }
+        .stamm-row:last-child { border-bottom: none; }
+        .stamm-btn-sm {
+            border: none;
+            border-radius: 5px;
+            padding: 5px 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            color: #ffffff;
         }
 
         /* ZUGANGSDATEN & EINSTELLUNGEN */
@@ -787,7 +893,7 @@
 
         /* POPUP / MODAL */
         .modal { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.35); justify-content:center; align-items:center; z-index:1000; padding: 15px; }
-        .modal-content { background:white; padding:18px; border-radius:12px; width:100%; max-width:350px; text-align:left; box-shadow: 0 8px 25px rgba(0,0,0,0.3); max-height: 90vh; overflow-y: auto; }
+        .modal-content { background:white; padding:18px; border-radius:12px; width:100%; max-width:380px; text-align:left; box-shadow: 0 8px 25px rgba(0,0,0,0.3); max-height: 90vh; overflow-y: auto; }
         .modal-content.apple-alert {
             background-color: rgba(242, 243, 247, 0.96);
             backdrop-filter: blur(16px);
@@ -828,8 +934,24 @@
         .modal-title { font-weight: 700; font-size: 16px; margin: 0 0 8px 0; color: #000; }
         .modal-info-text { font-size: 14px; color: #333; background: #f2f2f7; padding: 10px; border-radius: 6px; margin-bottom: 10px; white-space: pre-wrap; }
         .modal-btn { background:#0066e6; color:white; border:none; padding:10px 14px; margin-top:8px; border-radius:8px; cursor:pointer; font-weight:700; width: 100%; text-align: center; font-size: 15px; font-family: "Helvetica Neue", Arial, Helvetica, sans-serif; }
-        .modal-input { width: 100%; border: 1px solid #ccc; border-radius: 6px; padding: 8px; font-size: 15px; margin-top: 3px; font-family: "Helvetica Neue", Arial, Helvetica, sans-serif; }
+        .modal-input { width: 100%; border: 1px solid #ccc; border-radius: 6px; padding: 8px; font-size: 14px; margin-top: 3px; font-family: "Helvetica Neue", Arial, Helvetica, sans-serif; }
         .sub-section-title { font-size: 12px; font-weight: 700; color: #666; margin-top: 10px; margin-bottom: 2px; text-transform: uppercase; }
+        .quick-pick-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+        .quick-pick-btn {
+            background: #eef2ff;
+            border: 1px solid #c7d2fe;
+            color: #1e3a8a;
+            border-radius: 5px;
+            padding: 4px 7px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .quick-pick-btn.ausfall-btn {
+            background: #fee2e2;
+            border-color: #fca5a5;
+            color: #991b1b;
+        }
     </style>
 </head>
 <body>
@@ -856,6 +978,7 @@
                 <select id="inputBenutzer" class="zugang-input" style="background: transparent;">
                     <option value="schueler" selected>schueler</option>
                     <option value="lehrer">lehrer</option>
+                    <option value="stundenplan">stundenplan</option>
                     <option value="admin">admin</option>
                 </select>
             </div>
@@ -889,9 +1012,41 @@
     </div>
 
     <div class="home-content">
+        <!-- ADMIN BEREICH: DATUM FREIGEBEN & HOCHLADEN -->
         <div id="adminUploadContainer" class="admin-upload-box" style="display: none;">
-            <button type="button" id="uploadBtn" class="upload-btn" onclick="veroeffentlicheAllePlaene()">Pläne veröffentlichen &amp; hochladen</button>
+            <div class="admin-date-row">
+                <span>Öffentliches Datum:</span>
+                <button type="button" id="adminDatumAuswahlBtn" class="admin-date-pill" onclick="oeffneAdminDatumAuswahl()">
+                    Datum wählen...
+                </button>
+            </div>
+            <button type="button" id="uploadBtn" class="upload-btn" onclick="veroeffentlicheAllePlaene()">Vertretungen für Datum veröffentlichen</button>
             <span id="entwurfStatusText" class="draft-badge">Alle Pläne sind aktuell veröffentlicht.</span>
+        </div>
+
+        <!-- STUNDENPLAN-ZUGANG BEREICH: DATUM ZU DATUM & STAMMDATEN -->
+        <div id="stundenplanZugangContainer" class="stp-panel-box" style="display: none;">
+            <div class="stp-panel-title">Stundenplan anlegen (von Datum zu Datum)</div>
+            <div style="margin-bottom:8px;">
+                <label class="stp-mini-label">Klasse / Plan auswählen</label>
+                <select id="stpZielKlasseSelect" class="stp-input"></select>
+            </div>
+            <div class="stp-date-grid">
+                <div>
+                    <label class="stp-mini-label">Von Datum</label>
+                    <input type="date" id="stpVonDatum" class="stp-input">
+                </div>
+                <div>
+                    <label class="stp-mini-label">Bis Datum</label>
+                    <input type="date" id="stpBisDatum" class="stp-input">
+                </div>
+            </div>
+            <button type="button" class="stp-btn stp-btn-green" style="width:100%;" onclick="speichereStundenplanZeitraum()">Stundenplan für Zeitraum speichern</button>
+
+            <div class="stp-btn-row">
+                <button type="button" class="stp-btn stp-btn-blue" onclick="oeffneStammdatenScreen()">Klassen, Kürzel &amp; Räume</button>
+                <button type="button" class="stp-btn stp-btn-gray" onclick="oeffneStundenplanKlasseDirekt()">Klasse im Plan öffnen</button>
+            </div>
         </div>
 
         <div class="fav-grid" id="favoritenRaster"></div>
@@ -957,6 +1112,45 @@
     <div id="auswahlListe"></div>
 </div>
 
+<!-- STAMMDATEN VERWALTEN SCREEN (KLASSEN, KÜRZEL, RÄUME) -->
+<div id="stammdatenScreen" class="screen">
+    <div class="ios-top-nav">
+        <span class="ios-link" onclick="zeigeScreen('hauptmenueScreen')"><span class="ios-chevron-back">&lsaquo;</span></span>
+        <span style="font-weight:700;">Klassen, Kürzel &amp; Räume</span>
+        <span style="width:28px;"></span>
+    </div>
+
+    <div class="stamm-box">
+        <div class="modal-title">Klassen (alphabetisch)</div>
+        <div style="display:flex; gap:6px; margin-bottom:8px;">
+            <input type="text" id="neuKlasseInput" class="stp-input" placeholder="Neue Klasse (z.B. 07/5)">
+            <input type="password" id="neuKlassePassInput" class="stp-input" placeholder="Passwort (optional)">
+            <button type="button" class="stamm-btn-sm" style="background:#2ecc71;" onclick="addKlasseStamm()">+</button>
+        </div>
+        <div id="listeKlassenStamm"></div>
+    </div>
+
+    <div class="stamm-box">
+        <div class="modal-title">Kürzel (alphabetisch · Kürzel, Name, Passwort)</div>
+        <div style="display:grid; grid-template-columns: 1fr 1.3fr 1fr auto; gap:6px; margin-bottom:8px;">
+            <input type="text" id="neuKuerzelInput" class="stp-input" placeholder="Kürzel (z.B. Kut)">
+            <input type="text" id="neuKuerzelNameInput" class="stp-input" placeholder="Name (z.B. Herr Burtscheid)">
+            <input type="password" id="neuKuerzelPassInput" class="stp-input" placeholder="Passwort">
+            <button type="button" class="stamm-btn-sm" style="background:#2ecc71;" onclick="addKuerzelStamm()">+</button>
+        </div>
+        <div id="listeKuerzelStamm"></div>
+    </div>
+
+    <div class="stamm-box">
+        <div class="modal-title">Räume (alphabetisch)</div>
+        <div style="display:flex; gap:6px; margin-bottom:8px;">
+            <input type="text" id="neuRaumInput" class="stp-input" placeholder="Neuer Raum (z.B. 125 oder SH)">
+            <button type="button" class="stamm-btn-sm" style="background:#2ecc71;" onclick="addRaumStamm()">+</button>
+        </div>
+        <div id="listeRaeumeStamm"></div>
+    </div>
+</div>
+
 <!-- EINSTELLUNGEN SCREEN -->
 <div id="einstellungenScreen" class="screen">
     <div class="ios-top-nav">
@@ -992,7 +1186,7 @@
             </span>
             <span class="ios-link" onclick="wocheWechseln(-1)" style="font-size:22px; font-weight:400; color:#007aff;">&lsaquo;</span>
         </div>
-        <div class="ios-week-title" id="planWocheTitel">23. Nov. - 27. Nov. 2026 (A)</div>
+        <div class="ios-week-title" id="planWocheTitel">5. Dez. - 11. Dez. 2026 (A)</div>
         <div>
             <span class="ios-link" onclick="wocheWechseln(1)" style="font-size:22px; font-weight:400; color:#007aff;">&rsaquo;</span>
         </div>
@@ -1090,68 +1284,88 @@
     </div>
 </div>
 
-<!-- MODAL FÜR STUNDEN- & TAGES-INFOS -->
+<!-- MODAL FÜR STUNDEN-, TAGES- & PASSWORT-INFOS -->
 <div id="infoModal" class="modal">
     <div class="modal-content" id="modalBoxContainer">
         <div class="modal-title" id="modalTitle">Information</div>
         <div id="modalInfoBox" class="modal-info-text" style="display:none;"></div>
 
+        <!-- PASSWORT FÜR KÜRZEL / KLASSE -->
+        <div id="objektPasswortArea" style="display:none;">
+            <label id="objektPasswortLabel" class="stp-mini-label">Passwort:</label>
+            <input type="password" id="objektPasswortInput" class="modal-input" placeholder="Passwort eintragen">
+            <button type="button" class="modal-btn" style="background:#007aff; margin-top:10px;" onclick="pruefeObjektPasswort()">OK</button>
+        </div>
+
+        <!-- DATUM AUSWÄHLEN FÜR ADMIN -->
+        <div id="adminDatumWaehlenArea" style="display:none;">
+            <label class="stp-mini-label">Datum auswählen, das öffentlich gemacht werden soll:</label>
+            <input type="date" id="adminOeffentlichesDatumInput" class="modal-input">
+            <button type="button" class="modal-btn" style="background:#34c759; margin-top:10px;" onclick="speichereAdminOeffentlichesDatum()">Datum übernehmen</button>
+        </div>
+
+        <!-- STUNDE BEARBEITEN (ADMIN & STUNDENPLAN-ZUGANG) -->
         <div id="adminBearbeitenArea" style="display:none;">
+            <div class="sub-section-title">Auswahlhilfe (Kürzel / Fach / Raum)</div>
+            <div id="schnellAuswahlKuerzel" class="quick-pick-row"></div>
+            <div id="schnellAuswahlFach" class="quick-pick-row"></div>
+            <div id="schnellAuswahlRaum" class="quick-pick-row"></div>
+
             <div class="sub-section-title">Block 1 (Hauptzeile)</div>
             <div style="display:flex; gap:6px;">
-                <input type="text" id="editFach1" class="modal-input" placeholder="Fach">
-                <input type="text" id="editLehrer1" class="modal-input" placeholder="Lehrer">
-                <input type="text" id="editRaum1" class="modal-input" placeholder="Raum">
+                <input type="text" id="editFach1" class="modal-input" placeholder="Fach oder …">
+                <input type="text" id="editLehrer1" class="modal-input" placeholder="Kürzel (z.B. Kut Brt)">
+                <input type="text" id="editRaum1" class="modal-input" placeholder="Raum (z.B. SH 124)">
             </div>
-            <div style="font-size:11px; margin-top:2px;">
+            <div style="font-size:11px; margin-top:3px;">
                 <label><input type="checkbox" id="checkRedFach1"> Rot (Fach)</label>
-                <label style="margin-left:8px;"><input type="checkbox" id="checkRedLehrer1"> Rot (Lehrer)</label>
+                <label style="margin-left:8px;"><input type="checkbox" id="checkRedLehrer1"> Rot (Kürzel)</label>
                 <label style="margin-left:8px;"><input type="checkbox" id="checkRedRaum1"> Rot (Raum)</label>
             </div>
 
             <div class="sub-section-title">Block 2 (Darunter)</div>
             <div style="display:flex; gap:6px;">
                 <input type="text" id="editFach2" class="modal-input" placeholder="Fach">
-                <input type="text" id="editLehrer2" class="modal-input" placeholder="Lehrer">
+                <input type="text" id="editLehrer2" class="modal-input" placeholder="Kürzel">
                 <input type="text" id="editRaum2" class="modal-input" placeholder="Raum">
             </div>
-            <div style="font-size:11px; margin-top:2px;">
+            <div style="font-size:11px; margin-top:3px;">
                 <label><input type="checkbox" id="checkRedFach2"> Rot (Fach)</label>
-                <label style="margin-left:8px;"><input type="checkbox" id="checkRedLehrer2"> Rot (Lehrer)</label>
+                <label style="margin-left:8px;"><input type="checkbox" id="checkRedLehrer2"> Rot (Kürzel)</label>
                 <label style="margin-left:8px;"><input type="checkbox" id="checkRedRaum2"> Rot (Raum)</label>
             </div>
 
             <div class="sub-section-title">Block 3 (Darunter)</div>
             <div style="display:flex; gap:6px;">
                 <input type="text" id="editFach3" class="modal-input" placeholder="Fach">
-                <input type="text" id="editLehrer3" class="modal-input" placeholder="Lehrer">
+                <input type="text" id="editLehrer3" class="modal-input" placeholder="Kürzel">
                 <input type="text" id="editRaum3" class="modal-input" placeholder="Raum">
             </div>
-            <div style="font-size:11px; margin-top:2px;">
+            <div style="font-size:11px; margin-top:3px;">
                 <label><input type="checkbox" id="checkRedFach3"> Rot (Fach)</label>
-                <label style="margin-left:8px;"><input type="checkbox" id="checkRedLehrer3"> Rot (Lehrer)</label>
+                <label style="margin-left:8px;"><input type="checkbox" id="checkRedLehrer3"> Rot (Kürzel)</label>
                 <label style="margin-left:8px;"><input type="checkbox" id="checkRedRaum3"> Rot (Raum)</label>
             </div>
 
             <div style="margin-top:10px;">
-                <label class="form-label">Info-Popup Text (erzeugt blaues „i“):</label>
-                <input type="text" id="editInfo" class="modal-input" placeholder="Optionaler Hinweis">
+                <label class="stp-mini-label">Apple-Popup Text (frei bearbeitbar, ohne Punkt am Ende):</label>
+                <input type="text" id="editInfo" class="modal-input" placeholder="z.B. Deu Herr Burtscheid fällt aus">
             </div>
 
-            <button class="modal-btn" style="background:#34c759; margin-top:12px;" onclick="speichereEntwurfBlock()">Als Entwurf speichern</button>
+            <button class="modal-btn" style="background:#34c759; margin-top:12px;" onclick="speichereEntwurfBlock()">Stunde speichern</button>
             <button class="modal-btn" style="background:#ff3b30;" onclick="loescheEntwurfBlock()">Stunde komplett löschen</button>
         </div>
 
         <div id="adminTagArea" style="display:none;">
-            <label class="form-label">Tages-Info / Hinweis (gilt für ALLE Klassen an diesem Tag):</label>
+            <label class="stp-mini-label">Tages-Info / Hinweis (gilt für ALLE Klassen an diesem Tag):</label>
             <textarea id="editTagInfo" class="modal-input" rows="3" placeholder="z.B. Projekttag oder Ausfall..."></textarea>
             <button class="modal-btn" style="background:#34c759; margin-top:8px;" onclick="speichereTagInfo()">Tages-Info speichern</button>
         </div>
 
         <div id="adminUnterrichtEditArea" style="display:none;">
-            <label class="form-label">Fach:</label>
+            <label class="stp-mini-label">Fach:</label>
             <input type="text" id="editUFach" class="modal-input">
-            <label class="form-label" style="margin-top:8px;">Kürzel:</label>
+            <label class="stp-mini-label" style="margin-top:8px;">Kürzel:</label>
             <input type="text" id="editUKuerzel" class="modal-input">
             <button class="modal-btn" style="background:#34c759;" onclick="speichereUnterrichtEdit()">Speichern</button>
         </div>
@@ -1187,9 +1401,7 @@
     function initialisiereAppIconsUndManifest() {
         var iconUrl = logoSvgZuDataUrl(512);
         var headerImg = document.getElementById('headerLogoImg');
-        if (headerImg) {
-            headerImg.src = iconUrl;
-        }
+        if (headerImg) headerImg.src = iconUrl;
 
         function setLinkTag(rel, sizes, href, type) {
             var selector = sizes ? ('link[rel="' + rel + '"][sizes="' + sizes + '"]') : ('link[rel="' + rel + '"]');
@@ -1209,51 +1421,18 @@
         setLinkTag('apple-touch-icon', null, iconUrl, null);
         setLinkTag('apple-touch-icon', '180x180', iconUrl, null);
         setLinkTag('apple-touch-icon', '152x152', iconUrl, null);
-
-        var manifestObj = {
-            name: "Vplan25",
-            short_name: "Vplan25",
-            start_url: "./",
-            scope: "./",
-            display: "standalone",
-            background_color: "#ffffff",
-            theme_color: "#6e9be8",
-            icons: [
-                {
-                    src: logoSvgZuDataUrl(192),
-                    sizes: "192x192",
-                    type: "image/svg+xml",
-                    purpose: "any maskable"
-                },
-                {
-                    src: logoSvgZuDataUrl(512),
-                    sizes: "512x512",
-                    type: "image/svg+xml",
-                    purpose: "any maskable"
-                }
-            ]
-        };
-
-        var manifestUrl = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
-        var manifestLink = document.querySelector('link[rel="manifest"]');
-        if (!manifestLink) {
-            manifestLink = document.createElement('link');
-            manifestLink.rel = 'manifest';
-            document.head.appendChild(manifestLink);
-        }
-        manifestLink.href = manifestUrl;
     }
 
     initialisiereAppIconsUndManifest();
 
-    var datenKlassen = [
+    var defaultKlassen = [
         "01/1", "01/2", "01/3", "01/4", "02/1", "02/2", "02/3", "02/4", "03/1", "03/2", "03/3", "03/4", "04/1", "04/2", "04/3", "04/4",
         "05/1", "05/2", "05/3", "05/4", "05/5", "06/1", "06/2", "06/3", "06/4", "06/5",
         "07/1", "07/2", "07/3", "07/4", "08/1", "08/2", "08/3", "08/4", "09/1", "09/2",
         "09/3", "09/4", "09/5", "10/1", "10/2", "10/3", "10/4", "11", "12", "AG", "SE", "Daz"
     ];
 
-    var datenLehrer = [
+    var defaultLehrerKuerzel = [
         "?", "Aam", "Aai", "Bau", "Brn", "Brs", "Brt", "Czo", "Cyr", "Dif", "Doe", "Fil", "Föl", "Fra", "Gen", "Ger",
         "Ghd", "Gig", "Gla", "Gos", "Gro", "Gut", "Hlb", "Hön", "Hzg", "Jae", "Kan", "Kas",
         "Kem", "Kiw", "Kle", "Kls", "Kut", "Lbe", "Ldm", "Leh", "Lkb", "Lie", "Lin", "Lip", "Lis",
@@ -1262,13 +1441,55 @@
         "Son", "Sta", "Sub", "Tep", "Wai", "Win", "Wld", "Zan"
     ];
 
-    var datenRaeume = [
+    var defaultRaeume = [
         "101", "102", "103", "104", "105", "107", "111a", "123", "124", "201", "203", "205",
         "206", "207", "208", "210", "211", "212", "213", "214", "215", "216", "217", "218",
         "219", "220", "222", "223", "224", "301", "303", "305", "306", "308", "310", "311",
         "312", "313", "314", "315", "316", "317", "318", "319", "320", "322", "323", "324",
         "401", "402", "403", "404", "Aula", "Aula1", "Aula2", "Aula3", "Mensa", "Flur", "SH", "TU 1", "TU 2"
     ];
+
+    var faecherAuswahlListe = ["Deu", "Mat", "Eng", "Bio", "Che", "Phy", "Spo", "Geo", "Ges", "Eth", "Kun", "Mus", "Inf", "…"];
+
+    // Stammdaten mit Namen & Passwörtern
+    var datenKlassen = JSON.parse(localStorage.getItem('vplan25_klassen_list') || 'null') || defaultKlassen.slice();
+    var klassenPasswoerter = JSON.parse(localStorage.getItem('vplan25_klassen_pass') || '{}');
+
+    // Struktur: { "Brt": { name: "Herr Burtscheid", passwort: "123" } }
+    var lehrerMeta = JSON.parse(localStorage.getItem('vplan25_lehrer_meta') || 'null');
+    if (!lehrerMeta) {
+        lehrerMeta = {};
+        defaultLehrerKuerzel.forEach(function(k) {
+            lehrerMeta[k] = { name: k, passwort: "" };
+        });
+    }
+    if (!lehrerMeta["Brt"]) lehrerMeta["Brt"] = { name: "Herr Burtscheid", passwort: "" };
+    if (!lehrerMeta["Kut"]) lehrerMeta["Kut"] = { name: "Herr Kut", passwort: "" };
+
+    var datenLehrer = Object.keys(lehrerMeta);
+    var datenRaeume = JSON.parse(localStorage.getItem('vplan25_raeume_list') || 'null') || defaultRaeume.slice();
+
+    // Einmalig pro Gerät freigeschaltete Kürzel / Klassen
+    var freigeschalteteObjekte = JSON.parse(localStorage.getItem('vplan25_unlocked_objs') || '[]');
+    var pendingObjektCallback = null;
+
+    function sortiereAlphabetisch(arr) {
+        return arr.slice().sort(function(a, b) {
+            return String(a).localeCompare(String(b), 'de', { sensitivity: 'base', numeric: true });
+        });
+    }
+
+    function speichereStammdatenLokal() {
+        datenKlassen = sortiereAlphabetisch(datenKlassen);
+        datenLehrer = sortiereAlphabetisch(Object.keys(lehrerMeta));
+        datenRaeume = sortiereAlphabetisch(datenRaeume);
+
+        localStorage.setItem('vplan25_klassen_list', JSON.stringify(datenKlassen));
+        localStorage.setItem('vplan25_klassen_pass', JSON.stringify(klassenPasswoerter));
+        localStorage.setItem('vplan25_lehrer_meta', JSON.stringify(lehrerMeta));
+        localStorage.setItem('vplan25_raeume_list', JSON.stringify(datenRaeume));
+        fuelltStpKlassenSelect();
+    }
 
     var aktiveSchuleId = parseInt(localStorage.getItem('vpmobil24_aktive_schule') || '1', 10);
     if ([1, 2, 3].indexOf(aktiveSchuleId) === -1) aktiveSchuleId = 1;
@@ -1286,6 +1507,7 @@
     var schnelleWocheOffset = 0;
     var istEingeloggt = false;
     var istAdmin = false;
+    var istStundenplanZugang = false;
     var istSchueler = false;
     var aktuellerCellKey = null;
     var aktuellerTagIndex = null;
@@ -1295,6 +1517,7 @@
     var draftPlaene = JSON.parse(localStorage.getItem('vpmobil24_drafts') || '{}');
     var dayMeta = JSON.parse(localStorage.getItem('vpmobil24_daymeta') || '{}');
     var klassenUnterricht = JSON.parse(localStorage.getItem('vpmobil24_unterricht') || '{}');
+    var adminOeffentlichesDatum = localStorage.getItem('vplan25_admin_pub_date') || '';
     var lastPublishedAt = localStorage.getItem('vpmobil24_last_published_at') || '';
     var lastExportToken = localStorage.getItem('vpmobil24_last_export_token') || '';
     var geseheneExportTokens = JSON.parse(localStorage.getItem('vpmobil24_seen_export_tokens') || '[]');
@@ -1307,6 +1530,20 @@
     var hatUnveroeffentlichteAenderungen = Object.keys(draftPlaene).length > 0;
     var istGeradeAmSpeichern = false;
     var roterBannerTimeout = null;
+
+    function ohnePunktAmEnde(txt) {
+        if (!txt) return "";
+        return String(txt).trim().replace(/\.+$/, "");
+    }
+
+    function getLehrerAnzeigeName(kuerzel) {
+        var k = (kuerzel || "").trim();
+        if (!k) return "";
+        if (lehrerMeta[k] && lehrerMeta[k].name) {
+            return ohnePunktAmEnde(lehrerMeta[k].name);
+        }
+        return k;
+    }
 
     function getUhrzeitKurz() {
         var now = new Date();
@@ -1338,6 +1575,7 @@
         if (zugang && zugang.eingeloggt) {
             istEingeloggt = true;
             istAdmin = zugang.rolle === 'admin';
+            istStundenplanZugang = zugang.rolle === 'stundenplan';
             istSchueler = zugang.rolle === 'schueler';
             if (istSchueler && aktuellerModus !== 'klassen') {
                 aktuellerModus = 'klassen';
@@ -1345,9 +1583,33 @@
         } else {
             istEingeloggt = false;
             istAdmin = false;
+            istStundenplanZugang = false;
             istSchueler = false;
         }
         aktualisiereSchulHeader();
+        aktualisiereRollenPanels();
+    }
+
+    function aktualisiereRollenPanels() {
+        var stpBox = document.getElementById('stundenplanZugangContainer');
+        if (stpBox) {
+            stpBox.style.display = istStundenplanZugang ? 'block' : 'none';
+        }
+        aktualisiereAdminStatusAnzeige();
+    }
+
+    function fuelltStpKlassenSelect() {
+        var sel = document.getElementById('stpZielKlasseSelect');
+        if (!sel) return;
+        var prev = sel.value;
+        sel.innerHTML = '';
+        sortiereAlphabetisch(datenKlassen).forEach(function(kl) {
+            var opt = document.createElement('option');
+            opt.value = kl;
+            opt.textContent = kl;
+            sel.appendChild(opt);
+        });
+        if (prev && datenKlassen.indexOf(prev) !== -1) sel.value = prev;
     }
 
     function aktualisiereSchulHeader() {
@@ -1355,7 +1617,13 @@
         var einstNr = document.getElementById('einstAktiveSchuleNr');
 
         if (einstNr) einstNr.innerText = String(aktiveSchuleId);
-        if (banner) banner.innerText = 'Schule ' + aktiveSchuleId;
+        if (banner) {
+            var suffix = "";
+            if (istAdmin) suffix = " · Admin";
+            else if (istStundenplanZugang) suffix = " · Stundenplan";
+            else if (istEingeloggt) suffix = " · " + (schulZugaenge[String(aktiveSchuleId)] ? schulZugaenge[String(aktiveSchuleId)].rolle : "");
+            banner.innerText = 'Schule ' + aktiveSchuleId + suffix;
+        }
 
         [1, 2, 3].forEach(function(id) {
             var btn = document.getElementById('schoolBtn' + id);
@@ -1487,26 +1755,36 @@
     function zeigeAppleInfoPopup(text) {
         document.getElementById('modalBoxContainer').style.display = 'none';
         document.getElementById('appleAlertContainer').style.display = 'block';
-        document.getElementById('appleAlertMessage').innerText = text || '';
+        document.getElementById('appleAlertMessage').innerText = ohnePunktAmEnde(text || '');
         document.getElementById('infoModal').style.display = 'flex';
     }
 
     function zeigeStandardModal() {
         document.getElementById('appleAlertContainer').style.display = 'none';
         document.getElementById('modalBoxContainer').style.display = 'block';
+        document.getElementById('objektPasswortArea').style.display = 'none';
+        document.getElementById('adminDatumWaehlenArea').style.display = 'none';
+        document.getElementById('adminBearbeitenArea').style.display = 'none';
+        document.getElementById('adminTagArea').style.display = 'none';
+        document.getElementById('adminUnterrichtEditArea').style.display = 'none';
+        document.getElementById('modalCloseBtn').style.display = 'block';
         document.getElementById('infoModal').style.display = 'flex';
     }
 
     function aktualisiereAdminStatusAnzeige() {
         var box = document.getElementById('adminUploadContainer');
         var statusTxt = document.getElementById('entwurfStatusText');
+        var datumBtn = document.getElementById('adminDatumAuswahlBtn');
         if (!istAdmin) {
-            box.style.display = 'none';
+            if (box) box.style.display = 'none';
             return;
         }
         box.style.display = 'block';
+        if (datumBtn) {
+            datumBtn.innerText = adminOeffentlichesDatum ? ('Datum: ' + adminOeffentlichesDatum + ' (tippen)') : 'Datum wählen (tippen)';
+        }
         if (hatUnveroeffentlichteAenderungen) {
-            statusTxt.innerText = "Du hast unveröffentlichte Stunden-Änderungen!";
+            statusTxt.innerText = "Unveröffentlichte Vertretungen vorhanden!";
             statusTxt.style.color = "#d35400";
         } else {
             statusTxt.innerText = "Alle Pläne sind aktuell veröffentlicht.";
@@ -1514,13 +1792,308 @@
         }
     }
 
+    function oeffneAdminDatumAuswahl() {
+        zeigeStandardModal();
+        document.getElementById('modalTitle').innerText = "Datum öffentlich machen";
+        document.getElementById('modalInfoBox').style.display = 'none';
+        document.getElementById('adminDatumWaehlenArea').style.display = 'block';
+        document.getElementById('adminOeffentlichesDatumInput').value = adminOeffentlichesDatum || new Date().toISOString().slice(0, 10);
+    }
+
+    function speichereAdminOeffentlichesDatum() {
+        var val = document.getElementById('adminOeffentlichesDatumInput').value;
+        if (!val) return;
+        adminOeffentlichesDatum = val;
+        localStorage.setItem('vplan25_admin_pub_date', adminOeffentlichesDatum);
+        aktualisiereAdminStatusAnzeige();
+        closeModal();
+    }
+
+    // Stundenplan von Datum zu Datum speichern
+    function speichereStundenplanZeitraum() {
+        if (!istStundenplanZugang) return;
+        var klasse = document.getElementById('stpZielKlasseSelect').value;
+        var vonStr = document.getElementById('stpVonDatum').value;
+        var bisStr = document.getElementById('stpBisDatum').value;
+
+        if (!klasse || !vonStr || !bisStr) {
+            alert("Bitte Klasse, Von-Datum und Bis-Datum wählen!");
+            return;
+        }
+
+        var vonDate = new Date(vonStr + "T00:00:00");
+        var bisDate = new Date(bisStr + "T00:00:00");
+        if (vonDate > bisDate) {
+            alert("Von-Datum darf nicht nach Bis-Datum liegen!");
+            return;
+        }
+
+        // Basisplan der ausgewählten Klasse im aktuellen Plan als Vorlage nehmen
+        var basisPlan = {};
+        for (var k in publishedPlaene) {
+            if (k.indexOf(klasse + "_") === 0) {
+                basisPlan = JSON.parse(JSON.stringify(publishedPlaene[k]));
+                break;
+            }
+        }
+
+        var gesammelteWochenKeys = [];
+        var cur = new Date(vonDate.getFullYear(), vonDate.getMonth(), vonDate.getDate());
+        while (cur <= bisDate) {
+            var day = cur.getDay();
+            var diffToMon = (day === 0 ? -6 : 1) - day;
+            var mon = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + diffToMon);
+            var wId = mon.getFullYear() + '-' + String(mon.getMonth() + 1).padStart(2, '0') + '-' + String(mon.getDate()).padStart(2, '0');
+            var pKey = klasse + '_' + wId;
+            if (gesammelteWochenKeys.indexOf(pKey) === -1) {
+                gesammelteWochenKeys.push(pKey);
+            }
+            cur.setDate(cur.getDate() + 1);
+        }
+
+        gesammelteWochenKeys.forEach(function(pKey) {
+            publishedPlaene[pKey] = JSON.parse(JSON.stringify(basisPlan));
+        });
+
+        localStorage.setItem('vpmobil24_published', JSON.stringify(publishedPlaene));
+        speichereDatenInCloud();
+
+        aktuellesObjekt = klasse;
+        aktuellerModus = 'klassen';
+        zeigeAppleInfoPopup("Stundenplan für " + klasse + " von " + vonStr + " bis " + bisStr + " gespeichert");
+    }
+
+    function oeffneStundenplanKlasseDirekt() {
+        var klasse = document.getElementById('stpZielKlasseSelect').value || datenKlassen[0];
+        ladePlanAnsicht(klasse, 'klassen');
+    }
+
+    // Stammdaten-Verwaltung (alphabetisch)
+    function oeffneStammdatenScreen() {
+        if (!istStundenplanZugang) return;
+        renderStammdatenListen();
+        zeigeScreen('stammdatenScreen');
+    }
+
+    function renderStammdatenListen() {
+        var klDiv = document.getElementById('listeKlassenStamm');
+        var kuDiv = document.getElementById('listeKuerzelStamm');
+        var raDiv = document.getElementById('listeRaeumeStamm');
+
+        datenKlassen = sortiereAlphabetisch(datenKlassen);
+        datenLehrer = sortiereAlphabetisch(Object.keys(lehrerMeta));
+        datenRaeume = sortiereAlphabetisch(datenRaeume);
+
+        klDiv.innerHTML = '';
+        datenKlassen.forEach(function(kl) {
+            var pw = klassenPasswoerter[kl] || "";
+            klDiv.innerHTML +=
+                '<div class="stamm-row">' +
+                    '<span><strong>' + kl + '</strong> ' + (pw ? '<small>(PW gesetzt)</small>' : '') + '</span>' +
+                    '<div style="display:flex; gap:5px;">' +
+                        '<button type="button" class="stamm-btn-sm" style="background:#3b73e8;" onclick="editKlasseStamm(\'' + kl + '\')">Bearbeiten</button>' +
+                        '<button type="button" class="stamm-btn-sm" style="background:#ef4444;" onclick="delKlasseStamm(\'' + kl + '\')">Löschen</button>' +
+                    '</div>' +
+                '</div>';
+        });
+
+        kuDiv.innerHTML = '';
+        datenLehrer.forEach(function(kr) {
+            var meta = lehrerMeta[kr] || { name: kr, passwort: "" };
+            kuDiv.innerHTML +=
+                '<div class="stamm-row">' +
+                    '<span><strong>' + kr + '</strong> · ' + (meta.name || kr) + (meta.passwort ? ' · <small>PW</small>' : '') + '</span>' +
+                    '<div style="display:flex; gap:5px;">' +
+                        '<button type="button" class="stamm-btn-sm" style="background:#3b73e8;" onclick="editKuerzelStamm(\'' + kr + '\')">Bearbeiten</button>' +
+                        '<button type="button" class="stamm-btn-sm" style="background:#ef4444;" onclick="delKuerzelStamm(\'' + kr + '\')">Löschen</button>' +
+                    '</div>' +
+                '</div>';
+        });
+
+        raDiv.innerHTML = '';
+        datenRaeume.forEach(function(rm) {
+            raDiv.innerHTML +=
+                '<div class="stamm-row">' +
+                    '<span><strong>' + rm + '</strong></span>' +
+                    '<div style="display:flex; gap:5px;">' +
+                        '<button type="button" class="stamm-btn-sm" style="background:#3b73e8;" onclick="editRaumStamm(\'' + rm + '\')">Bearbeiten</button>' +
+                        '<button type="button" class="stamm-btn-sm" style="background:#ef4444;" onclick="delRaumStamm(\'' + rm + '\')">Löschen</button>' +
+                    '</div>' +
+                '</div>';
+        });
+    }
+
+    function addKlasseStamm() {
+        var kl = document.getElementById('neuKlasseInput').value.trim();
+        var pw = document.getElementById('neuKlassePassInput').value.trim();
+        if (!kl) return;
+        if (datenKlassen.indexOf(kl) === -1) datenKlassen.push(kl);
+        if (pw) klassenPasswoerter[kl] = pw;
+        document.getElementById('neuKlasseInput').value = '';
+        document.getElementById('neuKlassePassInput').value = '';
+        speichereStammdatenLokal();
+        renderStammdatenListen();
+        speichereDatenInCloud();
+    }
+
+    function editKlasseStamm(altKl) {
+        var neuKl = prompt("Klasse ändern:", altKl);
+        if (!neuKl) return;
+        neuKl = neuKl.trim();
+        if (!neuKl) return;
+        var neuPw = prompt("Passwort für Klasse " + neuKl + " (leer = kein PW):", klassenPasswoerter[altKl] || "");
+        var idx = datenKlassen.indexOf(altKl);
+        if (idx > -1) datenKlassen[idx] = neuKl;
+        delete klassenPasswoerter[altKl];
+        if (neuPw && neuPw.trim()) klassenPasswoerter[neuKl] = neuPw.trim();
+        speichereStammdatenLokal();
+        renderStammdatenListen();
+        speichereDatenInCloud();
+    }
+
+    function delKlasseStamm(kl) {
+        datenKlassen = datenKlassen.filter(function(x) { return x !== kl; });
+        delete klassenPasswoerter[kl];
+        speichereStammdatenLokal();
+        renderStammdatenListen();
+        speichereDatenInCloud();
+    }
+
+    function addKuerzelStamm() {
+        var kr = document.getElementById('neuKuerzelInput').value.trim();
+        var nm = document.getElementById('neuKuerzelNameInput').value.trim();
+        var pw = document.getElementById('neuKuerzelPassInput').value.trim();
+        if (!kr) return;
+        lehrerMeta[kr] = {
+            name: ohnePunktAmEnde(nm || kr),
+            passwort: pw || ""
+        };
+        document.getElementById('neuKuerzelInput').value = '';
+        document.getElementById('neuKuerzelNameInput').value = '';
+        document.getElementById('neuKuerzelPassInput').value = '';
+        speichereStammdatenLokal();
+        renderStammdatenListen();
+        speichereDatenInCloud();
+    }
+
+    function editKuerzelStamm(altKr) {
+        var cur = lehrerMeta[altKr] || { name: altKr, passwort: "" };
+        var neuKr = prompt("Kürzel:", altKr);
+        if (!neuKr || !neuKr.trim()) return;
+        neuKr = neuKr.trim();
+        var neuName = prompt("Name (ohne Punkt):", cur.name || neuKr);
+        var neuPw = prompt("Passwort des Kürzels:", cur.passwort || "");
+        delete lehrerMeta[altKr];
+        lehrerMeta[neuKr] = {
+            name: ohnePunktAmEnde(neuName || neuKr),
+            passwort: (neuPw || "").trim()
+        };
+        speichereStammdatenLokal();
+        renderStammdatenListen();
+        speichereDatenInCloud();
+    }
+
+    function delKuerzelStamm(kr) {
+        delete lehrerMeta[kr];
+        speichereStammdatenLokal();
+        renderStammdatenListen();
+        speichereDatenInCloud();
+    }
+
+    function addRaumStamm() {
+        var rm = document.getElementById('neuRaumInput').value.trim();
+        if (!rm) return;
+        if (datenRaeume.indexOf(rm) === -1) datenRaeume.push(rm);
+        document.getElementById('neuRaumInput').value = '';
+        speichereStammdatenLokal();
+        renderStammdatenListen();
+        speichereDatenInCloud();
+    }
+
+    function editRaumStamm(altRm) {
+        var neuRm = prompt("Raum ändern:", altRm);
+        if (!neuRm || !neuRm.trim()) return;
+        var idx = datenRaeume.indexOf(altRm);
+        if (idx > -1) datenRaeume[idx] = neuRm.trim();
+        speichereStammdatenLokal();
+        renderStammdatenListen();
+        speichereDatenInCloud();
+    }
+
+    function delRaumStamm(rm) {
+        datenRaeume = datenRaeume.filter(function(x) { return x !== rm; });
+        speichereStammdatenLokal();
+        renderStammdatenListen();
+        speichereDatenInCloud();
+    }
+
+    // Passwort-Prüfung für Kürzel / Klasse ("Immer", aber einmal freigeschaltet dann direkt per Favorit/Anzeige)
+    function getBenötigtesObjektPasswort(name, modus) {
+        if (modus === 'lehrer') {
+            var m = lehrerMeta[name];
+            return (m && m.passwort) ? m.passwort : "";
+        }
+        if (modus === 'klassen') {
+            return klassenPasswoerter[name] || "";
+        }
+        return "";
+    }
+
+    function pruefeObjektZugriffUndAusfuehren(name, modus, onSuccess) {
+        if (istAdmin || istStundenplanZugang) {
+            onSuccess();
+            return;
+        }
+        var pwErforderlich = getBenötigtesObjektPasswort(name, modus);
+        var lockKey = modus + ":" + name;
+        if (!pwErforderlich || freigeschalteteObjekte.indexOf(lockKey) !== -1) {
+            onSuccess();
+            return;
+        }
+
+        pendingObjektCallback = { key: lockKey, fn: onSuccess };
+        zeigeStandardModal();
+        document.getElementById('modalTitle').innerText = "Passwort eintragen";
+        document.getElementById('modalInfoBox').style.display = 'none';
+        document.getElementById('objektPasswortArea').style.display = 'block';
+        document.getElementById('objektPasswortLabel').innerText = "Passwort für " + name + ":";
+        document.getElementById('objektPasswortInput').value = "";
+        setTimeout(function() {
+            document.getElementById('objektPasswortInput').focus();
+        }, 50);
+    }
+
+    function pruefeObjektPasswort() {
+        if (!pendingObjektCallback) return;
+        var eingegeben = document.getElementById('objektPasswortInput').value.trim();
+        var parts = pendingObjektCallback.key.split(":");
+        var modus = parts[0];
+        var name = parts.slice(1).join(":");
+        var richtig = getBenötigtesObjektPasswort(name, modus);
+
+        if (eingegeben !== richtig) {
+            alert("Falsches Passwort für " + name + "!");
+            return;
+        }
+
+        if (freigeschalteteObjekte.indexOf(pendingObjektCallback.key) === -1) {
+            freigeschalteteObjekte.push(pendingObjektCallback.key);
+            localStorage.setItem('vplan25_unlocked_objs', JSON.stringify(freigeschalteteObjekte));
+        }
+
+        var cb = pendingObjektCallback.fn;
+        pendingObjektCallback = null;
+        closeModal();
+        cb();
+    }
+
     function zeigeScreen(screenId) {
         document.querySelectorAll('.screen').forEach(function(s) { s.classList.remove('active'); });
         document.getElementById(screenId).classList.add('active');
         if (screenId === 'hauptmenueScreen') {
             aktualisiereSchulHeader();
+            aktualisiereRollenPanels();
             erstelleFavoritenRaster();
-            aktualisiereAdminStatusAnzeige();
             aktualisiereStartStatusZeilen();
         }
     }
@@ -1535,7 +2108,7 @@
         var pass = passEl ? passEl.value.trim() : '';
 
         var gueltig = false;
-        if (schulnr === "20145862" && pass === "XcU55qtP" && rolle === "admin") {
+        if (schulnr === "20145862" && pass === "XcU55qtP" && (rolle === "admin" || rolle === "stundenplan")) {
             gueltig = true;
         } else if (rolle === "lehrer" && pass === "Y32-8911") {
             gueltig = true;
@@ -1679,35 +2252,40 @@
         container.innerHTML = '';
 
         var aktiveModus = istSchueler ? 'klassen' : aktuellerModus;
-        var liste = aktiveModus === 'klassen' ? datenKlassen :
-                    aktiveModus === 'lehrer' ? datenLehrer : datenRaeume;
+        var liste = aktiveModus === 'klassen' ? sortiereAlphabetisch(datenKlassen) :
+                    aktiveModus === 'lehrer' ? sortiereAlphabetisch(Object.keys(lehrerMeta)) : sortiereAlphabetisch(datenRaeume);
 
         liste.filter(function(i) { return i.toLowerCase().includes(term); }).forEach(function(item) {
             container.innerHTML +=
                 '<div class="auswahl-list-item" onclick="waehleAuswahlEintrag(\'' + item + '\', \'' + aktiveModus + '\')">' +
                     '<span>' + item + '</span>' +
+                    '<span style="color:#c7c7cc;">&rsaquo;</span>' +
                 '</div>';
         });
     }
 
     function waehleAuswahlEintrag(name, modus) {
-        if (auswahlAlsFavoritModus) {
-            var bestehenderIdx = favoriten.findIndex(function(f) { return f.name === name && f.modus === modus; });
-            if (bestehenderIdx > -1) {
-                favoriten.splice(bestehenderIdx, 1);
-            } else {
-                if (typeof aktiverFavoritSlotIndex === 'number' && aktiverFavoritSlotIndex >= 0 && aktiverFavoritSlotIndex < 5) {
-                    favoriten.splice(aktiverFavoritSlotIndex, 0, { name: name, modus: modus });
-                    if (favoriten.length > 5) favoriten.pop();
+        var fortsetzen = function() {
+            if (auswahlAlsFavoritModus) {
+                var bestehenderIdx = favoriten.findIndex(function(f) { return f.name === name && f.modus === modus; });
+                if (bestehenderIdx > -1) {
+                    favoriten.splice(bestehenderIdx, 1);
                 } else {
-                    favoriten.push({ name: name, modus: modus });
+                    if (typeof aktiverFavoritSlotIndex === 'number' && aktiverFavoritSlotIndex >= 0 && aktiverFavoritSlotIndex < 5) {
+                        favoriten.splice(aktiverFavoritSlotIndex, 0, { name: name, modus: modus });
+                        if (favoriten.length > 5) favoriten.pop();
+                    } else {
+                        favoriten.push({ name: name, modus: modus });
+                    }
                 }
+                speichereFavoritenLokal();
             }
-            speichereFavoritenLokal();
-        }
-        auswahlAlsFavoritModus = false;
-        aktiverFavoritSlotIndex = null;
-        ladePlanAnsicht(name, modus);
+            auswahlAlsFavoritModus = false;
+            aktiverFavoritSlotIndex = null;
+            ladePlanAnsicht(name, modus);
+        };
+
+        pruefeObjektZugriffUndAusfuehren(name, modus, fortsetzen);
     }
 
     function ladePlanAnsicht(name, modus) {
@@ -1716,13 +2294,16 @@
             return;
         }
         if (istSchueler && modus !== 'klassen') return;
-        aktuellesObjekt = name;
-        aktuellerModus = modus || 'klassen';
-        aktualisiereSchulHeader();
-        schnelleWocheOffset = 0;
 
-        aktualisiereSucheZeitstempel();
-        zeigePlan();
+        pruefeObjektZugriffUndAusfuehren(name, modus, function() {
+            aktuellesObjekt = name;
+            aktuellerModus = modus || 'klassen';
+            aktualisiereSchulHeader();
+            schnelleWocheOffset = 0;
+
+            aktualisiereSucheZeitstempel();
+            zeigePlan();
+        });
     }
 
     function wocheWechseln(richtung) {
@@ -1817,7 +2398,7 @@
     }
 
     function istBlockSichtbarFuerNutzer(blockDaten) {
-        if (istAdmin || aktuellerModus !== 'klassen') return true;
+        if (istAdmin || istStundenplanZugang || aktuellerModus !== 'klassen') return true;
         var liste = klassenUnterricht[aktuellesObjekt] || [];
         if (liste.length === 0) return true;
 
@@ -1858,7 +2439,9 @@
         document.getElementById('planWocheTitel').innerText = wochenDaten[0].titelDatum + " - " + wochenDaten[4].titelDatum + " " + wochenDaten[4].jahr + " (" + wochenDaten[0].wochenTyp + ")";
 
         var planKey = getKlassenPlanKey();
-        var aktiverPlanDaten = istAdmin ? (draftPlaene[planKey] || publishedPlaene[planKey] || {}) : (publishedPlaene[planKey] || {});
+        var aktiverPlanDaten = (istAdmin || istStundenplanZugang)
+            ? (draftPlaene[planKey] || publishedPlaene[planKey] || {})
+            : (publishedPlaene[planKey] || {});
 
         for (var t = 0; t < 5; t++) {
             var metaKey = getDayMetaKey(t);
@@ -1892,7 +2475,7 @@
         ];
 
         var maxStunde = 8;
-        if (!istAdmin) {
+        if (!istAdmin && !istStundenplanZugang) {
             maxStunde = 0;
             zeiten.forEach(function(s) {
                 for (var tag = 0; tag < 5; tag++) {
@@ -1905,7 +2488,7 @@
             });
         }
 
-        var sichtbareZeiten = istAdmin ? zeiten : zeiten.filter(function(s) { return s.stunde <= maxStunde; });
+        var sichtbareZeiten = (istAdmin || istStundenplanZugang) ? zeiten : zeiten.filter(function(s) { return s.stunde <= maxStunde; });
 
         sichtbareZeiten.forEach(function(s) {
             var row = '<tr><td class="hour-col">' +
@@ -1925,7 +2508,7 @@
 
                 var rawPub = (publishedPlaene[planKey] && publishedPlaene[planKey][cellKey]) || null;
                 var pubBlock = normalisiereBlockDaten(rawPub);
-                var istEntwurf = istAdmin && (JSON.stringify(blockDaten) !== JSON.stringify(pubBlock));
+                var istEntwurf = (istAdmin || istStundenplanZugang) && (JSON.stringify(blockDaten) !== JSON.stringify(pubBlock));
 
                 row += '<td class="slot-cell">' + renderBlockHtml(blockDaten, cellKey, istEntwurf) + '</td>';
             }
@@ -1938,6 +2521,17 @@
         var draftClass = istEntwurf ? " draft-slot" : "";
         if (!d) {
             return '<div class="lesson-box empty-slot' + draftClass + '" onclick="klickeZelle(\'' + cellKey + '\')"></div>';
+        }
+
+        // Kompletter Ausfall: wenn Fach "…" ist, nur "…" in Rot und nichts weiter
+        var f1Raw = (d.fach1 || '').trim();
+        if (f1Raw === '…' || f1Raw === '...') {
+            var hasAusfallInfo = !!d.info;
+            var badgeAusfall = hasAusfallInfo ? '<div class="info-icon">i</div>' : '';
+            return '<div class="lesson-box' + draftClass + '" onclick="klickeZelle(\'' + cellKey + '\')">' +
+                badgeAusfall +
+                '<div class="lesson-line-1 red-text-thin">…</div>' +
+                '</div>';
         }
 
         var boxes = [];
@@ -1986,7 +2580,7 @@
         var bezeichnung = datenKlassen.indexOf(aktuellesObjekt) !== -1 ? ("Klasse " + aktuellesObjekt) : aktuellesObjekt;
         document.getElementById('unterrichtScreenTitel').innerText = "Unterricht auswählen (" + bezeichnung + ")";
 
-        document.getElementById('uAdminAddBar').style.display = istAdmin ? 'flex' : 'none';
+        document.getElementById('uAdminAddBar').style.display = (istAdmin || istStundenplanZugang) ? 'flex' : 'none';
         document.getElementById('uInputFach').value = '';
         document.getElementById('uInputKuerzel').value = '';
 
@@ -2019,7 +2613,7 @@
             var isAltRow = (Math.floor(idx / 2) % 2 === 1);
             var zebraClass = isAltRow ? ' zebra-alt' : '';
             var adminTools = '';
-            if (istAdmin) {
+            if (istAdmin || istStundenplanZugang) {
                 adminTools =
                     '<span class="u-admin-icon" onclick="event.stopPropagation(); oeffneUnterrichtEdit(' + idx + ')" title="Bearbeiten">Edit</span>' +
                     '<span class="u-admin-icon" style="color:#ff3b30;" onclick="event.stopPropagation(); adminLoescheUnterricht(' + idx + ')" title="Löschen">&times;</span>';
@@ -2050,7 +2644,7 @@
     }
 
     function adminFuegeUnterrichtHinzu() {
-        if (!istAdmin) return;
+        if (!istAdmin && !istStundenplanZugang) return;
         var fach = document.getElementById('uInputFach').value.trim();
         var kuerzel = document.getElementById('uInputKuerzel').value.trim();
         if (!fach || !kuerzel) {
@@ -2069,7 +2663,7 @@
     }
 
     function adminLoescheUnterricht(idx) {
-        if (!istAdmin) return;
+        if (!istAdmin && !istStundenplanZugang) return;
         klassenUnterricht[aktuellesObjekt].splice(idx, 1);
         tempUnterrichtSelection.splice(idx, 1);
         localStorage.setItem('vpmobil24_unterricht', JSON.stringify(klassenUnterricht));
@@ -2078,14 +2672,11 @@
     }
 
     function oeffneUnterrichtEdit(idx) {
-        if (!istAdmin) return;
+        if (!istAdmin && !istStundenplanZugang) return;
         aktuellerUEditIndex = idx;
         var item = klassenUnterricht[aktuellesObjekt][idx];
         zeigeStandardModal();
         document.getElementById('modalTitle').innerText = "Eintrag bearbeiten";
-        document.getElementById('modalInfoBox').style.display = 'none';
-        document.getElementById('adminBearbeitenArea').style.display = 'none';
-        document.getElementById('adminTagArea').style.display = 'none';
         document.getElementById('adminUnterrichtEditArea').style.display = 'block';
 
         document.getElementById('editUFach').value = item.fach;
@@ -2093,7 +2684,7 @@
     }
 
     function speichereUnterrichtEdit() {
-        if (!istAdmin || aktuellerUEditIndex === null) return;
+        if ((!istAdmin && !istStundenplanZugang) || aktuellerUEditIndex === null) return;
         var f = document.getElementById('editUFach').value.trim();
         var k = document.getElementById('editUKuerzel').value.trim();
         if (f && k) {
@@ -2116,6 +2707,45 @@
             });
             userUnterrichtFilter[aktuellesObjekt] = deaktivierte;
             localStorage.setItem('vpmobil24_ufilter', JSON.stringify(userUnterrichtFilter));
+
+            // Wenn beim Abwählen eines Fachs (Kürzels) in der aktuellen Woche ein 1. Kürzel ausfällt und ein 2. Kürzel bleibt:
+            var planKey = getKlassenPlanKey();
+            var planObj = draftPlaene[planKey] || publishedPlaene[planKey];
+            if (planObj) {
+                var geaendert = false;
+                for (var cKey in planObj) {
+                    var blk = normalisiereBlockDaten(planObj[cKey]);
+                    if (!blk || !blk.lehrer1) continue;
+                    var partsL = blk.lehrer1.trim().split(/\s+/);
+                    if (partsL.length >= 2) {
+                        var k1 = partsL[0];
+                        var k2 = partsL[1];
+                        var fachKey = (blk.fach1 || '').trim() + "|" + k1;
+                        var k1Abgewaehlt = deaktivierte.indexOf(fachKey) !== -1;
+                        if (k1Abgewaehlt) {
+                            var name1 = getLehrerAnzeigeName(k1);
+                            blk.lehrer1 = k2;
+                            blk.redL1 = true;
+                            if (!blk.info) {
+                                blk.info = "für Fach " + name1;
+                            }
+                            planObj[cKey] = blk;
+                            geaendert = true;
+                        }
+                    }
+                }
+                if (geaendert) {
+                    if (istAdmin) {
+                        draftPlaene[planKey] = planObj;
+                        hatUnveroeffentlichteAenderungen = true;
+                        localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
+                        aktualisiereAdminStatusAnzeige();
+                    } else {
+                        publishedPlaene[planKey] = planObj;
+                        localStorage.setItem('vpmobil24_published', JSON.stringify(publishedPlaene));
+                    }
+                }
+            }
         }
         zeigePlan();
     }
@@ -2126,30 +2756,26 @@
         var metaKey = getDayMetaKey(tagIndex);
         var meta = dayMeta[metaKey] || { exportTime: "", info: "" };
 
-        if (istAdmin) {
+        if (istAdmin || istStundenplanZugang) {
             var wochenDaten = getWochenTageDaten(schnelleWocheOffset);
             zeigeStandardModal();
             document.getElementById('modalTitle').innerText = wochenDaten[tagIndex].kurz + " " + wochenDaten[tagIndex].datum;
-            document.getElementById('adminBearbeitenArea').style.display = 'none';
-            document.getElementById('adminUnterrichtEditArea').style.display = 'none';
             if (meta.info) {
                 document.getElementById('modalInfoBox').style.display = 'block';
-                document.getElementById('modalInfoBox').innerText = meta.info;
-            } else {
-                document.getElementById('modalInfoBox').style.display = 'none';
+                document.getElementById('modalInfoBox').innerText = ohnePunktAmEnde(meta.info);
             }
             document.getElementById('adminTagArea').style.display = 'block';
-            document.getElementById('editTagInfo').value = meta.info || '';
+            document.getElementById('editTagInfo').value = ohnePunktAmEnde(meta.info || '');
         } else if (meta.info) {
             zeigeAppleInfoPopup(meta.info);
         }
     }
 
     function speichereTagInfo() {
-        if (!istAdmin || aktuellerTagIndex === null) return;
+        if ((!istAdmin && !istStundenplanZugang) || aktuellerTagIndex === null) return;
         var metaKey = getDayMetaKey(aktuellerTagIndex);
         if (!dayMeta[metaKey]) dayMeta[metaKey] = { exportTime: "", info: "", dirty: false };
-        dayMeta[metaKey].info = document.getElementById('editTagInfo').value.trim();
+        dayMeta[metaKey].info = ohnePunktAmEnde(document.getElementById('editTagInfo').value.trim());
         dayMeta[metaKey].exportTime = getAktuellenZeitstempel();
         dayMeta[metaKey].dirty = false;
 
@@ -2159,15 +2785,59 @@
         zeigePlan();
     }
 
+    function renderSchnellAuswahlLeisten() {
+        var krBox = document.getElementById('schnellAuswahlKuerzel');
+        var faBox = document.getElementById('schnellAuswahlFach');
+        var raBox = document.getElementById('schnellAuswahlRaum');
+        if (!krBox || !faBox || !raBox) return;
+
+        krBox.innerHTML = '<span style="font-size:11px; color:#555; width:100%;">Kürzel wählen:</span>';
+        datenLehrer.slice(0, 14).forEach(function(kr) {
+            krBox.innerHTML += '<button type="button" class="quick-pick-btn" onclick="anhaengenAnFeld(\'editLehrer1\', \'' + kr + '\')">' + kr + '</button>';
+        });
+
+        faBox.innerHTML = '<span style="font-size:11px; color:#555; width:100%;">Fach wählen:</span>';
+        faecherAuswahlListe.forEach(function(fc) {
+            var cls = (fc === '…') ? 'quick-pick-btn ausfall-btn' : 'quick-pick-btn';
+            faBox.innerHTML += '<button type="button" class="' + cls + '" onclick="anhaengenAnFeld(\'editFach1\', \'' + fc + '\')">' + fc + '</button>';
+        });
+
+        raBox.innerHTML = '<span style="font-size:11px; color:#555; width:100%;">Raum wählen:</span>';
+        datenRaeume.slice(0, 12).forEach(function(rm) {
+            raBox.innerHTML += '<button type="button" class="quick-pick-btn" onclick="anhaengenAnFeld(\'editRaum1\', \'' + rm + '\')">' + rm + '</button>';
+        });
+    }
+
+    function anhaengenAnFeld(inputId, wert) {
+        var el = document.getElementById(inputId);
+        if (!el) return;
+        if (wert === '…') {
+            el.value = '…';
+            document.getElementById('checkRedFach1').checked = true;
+            return;
+        }
+        var cur = el.value.trim();
+        if (!cur) {
+            el.value = wert;
+        } else {
+            var tokens = cur.split(/\s+/);
+            if (tokens.indexOf(wert) === -1) {
+                el.value = cur + " " + wert;
+            }
+        }
+    }
+
     function klickeZelle(cellKey) {
         aktuellerCellKey = cellKey;
         aktuellerTagIndex = null;
         var planKey = getKlassenPlanKey();
-        var aktiverPlan = istAdmin ? (draftPlaene[planKey] || publishedPlaene[planKey] || {}) : (publishedPlaene[planKey] || {});
+        var aktiverPlan = (istAdmin || istStundenplanZugang)
+            ? (draftPlaene[planKey] || publishedPlaene[planKey] || {})
+            : (publishedPlaene[planKey] || {});
         var rawD = aktiverPlan[cellKey] || null;
         var d = normalisiereBlockDaten(rawD) || { fach1: "", lehrer1: "", raum1: "", info: "" };
 
-        if (!istAdmin) {
+        if (!istAdmin && !istStundenplanZugang) {
             if (d.info) {
                 zeigeAppleInfoPopup(d.info);
             }
@@ -2176,14 +2846,11 @@
 
         zeigeStandardModal();
         document.getElementById('modalTitle').innerText = "Stunde bearbeiten (" + aktuellesObjekt + ")";
-        document.getElementById('adminTagArea').style.display = 'none';
-        document.getElementById('adminUnterrichtEditArea').style.display = 'none';
+        renderSchnellAuswahlLeisten();
 
         if (d.info) {
             document.getElementById('modalInfoBox').style.display = 'block';
-            document.getElementById('modalInfoBox').innerText = d.info;
-        } else {
-            document.getElementById('modalInfoBox').style.display = 'none';
+            document.getElementById('modalInfoBox').innerText = ohnePunktAmEnde(d.info);
         }
 
         document.getElementById('adminBearbeitenArea').style.display = 'block';
@@ -2195,11 +2862,11 @@
             document.getElementById('checkRedLehrer' + i).checked = !!d['redL' + i];
             document.getElementById('checkRedRaum' + i).checked = !!d['redR' + i];
         }
-        document.getElementById('editInfo').value = d.info || '';
+        document.getElementById('editInfo').value = ohnePunktAmEnde(d.info || '');
     }
 
     function speichereEntwurfBlock() {
-        if (!istAdmin || !aktuellerCellKey) return;
+        if ((!istAdmin && !istStundenplanZugang) || !aktuellerCellKey) return;
         var planKey = getKlassenPlanKey();
         var tagIndex = parseInt(aktuellerCellKey.split('_')[1], 10);
 
@@ -2207,17 +2874,36 @@
             draftPlaene[planKey] = JSON.parse(JSON.stringify(publishedPlaene[planKey] || {}));
         }
 
+        var rawInfo = ohnePunktAmEnde(document.getElementById('editInfo').value.trim());
         var newData = {
-            info: document.getElementById('editInfo').value.trim()
+            info: rawInfo
         };
 
         for (var i = 1; i <= 3; i++) {
-            newData['fach' + i] = document.getElementById('editFach' + i).value.trim();
-            newData['lehrer' + i] = document.getElementById('editLehrer' + i).value.trim();
-            newData['raum' + i] = document.getElementById('editRaum' + i).value.trim();
+            var fVal = document.getElementById('editFach' + i).value.trim();
+            var lVal = document.getElementById('editLehrer' + i).value.trim();
+            var rVal = document.getElementById('editRaum' + i).value.trim();
+
+            if (fVal === '…' || fVal === '...') {
+                fVal = '…';
+                lVal = '';
+                rVal = '';
+                document.getElementById('checkRedFach' + i).checked = true;
+            }
+
+            newData['fach' + i] = fVal;
+            newData['lehrer' + i] = lVal;
+            newData['raum' + i] = rVal;
             newData['redF' + i] = document.getElementById('checkRedFach' + i).checked;
             newData['redL' + i] = document.getElementById('checkRedLehrer' + i).checked;
             newData['redR' + i] = document.getElementById('checkRedRaum' + i).checked;
+        }
+
+        // Regel für 2 Kürzel (z. B. "Brt Doe") und Ausfall eines Kürzels im Info-Feld
+        var lTokens = (newData.lehrer1 || '').trim().split(/\s+/).filter(Boolean);
+        if (!newData.info && lTokens.length >= 2 && newData.redL1) {
+            var ausfallName = getLehrerAnzeigeName(lTokens[0]);
+            newData.info = "für Fach " + ausfallName;
         }
 
         draftPlaene[planKey][aktuellerCellKey] = newData;
@@ -2232,7 +2918,7 @@
     }
 
     function loescheEntwurfBlock() {
-        if (!istAdmin || !aktuellerCellKey) return;
+        if ((!istAdmin && !istStundenplanZugang) || !aktuellerCellKey) return;
         var planKey = getKlassenPlanKey();
         var tagIndex = parseInt(aktuellerCellKey.split('_')[1], 10);
 
@@ -2340,7 +3026,8 @@
         if (document.getElementById('planScreen').classList.contains('active') && aktuellesObjekt) {
             zeigePlan();
         }
-        alert("Pläne erfolgreich veröffentlicht & in die Cloud geladen! (" + zeitstempel + ")");
+        var datumHinweis = adminOeffentlichesDatum ? (" für Datum " + adminOeffentlichesDatum) : "";
+        alert("Pläne" + datumHinweis + " erfolgreich veröffentlicht (" + zeitstempel + ")");
     }
 
     function closeModal() {
@@ -2452,6 +3139,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
         initialisiereAppIconsUndManifest();
+        fuelltStpKlassenSelect();
         localStorage.removeItem('vpmobil24_last_download_time');
         localStorage.removeItem('vpmobil24_rotanzeige_bis');
         sessionDownloadTime = '';
@@ -2470,7 +3158,7 @@
         wendeZugangFuerSchuleAn(aktiveSchuleId);
         aktualisiereSucheZeitstempel();
         erstelleFavoritenRaster();
-        aktualisiereAdminStatusAnzeige();
+        aktualisiereRollenPanels();
         aktualisiereStartStatusZeilen();
 
         if (!istEingeloggt) {
