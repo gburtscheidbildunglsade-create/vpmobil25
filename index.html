@@ -118,7 +118,8 @@
         #planScreen { background-color: #9cb6d4; min-height: 100vh; padding-bottom: 40px; font-family: var(--ios-font); }
         .plan-wrapper { padding: 8px 6px; overflow-x: auto; }
         .schedule-table { width: auto; border-collapse: separate; border-spacing: 3px; table-layout: fixed; font-family: var(--ios-font); }
-        .hour-col { background-color: #f9d8a7; width: 44px; min-width: 44px; max-width: 44px; height: 60px; min-height: 60px; max-height: 60px; border-radius: 5px; padding: 2px 1px; text-align: center; vertical-align: middle; box-shadow: 0 1px 1px rgba(0,0,0,0.08); }
+        .hour-col-td { width: 44px; min-width: 44px; max-width: 44px; padding: 0; vertical-align: top; }
+        .hour-col { background-color: #f9d8a7; width: 44px; min-width: 44px; max-width: 44px; height: 60px; min-height: 60px; max-height: 60px; border-radius: 5px; padding: 2px 1px; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 1px 1px rgba(0,0,0,0.08); }
         .time-top, .time-bot { font-size: 10px; color: #111111; display: block; line-height: 1.1; font-weight: 400; }
         .hour-num { font-size: 13.5px; font-weight: 700; color: #000000; display: block; margin: 1.5px 0; line-height: 1.1; }
         .day-header { width: 64px; min-width: 64px; max-width: 64px; height: 60px; min-height: 60px; max-height: 60px; padding: 0; background: transparent; box-shadow: none; vertical-align: middle; position: relative; cursor: pointer; }
@@ -127,12 +128,15 @@
         .day-date { font-size: 11.5px; font-weight: 700; color: #000; display: block; line-height: 1.15; }
         .day-export-time { font-size: 8.5px; color: #222; display: block; margin-top: 2px; line-height: 1.05; letter-spacing: -0.2px; white-space: nowrap; font-weight: 400; }
         .schedule-table td.slot-cell { padding: 0; width: 64px; min-width: 64px; max-width: 64px; vertical-align: top; text-align: center; }
-        .slot-stack { display: flex; flex-direction: column; gap: 3px; width: 64px; }
+        .slot-stack { display: flex; flex-direction: column; gap: 3px; width: 64px; margin-bottom: 4px; }
         .lesson-box { background-color: #ffffff; border-radius: 5px; padding: 2px 2px; width: 64px; height: 60px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; }
         .lesson-box.empty-slot { background-color: transparent; box-shadow: none; }
         .lesson-box.draft-slot { border: 1.5px dashed #e67e22; background-color: #fffaf0; }
-        .lesson-box.aufsicht-box { background-color: #c7c9ce; color: #111111; height: auto; min-height: 44px; padding: 4px 3px; justify-content: center; }
-        .aufsicht-text { font-size: 10px; line-height: 1.15; color: #111111; font-weight: 400; text-align: center; word-break: break-word; width: 100%; }
+
+        /* Flache graue Aufsichtsleiste unten am Slot */
+        .aufsicht-strip { background-color: #b4b6bc; color: #111111; border-radius: 4px; width: 64px; height: 22px; padding: 0 4px; margin-top: 3px; display: flex; align-items: center; justify-content: flex-start; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); }
+        .aufsicht-strip-text { font-size: 11.5px; line-height: 1; font-weight: 400; color: #111111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; text-align: left; }
+
         .red-text-thin { color: #b80000 !important; font-weight: 400 !important; }
         .red-text-bold { color: #b80000 !important; font-weight: 700 !important; }
         .black-text-bold { color: #000000 !important; font-weight: 700 !important; }
@@ -150,7 +154,7 @@
         .compact-hour-time { font-size: 9px; color: #333333; line-height: 1.1; }
         .compact-items-col { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
         .compact-lesson-card { background-color: #ffffff; border-radius: 5px; padding: 4px 8px; display: flex; align-items: center; gap: 10px; min-height: 30px; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-size: 13px; }
-        .compact-aufsicht-card { background-color: #c7c9ce; border-radius: 5px; padding: 4px 8px; min-height: 28px; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-size: 12px; color: #111111; }
+        .compact-aufsicht-strip { background-color: #b4b6bc; border-radius: 4px; padding: 3px 8px; min-height: 22px; display: flex; align-items: center; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-size: 12px; color: #111111; }
 
         /* UNVERPLANTE RÄUME SCREEN */
         #freieRaeumeScreen { background-color: #ffffff; min-height: 100vh; font-family: var(--ios-font); padding-bottom: 24px; }
@@ -553,12 +557,15 @@
                 <label style="margin-left:8px;"><input type="checkbox" id="checkRedLehrer3"> Rot (Kürzel)</label>
                 <label style="margin-left:8px;"><input type="checkbox" id="checkRedRaum3"> Rot (Raum)</label>
             </div>
-            <div class="sub-section-title">Pausenaufsicht (graues Feld)</div>
+            <div class="sub-section-title">Pausenaufsicht (graue Leiste)</div>
             <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px;">
-                <input type="text" id="editAufsichtOrt" class="modal-input" placeholder="Pausenort (z.B. Mensa / Kiosk 1)">
+                <input type="text" id="editAufsichtOrt" class="modal-input" placeholder="Pausenort (z.B. Innenhof)">
                 <input type="text" id="editAufsichtZeit" class="modal-input" placeholder="Pausenzeit (z.B. 2. HP)">
                 <input type="text" id="editAufsichtUhrzeit" class="modal-input" placeholder="Uhrzeit (z.B. 11:10 Uhr)">
                 <input type="text" id="editAufsichtInfo" class="modal-input" placeholder="Info (z.B. für Lbe)">
+            </div>
+            <div style="font-size:11px; margin-top:3px;">
+                <label><input type="checkbox" id="checkRedAufsicht"> Rot (Aufsicht)</label>
             </div>
             <div style="margin-top:10px;">
                 <label style="font-size:12px; font-weight:700; color:#666;">Popup Text:</label>
@@ -1152,6 +1159,7 @@
         base.aufsichtZeit = base.aufsichtZeit || "";
         base.aufsichtUhrzeit = base.aufsichtUhrzeit || "";
         base.aufsichtInfo = base.aufsichtInfo || "";
+        base.redAufsicht = !!base.redAufsicht;
         return base;
     }
 
@@ -1160,14 +1168,9 @@
         return !!(d.aufsichtOrt || d.aufsichtZeit || d.aufsichtUhrzeit || d.aufsichtInfo);
     }
 
-    function formatAufsichtKurz(d) {
-        var parts = [];
-        if (d.aufsichtUhrzeit) parts.push(d.aufsichtUhrzeit);
-        if (d.aufsichtZeit) parts.push(d.aufsichtZeit);
-        var head = parts.length ? ("Aufsicht " + parts.join(": ") + " - ") : "Aufsicht: ";
-        var body = d.aufsichtOrt || "";
-        var infoStr = d.aufsichtInfo ? (" (" + d.aufsichtInfo + ")") : "";
-        return (head + body + infoStr).trim();
+    function hatAufsichtPopupDetails(d) {
+        if (!d) return false;
+        return !!(d.aufsichtZeit || d.aufsichtUhrzeit || d.aufsichtInfo || d.info);
     }
 
     function formatAufsichtPopup(d) {
@@ -1266,7 +1269,7 @@
                 var pubBlock = normalisiereBlockDaten((publishedPlaene[planKey] && publishedPlaene[planKey][cellKey]) || null);
                 tds += '<td class="slot-cell">' + renderBlockHtml(blockDaten, cellKey, istAdmin && (JSON.stringify(blockDaten) !== JSON.stringify(pubBlock))) + '</td>';
             }
-            return '<tr><td class="hour-col"><span class="time-top">' + s.start + '</span><span class="hour-num">' + s.stunde + '</span><span class="time-bot">' + s.ende + '</span></td>' + tds + '</tr>';
+            return '<tr><td class="hour-col-td"><div class="hour-col"><span class="time-top">' + s.start + '</span><span class="hour-num">' + s.stunde + '</span><span class="time-bot">' + s.ende + '</span></div></td>' + tds + '</tr>';
         }).join('');
     }
 
@@ -1293,8 +1296,11 @@
                             '<span class="' + (d['redR' + i] ? 'red-text-thin' : '') + '">' + (r || '') + '</span></div>');
                     }
                     if (hatPausenaufsicht(d)) {
-                        items.push('<div class="compact-aufsicht-card' + (isDraft ? ' draft-slot' : '') + '" onclick="klickeZelle(\'' + cellKey + '\')">' +
-                            formatAufsichtKurz(d) + '</div>');
+                        var ortText = d.aufsichtOrt || "Aufsicht";
+                        var showI = hatAufsichtPopupDetails(d);
+                        items.push('<div class="compact-aufsicht-strip' + (isDraft ? ' draft-slot' : '') + '" onclick="klickeZelle(\'' + cellKey + '\')">' +
+                            (showI ? '<div class="info-icon">i</div>' : '') +
+                            '<span class="' + (d.redAufsicht ? 'red-text-thin' : '') + '">' + ortText + '</span></div>');
                     }
                 }
                 if (items.length === 0 && istAdmin) {
@@ -1322,30 +1328,41 @@
         var draftClass = istEntwurf ? " draft-slot" : "";
         if (!d) return '<div class="lesson-box empty-slot' + draftClass + '" onclick="klickeZelle(\'' + cellKey + '\')"></div>';
 
-        var boxes = [];
+        var lessonBoxes = [];
         var f1Raw = (d.fach1 || '').trim();
         if (f1Raw === '…' || f1Raw === '...') {
-            boxes.push('<div class="lesson-box' + draftClass + '" onclick="klickeZelle(\'' + cellKey + '\')">' + (d.info ? '<div class="info-icon">i</div>' : '') + '<div class="lesson-line-1 red-text-thin">…</div></div>');
+            lessonBoxes.push('<div class="lesson-box' + draftClass + '" onclick="klickeZelle(\'' + cellKey + '\')">' + (d.info ? '<div class="info-icon">i</div>' : '') + '<div class="lesson-line-1 red-text-thin">…</div></div>');
         } else {
             for (var i = 1; i <= 3; i++) {
                 var f = (d['fach' + i] || '').trim(), l = (d['lehrer' + i] || '').trim(), r = (d['raum' + i] || '').trim();
                 if (!f && !l && !r) continue;
                 if (!istBlockSichtbarFuerNutzer({ fach1: f, lehrer1: l })) continue;
-                boxes.push('<div class="lesson-box' + draftClass + '" onclick="klickeZelle(\'' + cellKey + '\')">' +
-                    (boxes.length === 0 && d.info ? '<div class="info-icon">i</div>' : '') +
+                lessonBoxes.push('<div class="lesson-box' + draftClass + '" onclick="klickeZelle(\'' + cellKey + '\')">' +
+                    (lessonBoxes.length === 0 && d.info ? '<div class="info-icon">i</div>' : '') +
                     '<div class="lesson-line-1 ' + (d['redF' + i] ? "red-text-thin" : "") + '">' + (f || '&nbsp;') + '</div>' +
                     '<div class="lesson-line-2 ' + (d['redL' + i] ? "red-text-bold" : "black-text-bold") + '">' + (l || '&nbsp;') + '</div>' +
                     '<div class="lesson-line-3 ' + (d['redR' + i] ? "red-text-thin" : "") + '">' + (r || '&nbsp;') + '</div></div>');
             }
         }
 
+        var aufsichtHtml = "";
         if (hatPausenaufsicht(d)) {
-            boxes.push('<div class="lesson-box aufsicht-box' + draftClass + '" onclick="klickeZelle(\'' + cellKey + '\')">' +
-                '<div class="aufsicht-text">' + formatAufsichtKurz(d) + '</div></div>');
+            var ortLabel = d.aufsichtOrt || "Aufsicht";
+            var showInfoBadge = hatAufsichtPopupDetails(d);
+            aufsichtHtml = '<div class="aufsicht-strip' + draftClass + '" onclick="klickeZelle(\'' + cellKey + '\')">' +
+                (showInfoBadge ? '<div class="info-icon">i</div>' : '') +
+                '<div class="aufsicht-strip-text ' + (d.redAufsicht ? "red-text-thin" : "") + '">' + ortLabel + '</div></div>';
         }
 
-        if (boxes.length === 0) return '<div class="lesson-box empty-slot' + draftClass + '" onclick="klickeZelle(\'' + cellKey + '\')"></div>';
-        return boxes.length === 1 ? boxes[0] : '<div class="slot-stack">' + boxes.join('') + '</div>';
+        if (lessonBoxes.length === 0 && !aufsichtHtml) {
+            return '<div class="lesson-box empty-slot' + draftClass + '" onclick="klickeZelle(\'' + cellKey + '\')"></div>';
+        }
+
+        var mainPart = "";
+        if (lessonBoxes.length === 1) mainPart = lessonBoxes[0];
+        else if (lessonBoxes.length > 1) mainPart = '<div class="slot-stack">' + lessonBoxes.join('') + '</div>';
+
+        return mainPart + aufsichtHtml;
     }
 
     function oeffneFreieRaeume() {
@@ -1510,17 +1527,17 @@
     function klickeZelle(cellKey) {
         aktuellerCellKey = cellKey; aktuellerTagIndex = null;
         var planKey = getKlassenPlanKey(), aktiverPlan = istAdmin ? (draftPlaene[planKey] || publishedPlaene[planKey] || {}) : (publishedPlaene[planKey] || {});
-        var d = normalisiereBlockDaten(aktiverPlan[cellKey] || null) || { fach1: "", lehrer1: "", raum1: "", info: "", aufsichtOrt: "", aufsichtZeit: "", aufsichtUhrzeit: "", aufsichtInfo: "" };
+        var d = normalisiereBlockDaten(aktiverPlan[cellKey] || null) || { fach1: "", lehrer1: "", raum1: "", info: "", aufsichtOrt: "", aufsichtZeit: "", aufsichtUhrzeit: "", aufsichtInfo: "", redAufsicht: false };
         if (!istAdmin) {
             var popupText = "";
-            if (hatPausenaufsicht(d)) popupText = formatAufsichtPopup(d);
+            if (hatAufsichtPopupDetails(d)) popupText = formatAufsichtPopup(d);
             else if (d.info) popupText = ohnePunktAmEnde(d.info);
             if (popupText) zeigeAppleInfoPopup(popupText);
             return;
         }
         zeigeStandardModal();
         document.getElementById('modalTitle').innerText = "Stunde bearbeiten (" + aktuellesObjekt + ")";
-        var previewInfo = hatPausenaufsicht(d) ? formatAufsichtPopup(d) : (d.info ? ohnePunktAmEnde(d.info) : "");
+        var previewInfo = hatAufsichtPopupDetails(d) ? formatAufsichtPopup(d) : (d.info ? ohnePunktAmEnde(d.info) : "");
         if (previewInfo) { document.getElementById('modalInfoBox').style.display = 'block'; document.getElementById('modalInfoBox').innerText = previewInfo; }
         document.getElementById('adminBearbeitenArea').style.display = 'block';
         for (var i = 1; i <= 3; i++) {
@@ -1531,6 +1548,7 @@
         document.getElementById('editAufsichtZeit').value = d.aufsichtZeit || '';
         document.getElementById('editAufsichtUhrzeit').value = d.aufsichtUhrzeit || '';
         document.getElementById('editAufsichtInfo').value = d.aufsichtInfo || '';
+        document.getElementById('checkRedAufsicht').checked = !!d.redAufsicht;
         document.getElementById('editInfo').value = ohnePunktAmEnde(d.info || '');
     }
 
@@ -1543,7 +1561,8 @@
             aufsichtOrt: document.getElementById('editAufsichtOrt').value.trim(),
             aufsichtZeit: document.getElementById('editAufsichtZeit').value.trim(),
             aufsichtUhrzeit: document.getElementById('editAufsichtUhrzeit').value.trim(),
-            aufsichtInfo: document.getElementById('editAufsichtInfo').value.trim()
+            aufsichtInfo: document.getElementById('editAufsichtInfo').value.trim(),
+            redAufsicht: document.getElementById('checkRedAufsicht').checked
         };
         for (var i = 1; i <= 3; i++) {
             var fVal = document.getElementById('editFach' + i).value.trim(), lVal = document.getElementById('editLehrer' + i).value.trim(), rVal = document.getElementById('editRaum' + i).value.trim();
