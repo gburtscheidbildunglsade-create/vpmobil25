@@ -29,7 +29,39 @@
         .user-filter-icon { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #486ca8; background-color: rgba(255, 255, 255, 0.25); display: inline-flex; align-items: center; justify-content: center; color: #3f639e; cursor: pointer; padding: 0; font-family: var(--ios-font); }
         .free-rooms-loupe-btn { background: none; border: none; padding: 2px 4px; margin: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-family: var(--ios-font); }
         .status-dot { width: 22px; height: 22px; background-color: transparent; border: 1.8px solid #34c759; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; color: #34c759; font-family: var(--ios-font); }
-        .refresh-btn-icon { cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: #2f66e8; }
+        .refresh-btn-icon { cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: #2f66e8; min-width: 22px; min-height: 22px; }
+
+        /* iOS Laderad (Spinner) */
+        .ios-spinner {
+            position: relative;
+            width: 18px;
+            height: 18px;
+            display: inline-block;
+        }
+        .ios-spinner i {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 2px;
+            height: 5px;
+            margin-left: -1px;
+            border-radius: 2px;
+            background: #2f4f85;
+            transform-origin: 50% 9px;
+            animation: iosSpinnerFade 0.9s linear infinite;
+        }
+        .ios-spinner i:nth-child(1) { transform: rotate(0deg); animation-delay: -0.9s; }
+        .ios-spinner i:nth-child(2) { transform: rotate(45deg); animation-delay: -0.7875s; }
+        .ios-spinner i:nth-child(3) { transform: rotate(90deg); animation-delay: -0.675s; }
+        .ios-spinner i:nth-child(4) { transform: rotate(135deg); animation-delay: -0.5625s; }
+        .ios-spinner i:nth-child(5) { transform: rotate(180deg); animation-delay: -0.45s; }
+        .ios-spinner i:nth-child(6) { transform: rotate(225deg); animation-delay: -0.3375s; }
+        .ios-spinner i:nth-child(7) { transform: rotate(270deg); animation-delay: -0.225s; }
+        .ios-spinner i:nth-child(8) { transform: rotate(315deg); animation-delay: -0.1125s; }
+        @keyframes iosSpinnerFade {
+            0% { opacity: 1; }
+            100% { opacity: 0.18; }
+        }
 
         /* STARTSEITE */
         #hauptmenueScreen { background-color: #ffffff; min-height: 100vh; padding-bottom: 24px; }
@@ -476,7 +508,7 @@
             <span id="planObjektTitel">06/1</span>
             <span id="planActionIconsSlot" style="display:inline-flex; align-items:center; gap:8px;"></span>
         </div>
-        <span class="refresh-btn-icon" onclick="ladeDatenAusCloud(true)" title="Aktualisieren">
+        <span id="planRefreshBtn" class="refresh-btn-icon" onclick="manuellAktualisieren()" title="Aktualisieren">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2f66e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
                 <polyline points="21 3 21 9 15 9"></polyline>
@@ -715,8 +747,9 @@
     var lastExportToken = localStorage.getItem('vpmobil24_last_export_token') || '';
     var geseheneExportTokens = JSON.parse(localStorage.getItem('vpmobil24_seen_export_tokens') || '[]');
     var lastSearchTime = localStorage.getItem('vpmobil24_last_search_time') || '';
-    var sessionDownloadTime = '';
+    var sessionDownloadTime = localStorage.getItem('vpmobil24_last_download_time') || '';
     var sessionRotBis = 0;
+    var istAktualisierungAktiv = false;
 
     var userUnterrichtFilter = JSON.parse(localStorage.getItem('vpmobil24_ufilter') || '{}');
     var tempUnterrichtSelection = [];
@@ -733,6 +766,44 @@
         { stunde: 7, start: "13:40", ende: "14:25" },
         { stunde: 8, start: "14:35", ende: "15:20" }
     ];
+
+    function setzeDownloadZeit(zeitStr) {
+        sessionDownloadTime = zeitStr || '';
+        if (sessionDownloadTime) {
+            localStorage.setItem('vpmobil24_last_download_time', sessionDownloadTime);
+        } else {
+            localStorage.removeItem('vpmobil24_last_download_time');
+        }
+    }
+
+    function renderRefreshIconHtml(spinning) {
+        if (spinning) {
+            return '<span class="ios-spinner" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>';
+        }
+        return '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2f66e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M21 12a9 9 0 1 1-2.64-6.36"></path>' +
+            '<polyline points="21 3 21 9 15 9"></polyline></svg>';
+    }
+
+    function setzeRefreshSpinner(aktiv) {
+        istAktualisierungAktiv = !!aktiv;
+        var btn = document.getElementById('planRefreshBtn');
+        if (btn) btn.innerHTML = renderRefreshIconHtml(istAktualisierungAktiv);
+    }
+
+    async function manuellAktualisieren() {
+        if (istAktualisierungAktiv) return;
+        setzeRefreshSpinner(true);
+        var jetztZeit = getUhrzeitKurz();
+        setzeDownloadZeit(jetztZeit);
+        sessionRotBis = Date.now() + 2500;
+        aktualisiereStartStatusZeilen();
+        await ladeDatenAusCloud(true);
+        setTimeout(function() {
+            setzeRefreshSpinner(false);
+            aktualisiereStartStatusZeilen();
+        }, 450);
+    }
 
     function logoSvgZuDataUrl() {
         var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="512" height="512"><rect width="200" height="200" fill="#ffffff"/><text x="22" y="122" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="88" fill="#5aa2e6">L</text><text x="72" y="122" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="88" fill="#1838e8">M</text><line x1="22" y1="184" x2="188" y2="18" stroke="#c8cdd4" stroke-width="5" stroke-linecap="round"/><text x="56" y="168" font-family="Helvetica Neue, Arial, sans-serif" font-style="italic" font-weight="700" font-size="34" fill="#0d0d0d">25</text><text x="92" y="168" font-family="Helvetica Neue, Arial, sans-serif" font-style="italic" font-weight="700" font-size="68" fill="#0d0d0d">Vp</text></svg>';
@@ -773,7 +844,6 @@
     }
 
     function leereDownloadAnzeigeBeimVerlassen() {
-        sessionDownloadTime = '';
         sessionRotBis = 0;
         if (roterBannerTimeout) { clearTimeout(roterBannerTimeout); roterBannerTimeout = null; }
         aktualisiereStartStatusZeilen();
@@ -853,7 +923,7 @@
         if (geseheneExportTokens.indexOf(lastExportToken) === -1) {
             geseheneExportTokens.push(lastExportToken);
             localStorage.setItem('vpmobil24_seen_export_tokens', JSON.stringify(geseheneExportTokens));
-            sessionDownloadTime = formatAktualisierungsZeitAusIso(lastPublishedAt);
+            setzeDownloadZeit(formatAktualisierungsZeitAusIso(lastPublishedAt));
             sessionRotBis = Date.now() + 10000;
         }
     }
@@ -866,7 +936,7 @@
         var sucheText = lastSearchTime ? ('letzte Suche: ' + lastSearchTime + ' Uhr') : '';
         var downloadHtml = '';
         if (istRotanzeigeAktiv()) {
-            downloadHtml = '<div class="status-line-red">Plan wird heruntergeladen...</div>';
+            downloadHtml = '<div class="status-line-red">Plan wird heruntergeladen…</div>';
             if (roterBannerTimeout) clearTimeout(roterBannerTimeout);
             roterBannerTimeout = setTimeout(aktualisiereStartStatusZeilen, Math.max(100, (sessionRotBis - Date.now()) + 50));
         } else if (sessionDownloadTime) {
@@ -1331,6 +1401,7 @@
     function zeigePlan() {
         if (!aktuellesObjekt) return;
         document.getElementById('planObjektTitel').innerText = aktuellesObjekt;
+        setzeRefreshSpinner(istAktualisierungAktiv);
         aktualisierePlanAktionsIcons();
         var wochenDaten = getWochenTageDaten(schnelleWocheOffset);
         document.getElementById('planWocheTitel').innerText = wochenDaten[0].titelDatum + " - " + wochenDaten[4].titelDatum + " " + wochenDaten[4].jahr + " (" + wochenDaten[0].wochenTyp + ")";
@@ -1758,7 +1829,7 @@
         if (btn) { btn.disabled = true; btn.innerText = "Wird hochgeladen..."; }
         var zeitstempel = getAktuellenZeitstempel(), jetztIso = new Date().toISOString();
         lastPublishedAt = jetztIso; localStorage.setItem('vpmobil24_last_published_at', lastPublishedAt);
-        sessionDownloadTime = formatAktualisierungsZeitAusIso(jetztIso); sessionRotBis = Date.now() + 10000;
+        setzeDownloadZeit(formatAktualisierungsZeitAusIso(jetztIso)); sessionRotBis = Date.now() + 10000;
         lastExportToken = lastPublishedAt + "_" + Math.random().toString(36).slice(2, 8);
         localStorage.setItem('vpmobil24_last_export_token', lastExportToken); geseheneExportTokens.push(lastExportToken);
         localStorage.setItem('vpmobil24_seen_export_tokens', JSON.stringify(geseheneExportTokens));
