@@ -1,676 +1,3 @@
-<!DOCTYPE html>
-<html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Vplan25">
-    <meta name="application-name" content="Vplan25">
-    <meta name="theme-color" content="#6e9be8">
-    <title>Vplan25</title>
-    <style>
-        :root {
-            --ios-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
-            --bits-sans: Arial, "Helvetica Neue", Helvetica, sans-serif;
-        }
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        body { font-family: var(--ios-font); background-color: #ffffff; margin: 0; padding: 0; color: #000000; -webkit-font-smoothing: antialiased; }
-        .screen { display: none; }
-        .screen.active { display: block; }
-        .ios-top-nav { background-color: #ffffff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #d8d8dc; font-size: 16px; }
-        .ios-link { color: #007aff; text-decoration: none; cursor: pointer; font-weight: 400; display: inline-flex; align-items: center; gap: 6px; background: none; border: none; padding: 0; font-family: var(--ios-font); font-size: 16px; }
-        .ios-chevron-back { font-size: 28px; line-height: 1; font-weight: 300; color: #007aff; }
-        .ios-week-title { font-weight: 600; font-size: 15px; color: #000000; text-align: center; }
-        .blue-sub-bar { background-color: #6e9be8; padding: 7px 14px; display: flex; justify-content: space-between; align-items: center; color: #000000; font-weight: 700; font-size: 15px; border-bottom: 1px solid #5982cb; }
-        .sub-bar-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-        .sub-icon-btn { background: none; border: none; padding: 0; margin: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: #2f4f85; font-family: var(--ios-font); }
-        .sub-icon-btn.active-mode-btn { background-color: rgba(255, 255, 255, 0.45); border-radius: 5px; padding: 2px 5px; box-shadow: 0 0 0 1px rgba(255,255,255,0.65); }
-        .user-filter-icon { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #486ca8; background-color: rgba(255, 255, 255, 0.25); display: inline-flex; align-items: center; justify-content: center; color: #3f639e; cursor: pointer; padding: 0; font-family: var(--ios-font); }
-        .free-rooms-loupe-btn { background: none; border: none; padding: 2px 4px; margin: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-family: var(--ios-font); }
-        .status-dot { width: 22px; height: 22px; background-color: transparent; border: 1.8px solid #34c759; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; color: #34c759; font-family: var(--ios-font); }
-        .refresh-btn-icon { cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: #2f66e8; min-width: 22px; min-height: 22px; }
-
-        /* iOS Laderad (Spinner) */
-        .ios-spinner {
-            position: relative;
-            width: 18px;
-            height: 18px;
-            display: inline-block;
-        }
-        .ios-spinner i {
-            position: absolute;
-            left: 50%;
-            top: 0;
-            width: 2px;
-            height: 5px;
-            margin-left: -1px;
-            border-radius: 2px;
-            background: #2f4f85;
-            transform-origin: 50% 9px;
-            animation: iosSpinnerFade 0.9s linear infinite;
-        }
-        .ios-spinner i:nth-child(1) { transform: rotate(0deg); animation-delay: -0.9s; }
-        .ios-spinner i:nth-child(2) { transform: rotate(45deg); animation-delay: -0.7875s; }
-        .ios-spinner i:nth-child(3) { transform: rotate(90deg); animation-delay: -0.675s; }
-        .ios-spinner i:nth-child(4) { transform: rotate(135deg); animation-delay: -0.5625s; }
-        .ios-spinner i:nth-child(5) { transform: rotate(180deg); animation-delay: -0.45s; }
-        .ios-spinner i:nth-child(6) { transform: rotate(225deg); animation-delay: -0.3375s; }
-        .ios-spinner i:nth-child(7) { transform: rotate(270deg); animation-delay: -0.225s; }
-        .ios-spinner i:nth-child(8) { transform: rotate(315deg); animation-delay: -0.1125s; }
-        @keyframes iosSpinnerFade {
-            0% { opacity: 1; }
-            100% { opacity: 0.18; }
-        }
-
-        /* STARTSEITE */
-        #hauptmenueScreen { background-color: #ffffff; min-height: 100vh; padding-bottom: 24px; }
-        .home-top-header { background-color: #ffffff; height: 46px; display: flex; align-items: center; justify-content: center; position: relative; border-bottom: 1px solid #e5e5ea; }
-        .home-app-title { font-size: 17px; font-weight: 700; color: #000000; display: inline-flex; align-items: center; gap: 7px; }
-        .home-title-logo { width: 22px; height: 22px; border-radius: 5px; display: inline-block; vertical-align: middle; }
-        .home-burger { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); cursor: pointer; padding: 6px; display: inline-flex; align-items: center; justify-content: center; }
-        .home-blue-banner { background-color: #3b73e8; color: #ffffff; text-align: center; padding: 10px 12px; line-height: 1.25; }
-        .home-school-title { font-size: 16px; font-weight: 700; color: #ffffff; }
-        .home-content { padding: 14px 12px 10px 12px; }
-        .admin-upload-box { background-color: #f8f9fb; border: 1px solid #d1d5db; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
-        .upload-btn { background-color: #34c759; color: #ffffff; border: none; padding: 10px 14px; border-radius: 6px; font-size: 14px; font-weight: 700; width: 100%; cursor: pointer; font-family: var(--ios-font); }
-        .draft-badge { font-size: 12px; color: #d35400; font-weight: 700; margin-top: 6px; display: block; text-align: center; }
-        .stp-panel-box { background-color: #f4f7fc; border: 1px solid #c7d7f5; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
-        .stp-btn { border: none; border-radius: 6px; padding: 9px 10px; font-size: 13px; font-weight: 700; cursor: pointer; color: #ffffff; width: 100%; background-color: #3b73e8; font-family: var(--ios-font); }
-        .fav-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-        .fav-tile { background-color: #d4d5d8; color: #ffffff; border-radius: 5px; height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; cursor: pointer; text-align: center; padding: 8px; user-select: none; }
-        .fav-tile.filled { background-color: #5b87e5; }
-        .fav-tile.search-tile { background-color: #3b73e8; color: #ffffff; }
-        .fav-remove-x { position: absolute; top: 6px; right: 8px; font-size: 16px; line-height: 1; color: #ffffff; opacity: 0.9; cursor: pointer; padding: 2px 4px; }
-        .fav-star { font-size: 32px; line-height: 1; color: #ffffff; margin-bottom: 6px; }
-        .fav-label { font-size: 13.5px; font-weight: 400; color: #ffffff; line-height: 1.2; }
-        .fav-search-icon { margin-bottom: 6px; display: inline-flex; align-items: center; justify-content: center; }
-        .schools-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
-        .school-btn { border: none; border-radius: 5px; height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #ffffff; font-size: 14px; font-weight: 500; cursor: pointer; padding: 6px; font-family: var(--ios-font); }
-        .school-btn-1 { background-color: #3b73e8; }
-        .school-btn-2 { background-color: #78828c; }
-        .school-btn-3 { background-color: #d65b5b; }
-        .school-btn.active-school { outline: 2px solid #000000; outline-offset: -2px; }
-        .status-footer-lines { margin-top: 10px; font-size: 12.5px; line-height: 1.45; color: #111111; text-align: left; }
-        .status-line-red { color: #d92b2b; font-weight: 500; }
-
-        /* AUSWAHL SCREEN */
-        #auswahlScreen { background-color: #ffffff; min-height: 100vh; font-family: var(--ios-font); }
-        .auswahl-top-header { background-color: #ffffff; height: 46px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; position: relative; }
-        .auswahl-back-btn { background: none; border: none; color: #007aff; font-size: 30px; font-weight: 300; line-height: 1; padding: 4px 8px 4px 2px; cursor: pointer; z-index: 2; font-family: var(--ios-font); }
-        .auswahl-title { position: absolute; left: 0; right: 0; text-align: center; font-size: 17px; font-weight: 600; color: #000000; pointer-events: none; letter-spacing: -0.2px; }
-        .segmented-tabs-bar { background-color: #e6e6e9; padding: 2px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid #d2d2d6; border-bottom: 1px solid #d2d2d6; }
-        .seg-tab { background-color: #e6e6e9; color: #000000; text-align: center; padding: 7px 6px; font-size: 14px; font-weight: 400; cursor: pointer; border-radius: 3px; position: relative; user-select: none; letter-spacing: -0.1px; }
-        .seg-tab:not(:last-child)::after { content: ""; position: absolute; right: 0; top: 6px; bottom: 6px; width: 1px; background-color: #c8c8cd; }
-        .seg-tab.active { background-color: #ffffff; font-weight: 500; color: #000000; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); }
-        .seg-tab.active::after { display: none; }
-        .seg-tab.disabled { color: #9a9aa0; cursor: not-allowed; }
-        .auswahl-search-wrap { background-color: #ffffff; padding: 6px 10px; border-bottom: 1px solid #dcdce0; }
-        .auswahl-search-box { display: flex; align-items: center; gap: 8px; background-color: #ffffff; border: 1px solid #e5e5ea; border-radius: 6px; padding: 5px 8px; }
-        .auswahl-search-input { width: 100%; border: none; outline: none; font-size: 15px; font-weight: 400; color: #000000; background: transparent; font-family: var(--ios-font); }
-        .auswahl-list-item { background-color: #ffffff; padding: 12px 16px; border-bottom: 0.5px solid #dcdce0; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: 17px; font-weight: 400; color: #000000; line-height: 1.25; letter-spacing: -0.2px; }
-        .auswahl-list-item:active { background-color: #f2f2f7; }
-        .auswahl-chevron { color: #c7c7cc; font-size: 20px; font-weight: 300; line-height: 1; }
-
-        /* PASSWORT-ABFRAGE SCREEN */
-        #objektPasswortScreen { background-color: #9ec5f8; min-height: 100vh; font-family: var(--ios-font); }
-        .pw-top-bar { background-color: #ffffff; height: 46px; padding: 0 18px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #c8c8cc; }
-        .pw-action-btn { background: none; border: none; color: #007aff; font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; cursor: pointer; padding: 6px 4px; font-family: var(--ios-font); }
-        .pw-sub-header { background-color: #ffffff; padding: 8px 16px 10px 16px; text-align: center; font-size: 16px; font-weight: 700; color: #000000; border-bottom: 1px solid #c8c8cc; }
-        .pw-blue-area { padding: 14px 12px; }
-        .pw-field-label { font-size: 15px; font-weight: 400; color: #000000; margin-bottom: 8px; }
-        .pw-input-wrap { position: relative; display: flex; align-items: center; background-color: #ffffff; border: 1px solid #8eaed8; }
-        .pw-input-field { width: 100%; border: none; outline: none; background: transparent; padding: 7px 38px 7px 8px; font-size: 16px; font-weight: 400; color: #000000; font-family: var(--ios-font); }
-        .pw-eye-btn { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: none; border: none; padding: 4px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: #4a4a4e; }
-
-        #zugangsdatenScreen, #einstellungenScreen, #stammdatenScreen { background-color: #f2f2f7; min-height: 100vh; padding-bottom: 24px; }
-        .zugang-top-nav { background-color: #ffffff; padding: 11px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #d8d8dc; }
-        .zugang-action-link { color: #007aff; font-size: 14px; font-weight: 600; cursor: pointer; text-transform: uppercase; background: none; border: none; padding: 0; font-family: var(--ios-font); }
-        .zugang-title { font-size: 16px; font-weight: 700; color: #000000; }
-        .zugang-body { padding: 16px 14px; }
-        .zugang-section-label { font-size: 12.5px; color: #6e6e73; text-transform: uppercase; margin-bottom: 6px; padding-left: 4px; font-weight: 500; }
-        .zugang-card { background-color: #ffffff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); }
-        .zugang-row { display: flex; align-items: center; justify-content: space-between; padding: 11px 14px; border-bottom: 1px solid #e5e5ea; min-height: 46px; }
-        .zugang-row:last-child { border-bottom: none; }
-        .zugang-row-label { width: 125px; flex-shrink: 0; font-size: 14.5px; color: #000000; line-height: 1.2; }
-        .zugang-row-sub { display: block; font-size: 12.5px; color: #6e6e73; margin-top: 2px; }
-        .zugang-input { flex: 1; border: none; outline: none; font-size: 15px; color: #000000; background: transparent; font-family: var(--ios-font); }
-        .zugang-hint { text-align: center; font-size: 12px; color: #6e6e73; margin-top: 12px; }
-        .stamm-box { background: #ffffff; margin: 12px; border-radius: 10px; padding: 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
-        .stamm-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 4px; border-bottom: 1px solid #ececef; gap: 8px; font-size: 14px; }
-        .stamm-row:last-child { border-bottom: none; }
-        .stamm-input { border: 1px solid #cbd5e1; border-radius: 6px; padding: 7px 8px; font-size: 13px; background: #ffffff; color: #000000; width: 100%; font-family: var(--ios-font); }
-        .stamm-btn-sm { border: none; border-radius: 5px; padding: 6px 9px; font-size: 12px; font-weight: 700; cursor: pointer; color: #ffffff; white-space: nowrap; font-family: var(--ios-font); }
-        .settings-container { padding: 15px; }
-        .settings-group { background: white; border-radius: 10px; margin-bottom: 15px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-        .settings-item { padding: 14px 15px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; font-size: 15px; cursor: pointer; }
-        .settings-item:last-child { border-bottom: none; }
-        .settings-header-title { font-size: 12px; color: #666; margin-bottom: 6px; font-weight: 700; text-transform: uppercase; padding-left: 5px; }
-
-        /* STUNDENPLAN SCREEN (Bits Sans-Serif wie Bild 2) */
-        #planScreen { background-color: #9cb6d4; min-height: 100vh; padding-bottom: 40px; font-family: var(--bits-sans); }
-        .plan-wrapper { padding: 8px 6px; overflow-x: auto; }
-        .schedule-table { width: auto; border-collapse: separate; border-spacing: 3px; table-layout: fixed; font-family: var(--bits-sans); }
-        .hour-col-td { width: 44px; min-width: 44px; max-width: 44px; padding: 0; vertical-align: top; }
-        .hour-col { background-color: #f9d8a7; width: 44px; min-width: 44px; max-width: 44px; height: 60px; min-height: 60px; max-height: 60px; border-radius: 5px; padding: 2px 1px; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-family: var(--bits-sans); }
-        .time-top, .time-bot { font-size: 10px; color: #111111; display: block; line-height: 1.12; font-weight: 400; font-family: var(--bits-sans); }
-        .hour-num { font-size: 13px; font-weight: 700; color: #000000; display: block; margin: 1.5px 0; line-height: 1.12; font-family: var(--bits-sans); }
-        .day-header { width: 64px; min-width: 64px; max-width: 64px; height: 60px; min-height: 60px; max-height: 60px; padding: 0; background: transparent; box-shadow: none; vertical-align: middle; position: relative; cursor: pointer; }
-        .day-box { background-color: #f9d8a7; width: 64px; height: 60px; border-radius: 5px; padding: 2px 2px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: var(--bits-sans); }
-        .day-name { font-size: 11px; font-weight: 700; color: #000; display: block; line-height: 1.15; font-family: var(--bits-sans); }
-        .day-date { font-size: 11px; font-weight: 700; color: #000; display: block; line-height: 1.15; font-family: var(--bits-sans); }
-        .day-export-time { font-size: 8px; color: #222; display: block; margin-top: 2px; line-height: 1.05; letter-spacing: -0.1px; white-space: nowrap; font-weight: 400; font-family: var(--bits-sans); }
-        .schedule-table td.slot-cell { padding: 0; width: 64px; min-width: 64px; max-width: 64px; vertical-align: top; text-align: center; }
-        .slot-stack { display: flex; flex-direction: column; gap: 3px; width: 64px; margin-bottom: 4px; }
-        .lesson-box { background-color: #ffffff; border-radius: 5px; padding: 2px 2px; width: 64px; height: 60px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: var(--bits-sans); }
-        .lesson-box.empty-slot { background-color: transparent; box-shadow: none; }
-        .lesson-box.draft-slot { border: 1.5px dashed #e67e22; background-color: #fffaf0; }
-
-        /* Flache graue Aufsichtsleiste unten am Slot */
-        .aufsicht-strip { background-color: #b4b6bc; color: #111111; border-radius: 4px; width: 64px; height: 22px; padding: 0 4px; margin-top: 3px; display: flex; align-items: center; justify-content: flex-start; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: var(--bits-sans); }
-        .aufsicht-strip-text { font-size: 11px; line-height: 1; font-weight: 400; color: #111111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; text-align: left; font-family: var(--bits-sans); }
-
-        .red-text-thin { color: #b80000 !important; font-weight: 400 !important; }
-        .red-text-bold { color: #b80000 !important; font-weight: 700 !important; }
-        .black-text-bold { color: #000000 !important; font-weight: 700 !important; }
-        .lesson-line-1 { font-size: 12.5px; color: #000000; font-weight: 400; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.18; font-family: var(--bits-sans); }
-        .lesson-line-2 { font-size: 13px; color: #000000; font-weight: 700; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.18; font-family: var(--bits-sans); }
-        .lesson-line-3 { font-size: 12px; color: #000000; font-weight: 400; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.18; font-family: var(--bits-sans); }
-
-        /* Glossy Info-i (unverändert) */
-        .info-icon {
-            position: absolute;
-            top: -6px;
-            right: -6px;
-            width: 19px;
-            height: 19px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 50% 85%, #0042bd 0%, #1474ff 62%, #52a6ff 100%);
-            border: 1px solid #0b4399;
-            box-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.65);
-            color: #ffffff;
-            font-size: 12.5px;
-            font-family: Georgia, "Times New Roman", Times, serif;
-            font-style: normal;
-            font-weight: 700;
-            line-height: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 6;
-            text-shadow: 0 -0.5px 0 rgba(0, 35, 110, 0.65);
-            overflow: hidden;
-        }
-        .info-icon::before {
-            content: "";
-            position: absolute;
-            top: 0.5px;
-            left: 2px;
-            right: 2px;
-            height: 7.5px;
-            border-radius: 999px;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.14) 100%);
-            pointer-events: none;
-        }
-
-        /* KOMPAKTE LISTENANSICHT FÜR KLASSEN, LEHRER UND RÄUME */
-        .compact-day-block { margin-bottom: 10px; font-family: var(--bits-sans); }
-        .compact-day-header { background-color: #f9d8a7; border-radius: 5px; padding: 5px 8px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: #000000; margin-bottom: 3px; cursor: pointer; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: var(--bits-sans); }
-        .compact-row { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px; margin-bottom: 3px; align-items: stretch; }
-        .compact-hour-cell { background-color: #ffffff; border-radius: 5px; padding: 3px 2px; text-align: center; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-family: var(--bits-sans); }
-        .compact-hour-num { font-size: 13px; font-weight: 700; color: #000000; line-height: 1.1; font-family: var(--bits-sans); }
-        .compact-hour-time { font-size: 9px; color: #333333; line-height: 1.1; font-family: var(--bits-sans); }
-        .compact-items-col { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-        .compact-lesson-card { background-color: #ffffff; border-radius: 5px; padding: 4px 8px; display: flex; align-items: center; gap: 10px; min-height: 30px; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-size: 12.5px; overflow: visible; font-family: var(--bits-sans); }
-        .compact-aufsicht-strip { background-color: #b4b6bc; border-radius: 4px; padding: 3px 8px; min-height: 22px; display: flex; align-items: center; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-size: 11.5px; color: #111111; overflow: visible; font-family: var(--bits-sans); }
-
-        /* BLOCK-POPUP IN DER LISTENANSICHT */
-        .block-preview-card { background: #f2f4f8; border: 1px solid #d0d7e2; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
-        .block-preview-box { background: #ffffff; border-radius: 8px; padding: 10px 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); display: flex; flex-direction: column; gap: 4px; font-family: var(--bits-sans); }
-        .block-preview-meta { font-size: 12.5px; color: #444444; margin-top: 8px; line-height: 1.4; }
-
-        /* UNVERPLANTE RÄUME SCREEN */
-        #freieRaeumeScreen { background-color: #ffffff; min-height: 100vh; font-family: var(--ios-font); padding-bottom: 24px; }
-        .fr-top-bar { height: 46px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; position: relative; border-bottom: 1px solid #e5e5ea; }
-        .fr-back-btn { background: none; border: none; color: #007aff; font-size: 30px; font-weight: 300; line-height: 1; padding: 4px 8px 4px 2px; cursor: pointer; font-family: var(--ios-font); z-index: 2; }
-        .fr-title { position: absolute; left: 0; right: 0; text-align: center; font-size: 17px; font-weight: 600; color: #000000; pointer-events: none; }
-        .fr-controls-card { background-color: #ffffff; border-bottom: 1px solid #e5e5ea; }
-        .fr-control-row { display: flex; align-items: center; justify-content: space-between; padding: 11px 16px; border-bottom: 0.5px solid #e5e5ea; font-size: 15px; }
-        .fr-control-row:last-child { border-bottom: none; }
-        .fr-day-select { border: none; background: transparent; font-size: 15px; color: #000000; font-family: var(--ios-font); outline: none; text-align: right; cursor: pointer; }
-        .fr-hour-stepper { display: inline-flex; align-items: center; gap: 14px; font-size: 15px; color: #000000; }
-        .fr-step-btn { background: none; border: none; color: #3b73e8; font-size: 20px; line-height: 1; padding: 0 4px; cursor: pointer; font-family: var(--ios-font); }
-        .fr-toggle { position: relative; display: inline-block; width: 46px; height: 26px; }
-        .fr-toggle input { opacity: 0; width: 0; height: 0; }
-        .fr-slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #e5e5ea; transition: 0.2s; border-radius: 26px; }
-        .fr-slider:before { position: absolute; content: ""; height: 22px; width: 22px; left: 2px; bottom: 2px; background-color: #ffffff; transition: 0.2s; border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
-        .fr-toggle input:checked + .fr-slider { background-color: #34c759; }
-        .fr-toggle input:checked + .fr-slider:before { transform: translateX(20px); }
-        .fr-sub-heading { padding: 14px 16px 10px 16px; font-size: 14px; color: #000000; font-weight: 400; }
-        .fr-rooms-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px 8px; padding: 0 16px; }
-        .fr-room-cell { font-size: 13.5px; color: #000000; padding: 4px 2px; cursor: pointer; border-radius: 4px; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .fr-room-cell:active { background-color: #f2f2f7; }
-        .fr-room-cell.occupied-room { color: #8e8e93; }
-
-        #unterrichtScreen { background-color: #ffffff; min-height: 100vh; display: none; flex-direction: column; justify-content: space-between; font-family: var(--ios-font); width: 100%; overflow-x: hidden; }
-        #unterrichtScreen.active { display: flex; }
-        .u-top-bar { background-color: #ffffff; padding: 12px 14px 8px 14px; display: flex; justify-content: space-between; align-items: center; }
-        .u-btn-text { color: #0066e6; font-size: 13px; font-weight: 600; cursor: pointer; text-transform: uppercase; letter-spacing: 0.2px; }
-        .u-title-wrap { background-color: #ffffff; padding: 6px 10px 10px 10px; text-align: center; border-bottom: 1px solid #e5e5ea; }
-        .u-title { font-size: 14.5px; font-weight: 700; color: #000000; }
-        .u-body { padding: 6px 8px 16px 8px; flex: 1; width: 100%; background-color: #ffffff; }
-        .u-admin-add-row { display: flex; gap: 6px; margin: 8px 0 12px 0; align-items: stretch; }
-        .u-input { flex: 1; min-width: 0; background: #ffffff; border: 1px solid #c7c7cc; border-radius: 6px; padding: 8px 8px; font-size: 13.5px; outline: none; font-family: var(--ios-font); }
-        .u-add-btn { background-color: #2ecc71; color: white; border: none; border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; min-width: 42px; }
-        .u-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; row-gap: 0; width: 100%; }
-        .u-card { background-color: #ffffff; padding: 7px 6px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; min-height: 34px; min-width: 0; }
-        .u-card.zebra-alt { background-color: #f2f2f4; }
-        .u-card-left { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
-        .u-check-badge { width: 16px; height: 16px; min-width: 16px; border-radius: 50%; background-color: #0066e6; color: #ffffff; font-size: 10.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
-        .u-check-badge.unchecked { background-color: transparent; border: 1.5px solid #0066e6; color: transparent; }
-        .u-card-label { font-size: 13px; color: #000000; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .u-card-actions { display: flex; align-items: center; gap: 4px; margin-left: 4px; flex-shrink: 0; }
-        .u-admin-icon { font-size: 11px; padding: 2px 4px; border-radius: 4px; background: rgba(0, 0, 0, 0.06); color: #333; }
-        .u-footer { background-color: #f4f4f6; padding: 10px 24px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e0e0e5; }
-        .u-footer-link { color: #0066e6; font-size: 14px; font-weight: 400; cursor: pointer; }
-        .modal { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.35); justify-content:center; align-items:center; z-index:1000; padding: 15px; }
-        .modal-content { background:white; padding:18px; border-radius:12px; width:100%; max-width:390px; text-align:left; box-shadow: 0 8px 25px rgba(0,0,0,0.3); max-height: 90vh; overflow-y: auto; }
-        .modal-content.apple-alert { background-color: rgba(242, 243, 247, 0.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 13px; padding: 0; width: 310px; max-width: 88vw; text-align: center; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25); overflow: hidden; }
-        .apple-alert-body { padding: 24px 18px 22px 18px; font-size: 16px; font-weight: 400; color: #000000; line-height: 1.35; white-space: pre-wrap; word-break: break-word; }
-        .apple-alert-ok { display: block; width: 100%; background: transparent; border: none; border-top: 0.75px solid rgba(60, 60, 67, 0.28); color: #007aff; font-size: 17px; font-weight: 600; padding: 12px 16px; cursor: pointer; font-family: var(--ios-font); }
-        .apple-alert-ok:active { background-color: rgba(0, 0, 0, 0.06); }
-        .modal-title { font-weight: 700; font-size: 16px; margin: 0 0 8px 0; color: #000; }
-        .modal-info-text { font-size: 14px; color: #333; background: #f2f2f7; padding: 10px; border-radius: 6px; margin-bottom: 10px; white-space: pre-wrap; }
-        .modal-btn { background:#0066e6; color:white; border:none; padding:10px 14px; margin-top:8px; border-radius:8px; cursor:pointer; font-weight:700; width: 100%; text-align: center; font-size: 15px; font-family: var(--ios-font); }
-        .modal-input { width: 100%; border: 1px solid #ccc; border-radius: 6px; padding: 8px; font-size: 14px; margin-top: 3px; font-family: var(--ios-font); }
-        .sub-section-title { font-size: 12px; font-weight: 700; color: #666; margin-top: 10px; margin-bottom: 2px; text-transform: uppercase; }
-    </style>
-</head>
-<body>
-
-<div id="zugangsdatenScreen" class="screen">
-    <div class="zugang-top-nav">
-        <button type="button" class="zugang-action-link" onclick="abbrechenZugang()">ABBRUCH</button>
-        <span class="zugang-title">Zugangsdaten</span>
-        <button type="button" class="zugang-action-link" onclick="speichereZugang()">SPEICHERN</button>
-    </div>
-    <div class="zugang-body" id="loginFormContainer">
-        <div class="zugang-section-label">ZUGANGSDATEN</div>
-        <div class="zugang-card">
-            <div class="zugang-row">
-                <label for="inputSchulnummer" class="zugang-row-label">Schulnummer<span class="zugang-row-sub">8-stellig</span></label>
-                <input type="text" id="inputSchulnummer" class="zugang-input" placeholder="20145862" autocomplete="username">
-            </div>
-            <div class="zugang-row">
-                <label for="inputBenutzer" class="zugang-row-label">Benutzer</label>
-                <select id="inputBenutzer" class="zugang-input" style="background: transparent;">
-                    <option value="schueler" selected>schueler</option>
-                    <option value="lehrer">lehrer</option>
-                    <option value="sekretariat">sekretariat</option>
-                    <option value="stundenplan">stundenplan</option>
-                    <option value="admin">admin</option>
-                </select>
-            </div>
-            <div class="zugang-row">
-                <label for="inputPasswort" class="zugang-row-label">Passwort</label>
-                <input type="password" id="inputPasswort" class="zugang-input" placeholder="Passwort eingeben" autocomplete="current-password">
-            </div>
-        </div>
-        <div class="zugang-hint">Die Zugangsdaten werden nur von der Schule mitgeteilt!</div>
-    </div>
-</div>
-
-<!-- PASSWORT EINTRAGEN SCREEN -->
-<div id="objektPasswortScreen" class="screen">
-    <div class="pw-top-bar">
-        <button type="button" class="pw-action-btn" onclick="abbrechenObjektPasswort()">ABBRUCH</button>
-        <button type="button" class="pw-action-btn" onclick="pruefeObjektPasswort()">OK</button>
-    </div>
-    <div class="pw-sub-header">Passwort eintragen</div>
-    <div class="pw-blue-area">
-        <div class="pw-field-label" id="objektPasswortLabel">Passwort für Kut:</div>
-        <div class="pw-input-wrap">
-            <input type="password" id="objektPasswortInput" class="pw-input-field" autocomplete="off">
-            <button type="button" class="pw-eye-btn" onclick="toggleObjektPasswortSichtbar()" title="Passwort anzeigen/verbergen">
-                <svg id="pwEyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4a4a4e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
-                    <circle cx="12" cy="12" r="3"></circle>
-                </svg>
-            </button>
-        </div>
-    </div>
-</div>
-
-<!-- HAUPTMENÜ / STARTSEITE -->
-<div id="hauptmenueScreen" class="screen">
-    <div class="home-top-header">
-        <span class="home-app-title">
-            <img id="headerLogoImg" class="home-title-logo" alt="Vplan25 Logo">
-            <span>Vplan25</span>
-        </span>
-        <span class="home-burger" onclick="zeigeScreen('einstellungenScreen')" title="Menü">
-            <svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="#3b73e8" stroke-width="1.8" stroke-linecap="round">
-                <line x1="2" y1="3" x2="20" y2="3"></line><line x1="2" y1="8" x2="20" y2="8"></line><line x1="2" y1="13" x2="20" y2="13"></line>
-            </svg>
-        </span>
-    </div>
-    <div class="home-blue-banner"><div class="home-school-title" id="schulBannerText">Schule 1</div></div>
-    <div class="home-content">
-        <div id="adminUploadContainer" class="admin-upload-box" style="display: none;">
-            <button type="button" id="uploadBtn" class="upload-btn" onclick="veroeffentlicheAllePlaene()">Alle Pläne veröffentlichen</button>
-            <span id="entwurfStatusText" class="draft-badge">Alle Pläne sind aktuell veröffentlicht.</span>
-        </div>
-        <div id="stundenplanPasswortBox" class="stp-panel-box" style="display: none;">
-            <button type="button" class="stp-btn" onclick="oeffnePasswortVerwaltung()">Passwörter (Lehrer, Klassen &amp; Räume)</button>
-        </div>
-        <div class="fav-grid" id="favoritenRaster"></div>
-        <div class="schools-row">
-            <button type="button" id="schoolBtn1" class="school-btn school-btn-1" onclick="waehleSchule(1)">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 10l9-6 9 6"></path>
-                    <path d="M5 10v10h14V10"></path>
-                    <path d="M10 20v-5h4v5"></path>
-                </svg>
-                <span>Schule 1</span>
-            </button>
-            <button type="button" id="schoolBtn2" class="school-btn school-btn-2" onclick="waehleSchule(2)">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 10l9-6 9 6"></path>
-                    <path d="M5 10v10h14V10"></path>
-                    <path d="M10 20v-5h4v5"></path>
-                </svg>
-                <span>Schule 2</span>
-            </button>
-            <button type="button" id="schoolBtn3" class="school-btn school-btn-3" onclick="waehleSchule(3)">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 10l9-6 9 6"></path>
-                    <path d="M5 10v10h14V10"></path>
-                    <path d="M10 20v-5h4v5"></path>
-                </svg>
-                <span>Schule 3</span>
-            </button>
-        </div>
-        <div class="status-footer-lines" id="startStatusZeilen"></div>
-    </div>
-</div>
-
-<!-- PASSWORTVERWALTUNG -->
-<div id="stammdatenScreen" class="screen">
-    <div class="ios-top-nav">
-        <span class="ios-link" onclick="zeigeScreen('hauptmenueScreen')"><span class="ios-chevron-back">&lsaquo;</span></span>
-        <span style="font-weight:700;">Passwörter verwalten</span>
-        <span style="width:28px;"></span>
-    </div>
-    <div class="stamm-box">
-        <div class="modal-title">Lehrer-Passwörter</div>
-        <div style="display:grid; grid-template-columns: 1fr 1.2fr auto; gap:6px; margin-bottom:8px;">
-            <input type="text" id="neuLehrerPwKuerzel" class="stamm-input" placeholder="Lehrer (z.B. Brt)">
-            <input type="text" id="neuLehrerPwWert" class="stamm-input" placeholder="Passwort">
-            <button type="button" class="stamm-btn-sm" style="background:#2ecc71;" onclick="speichereLehrerPasswortNeu()">Speichern</button>
-        </div>
-        <div id="listeLehrerPasswoerter"></div>
-    </div>
-    <div class="stamm-box">
-        <div class="modal-title">Klassen-Passwörter</div>
-        <div style="display:grid; grid-template-columns: 1fr 1.2fr auto; gap:6px; margin-bottom:8px;">
-            <input type="text" id="neuKlassePwName" class="stamm-input" placeholder="Klasse (z.B. 06/1)">
-            <input type="text" id="neuKlassePwWert" class="stamm-input" placeholder="Passwort">
-            <button type="button" class="stamm-btn-sm" style="background:#2ecc71;" onclick="speichereKlassePasswortNeu()">Speichern</button>
-        </div>
-        <div id="listeKlassePasswoerter"></div>
-    </div>
-    <div class="stamm-box">
-        <div class="modal-title">Raum-Passwörter</div>
-        <div style="display:grid; grid-template-columns: 1fr 1.2fr auto; gap:6px; margin-bottom:8px;">
-            <input type="text" id="neuRaumPwName" class="stamm-input" placeholder="Raum (z.B. 123)">
-            <input type="text" id="neuRaumPwWert" class="stamm-input" placeholder="Passwort">
-            <button type="button" class="stamm-btn-sm" style="background:#2ecc71;" onclick="speichereRaumPasswortNeu()">Speichern</button>
-        </div>
-        <div id="listeRaumPasswoerter"></div>
-    </div>
-</div>
-
-<!-- AUSWAHL SCREEN -->
-<div id="auswahlScreen" class="screen">
-    <div class="auswahl-top-header">
-        <button type="button" class="auswahl-back-btn" onclick="schliesseAuswahlScreen()" title="Zurück">&lsaquo;</button>
-        <span class="auswahl-title">Auswahl</span>
-        <span style="width: 28px;"></span>
-    </div>
-    <div class="segmented-tabs-bar">
-        <div class="seg-tab" id="tabLehrerHead" onclick="wechselTab('lehrer')">Lehrer</div>
-        <div class="seg-tab" id="tabKlassenHead" onclick="wechselTab('klassen')">Klassen</div>
-        <div class="seg-tab" id="tabRaeumeHead" onclick="wechselTab('raeume')">Räume</div>
-    </div>
-    <div class="auswahl-search-wrap">
-        <div class="auswahl-search-box">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9e9ea4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="10.5" cy="10.5" r="7"></circle>
-                <line x1="15.8" y1="15.8" x2="21" y2="21"></line>
-            </svg>
-            <input type="text" id="suchFeld" class="auswahl-search-input" placeholder="" oninput="filterListe()">
-        </div>
-    </div>
-    <div id="auswahlListe"></div>
-</div>
-
-<div id="einstellungenScreen" class="screen">
-    <div class="ios-top-nav">
-        <span class="ios-link" onclick="zeigeScreen('hauptmenueScreen')"><span class="ios-chevron-back">&lsaquo;</span></span>
-        <span style="font-weight:700;">Einstellungen</span>
-        <span style="width: 28px;"></span>
-    </div>
-    <div class="settings-container">
-        <div class="settings-header-title">Zugang &amp; Schule</div>
-        <div class="settings-group">
-            <div class="settings-item" onclick="oeffneZugangFuerSchule(aktiveSchuleId)">
-                <span>Zugangsdaten für Schule <span id="einstAktiveSchuleNr">1</span> bearbeiten</span><span>&rsaquo;</span>
-            </div>
-            <div class="settings-item" onclick="abmeldenAktiveSchule()">
-                <span style="color:#ff3b30; font-weight:700;">Zugang dieser Schule löschen</span><span>&rsaquo;</span>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- STUNDENPLAN SCREEN -->
-<div id="planScreen" class="screen">
-    <div class="ios-top-nav">
-        <div style="display:flex; align-items:center; gap:14px;">
-            <span class="ios-link" onclick="zeigeScreen('hauptmenueScreen')">Start</span>
-            <span class="ios-link" onclick="zeigeAuswahl(aktuellerModus, false)" title="Auswahl suchen">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2f66e8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="10.5" cy="10.5" r="7"></circle>
-                    <line x1="15.8" y1="15.8" x2="21" y2="21"></line>
-                </svg>
-            </span>
-            <span class="ios-link" onclick="wocheWechseln(-1)" style="font-size:22px;">&lsaquo;</span>
-        </div>
-        <div class="ios-week-title" id="planWocheTitel">5. Dez. - 11. Dez. 2026 (A)</div>
-        <div><span class="ios-link" onclick="wocheWechseln(1)" style="font-size:22px;">&rsaquo;</span></div>
-    </div>
-    <div class="blue-sub-bar">
-        <div class="sub-bar-left">
-            <button type="button" id="barGridIconBtn" class="sub-icon-btn" onclick="deaktiviereListenAnsicht()" title="Blockansicht">
-                <svg width="18" height="14" viewBox="0 0 18 14" fill="#3a5f9e">
-                    <rect x="0" y="0" width="4.5" height="3.2"></rect><rect x="6.5" y="0" width="4.5" height="3.2"></rect><rect x="13" y="0" width="4.5" height="3.2"></rect>
-                    <rect x="0" y="5.4" width="4.5" height="3.2"></rect><rect x="6.5" y="5.4" width="4.5" height="3.2"></rect><rect x="13" y="5.4" width="4.5" height="3.2"></rect>
-                    <rect x="0" y="10.8" width="4.5" height="3.2"></rect><rect x="6.5" y="10.8" width="4.5" height="3.2"></rect><rect x="13" y="10.8" width="4.5" height="3.2"></rect>
-                </svg>
-            </button>
-            <button type="button" id="barListIconBtn" class="sub-icon-btn" onclick="toggleKompaktListenAnsicht()" title="Listenansicht umschalten">
-                <svg width="18" height="14" viewBox="0 0 18 14" fill="#3a5f9e">
-                    <rect x="0" y="0" width="4.5" height="3.2"></rect><rect x="6.5" y="0" width="11" height="3.2"></rect>
-                    <rect x="0" y="5.4" width="4.5" height="3.2"></rect><rect x="6.5" y="5.4" width="11" height="3.2"></rect>
-                    <rect x="0" y="10.8" width="4.5" height="3.2"></rect><rect x="6.5" y="10.8" width="11" height="3.2"></rect>
-                </svg>
-            </button>
-            <span id="planObjektTitel">06/1</span>
-            <span id="planActionIconsSlot" style="display:inline-flex; align-items:center; gap:8px;"></span>
-        </div>
-        <span id="planRefreshBtn" class="refresh-btn-icon" onclick="manuellAktualisieren()" title="Aktualisieren">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2f66e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
-                <polyline points="21 3 21 9 15 9"></polyline>
-            </svg>
-        </span>
-    </div>
-    <div class="plan-wrapper" id="planContentWrapper">
-        <table class="schedule-table" id="planWochenTabelle">
-            <thead>
-                <tr>
-                    <th class="hour-col" style="background: transparent; box-shadow: none; height: auto; min-height: 0; max-height: none;"></th>
-                    <th class="day-header" id="th_0" onclick="klickeTagHeader(0)"></th>
-                    <th class="day-header" id="th_1" onclick="klickeTagHeader(1)"></th>
-                    <th class="day-header" id="th_2" onclick="klickeTagHeader(2)"></th>
-                    <th class="day-header" id="th_3" onclick="klickeTagHeader(3)"></th>
-                    <th class="day-header" id="th_4" onclick="klickeTagHeader(4)"></th>
-                </tr>
-            </thead>
-            <tbody id="stundenRasterKoerper"></tbody>
-        </table>
-        <div id="lehrerKompaktContainer" style="display:none;"></div>
-    </div>
-</div>
-
-<!-- UNVERPLANTE RÄUME SCREEN -->
-<div id="freieRaeumeScreen" class="screen">
-    <div class="fr-top-bar">
-        <button type="button" class="fr-back-btn" onclick="zeigePlan()" title="Zurück">&lsaquo;</button>
-        <span class="fr-title">unverplante Räume</span>
-        <span style="width:28px;"></span>
-    </div>
-    <div class="fr-controls-card">
-        <div class="fr-control-row">
-            <span>Tag</span>
-            <select id="frTagSelect" class="fr-day-select" onchange="renderFreieRaeume()">
-                <option value="0">Montag</option>
-                <option value="1">Dienstag</option>
-                <option value="2">Mittwoch</option>
-                <option value="3">Donnerstag</option>
-                <option value="4">Freitag</option>
-            </select>
-        </div>
-        <div class="fr-control-row">
-            <span>Stunde</span>
-            <div class="fr-hour-stepper">
-                <button type="button" class="fr-step-btn" onclick="aendereFreieRaumStunde(-1)">&lsaquo;</button>
-                <span id="frStundeWert">1</span>
-                <button type="button" class="fr-step-btn" onclick="aendereFreieRaumStunde(1)">&rsaquo;</button>
-            </div>
-        </div>
-        <div class="fr-control-row">
-            <span>auch belegte Räume anzeigen</span>
-            <label class="fr-toggle">
-                <input type="checkbox" id="frAuchBelegteCheck" onchange="renderFreieRaeume()">
-                <span class="fr-slider"></span>
-            </label>
-        </div>
-    </div>
-    <div class="fr-sub-heading" id="frKontextTitel">Mo., 30. Nov. 2026 (A) - 1. Stunde</div>
-    <div class="fr-rooms-grid" id="frRaeumeGrid"></div>
-</div>
-
-<div id="unterrichtScreen" class="screen">
-    <div>
-        <div class="u-top-bar">
-            <span class="u-btn-text" onclick="schliesseUnterrichtAuswahl(false)">ABBRUCH</span>
-            <span class="u-btn-text" onclick="schliesseUnterrichtAuswahl(true)">SPEICHERN</span>
-        </div>
-        <div class="u-title-wrap"><span class="u-title" id="unterrichtScreenTitel">Unterricht auswählen</span></div>
-        <div class="u-body">
-            <div id="uAdminAddBar" class="u-admin-add-row" style="display: none;">
-                <input type="text" id="uInputFach" class="u-input" placeholder="Fach (z.B. Bio)">
-                <input type="text" id="uInputKuerzel" class="u-input" placeholder="Kürzel (z.B. Kle)">
-                <button type="button" class="u-add-btn" onclick="adminFuegeUnterrichtHinzu()"><span>+</span><span>Neu</span></button>
-            </div>
-            <div id="uKartenRaster" class="u-grid"></div>
-        </div>
-    </div>
-    <div class="u-footer">
-        <span class="u-footer-link" onclick="unterrichtAlleWaehlen(true)">alles</span>
-        <span class="u-footer-link" onclick="unterrichtAlleWaehlen(false)">nichts</span>
-    </div>
-</div>
-
-<div id="infoModal" class="modal">
-    <div class="modal-content" id="modalBoxContainer">
-        <div class="modal-title" id="modalTitle">Information</div>
-        <div id="listenBlockPopupArea" style="display:none;"></div>
-        <div id="modalInfoBox" class="modal-info-text" style="display:none;"></div>
-        <div id="adminBearbeitenArea" style="display:none;">
-            <div class="sub-section-title">Block 1</div>
-            <div style="display:flex; gap:6px;">
-                <input type="text" id="editFach1" class="modal-input" placeholder="Fach oder …">
-                <input type="text" id="editLehrer1" class="modal-input" placeholder="Kürzel">
-                <input type="text" id="editRaum1" class="modal-input" placeholder="Raum">
-            </div>
-            <div style="font-size:11px; margin-top:3px;">
-                <label><input type="checkbox" id="checkRedFach1"> Rot (Fach)</label>
-                <label style="margin-left:8px;"><input type="checkbox" id="checkRedLehrer1"> Rot (Kürzel)</label>
-                <label style="margin-left:8px;"><input type="checkbox" id="checkRedRaum1"> Rot (Raum)</label>
-            </div>
-            <div class="sub-section-title">Block 2</div>
-            <div style="display:flex; gap:6px;">
-                <input type="text" id="editFach2" class="modal-input" placeholder="Fach">
-                <input type="text" id="editLehrer2" class="modal-input" placeholder="Kürzel">
-                <input type="text" id="editRaum2" class="modal-input" placeholder="Raum">
-            </div>
-            <div style="font-size:11px; margin-top:3px;">
-                <label><input type="checkbox" id="checkRedFach2"> Rot (Fach)</label>
-                <label style="margin-left:8px;"><input type="checkbox" id="checkRedLehrer2"> Rot (Kürzel)</label>
-                <label style="margin-left:8px;"><input type="checkbox" id="checkRedRaum2"> Rot (Raum)</label>
-            </div>
-            <div class="sub-section-title">Block 3</div>
-            <div style="display:flex; gap:6px;">
-                <input type="text" id="editFach3" class="modal-input" placeholder="Fach">
-                <input type="text" id="editLehrer3" class="modal-input" placeholder="Kürzel">
-                <input type="text" id="editRaum3" class="modal-input" placeholder="Raum">
-            </div>
-            <div style="font-size:11px; margin-top:3px;">
-                <label><input type="checkbox" id="checkRedFach3"> Rot (Fach)</label>
-                <label style="margin-left:8px;"><input type="checkbox" id="checkRedLehrer3"> Rot (Kürzel)</label>
-                <label style="margin-left:8px;"><input type="checkbox" id="checkRedRaum3"> Rot (Raum)</label>
-            </div>
-            <div class="sub-section-title">Pausenaufsicht (graue Leiste)</div>
-            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px;">
-                <input type="text" id="editAufsichtOrt" class="modal-input" placeholder="Pausenort (z.B. Innenhof)">
-                <input type="text" id="editAufsichtZeit" class="modal-input" placeholder="Pausenzeit (z.B. 2. HP)">
-                <input type="text" id="editAufsichtUhrzeit" class="modal-input" placeholder="Uhrzeit (z.B. 11:10 Uhr)">
-                <input type="text" id="editAufsichtInfo" class="modal-input" placeholder="Info (z.B. für Lbe)">
-            </div>
-            <div style="font-size:11px; margin-top:3px;">
-                <label><input type="checkbox" id="checkRedAufsicht"> Rot (Aufsicht)</label>
-            </div>
-            <div style="margin-top:10px;">
-                <label style="font-size:12px; font-weight:700; color:#666;">Popup Text:</label>
-                <input type="text" id="editInfo" class="modal-input">
-            </div>
-            <button class="modal-btn" style="background:#34c759; margin-top:12px;" onclick="speichereEntwurfBlock()">Entwurf speichern</button>
-            <button class="modal-btn" style="background:#ff3b30;" onclick="loescheEntwurfBlock()">Entwurf löschen</button>
-        </div>
-        <div id="adminTagArea" style="display:none;">
-            <label style="font-size:12px; font-weight:700; color:#666;">Tages-Info:</label>
-            <textarea id="editTagInfo" class="modal-input" rows="3"></textarea>
-            <button class="modal-btn" style="background:#34c759; margin-top:8px;" onclick="speichereTagInfo()">Tages-Info speichern</button>
-        </div>
-        <div id="adminUnterrichtEditArea" style="display:none;">
-            <label style="font-size:12px; font-weight:700; color:#666;">Kürzel:</label>
-            <input type="text" id="editUKuerzel" class="modal-input">
-            <label style="font-size:12px; font-weight:700; color:#666; margin-top:8px; display:block;">Name:</label>
-            <input type="text" id="editUName" class="modal-input">
-            <label style="font-size:12px; font-weight:700; color:#666; margin-top:8px; display:block;">Passwort:</label>
-            <input type="password" id="editUPasswort" class="modal-input">
-            <button class="modal-btn" style="background:#34c759;" onclick="speichereUnterrichtEdit()">Speichern</button>
-        </div>
-        <button class="modal-btn" id="modalCloseBtn" style="background:#8e8e93; margin-top:10px;" onclick="closeModal()">Schließen</button>
-    </div>
-    <div class="modal-content apple-alert" id="appleAlertContainer" style="display:none;">
-        <div class="apple-alert-body" id="appleAlertMessage"></div>
-        <button type="button" class="apple-alert-ok" onclick="closeModal()">OK</button>
-    </div>
-</div>
-
 <script>
     var JSONBIN_BIN_ID = "6b1588a375de94618d474b9e";
     var JSONBIN_MASTER_KEY = "$2a$10$3q8AJhzo5XtPBctPLAC/luGh/E/0N7bit73Nwj0N1gM5aD2/C3l8C";
@@ -747,14 +74,17 @@
     var lastExportToken = localStorage.getItem('vpmobil24_last_export_token') || '';
     var geseheneExportTokens = JSON.parse(localStorage.getItem('vpmobil24_seen_export_tokens') || '[]');
     var lastSearchTime = localStorage.getItem('vpmobil24_last_search_time') || '';
-    var sessionDownloadTime = localStorage.getItem('vpmobil24_last_download_time') || '';
-    var sessionRotBis = 0;
+
+    // Nur im Arbeitsspeicher für die aktuelle Sitzung — beim Verlassen oder Refresh weg
+    var sessionZuletztHeruntergeladenZeit = '';
+    var istRotanzeigeAktiv = false;
     var istAktualisierungAktiv = false;
+    var wartetAufRoteSchriftEndeFuerPlan = false;
+    var planSichtbarWarteschlange = null;
 
     var userUnterrichtFilter = JSON.parse(localStorage.getItem('vpmobil24_ufilter') || '{}');
     var tempUnterrichtSelection = [];
     var istGeradeAmSpeichern = false;
-    var roterBannerTimeout = null;
 
     var stundenZeiten = [
         { stunde: 1, start: "07:30", ende: "08:15" },
@@ -767,13 +97,27 @@
         { stunde: 8, start: "14:35", ende: "15:20" }
     ];
 
-    function setzeDownloadZeit(zeitStr) {
-        sessionDownloadTime = zeitStr || '';
-        if (sessionDownloadTime) {
-            localStorage.setItem('vpmobil24_last_download_time', sessionDownloadTime);
-        } else {
-            localStorage.removeItem('vpmobil24_last_download_time');
+    function setzeRoteSchriftAktiv(aktiv) {
+        istRotanzeigeAktiv = !!aktiv;
+        aktualisiereStartStatusZeilen();
+        if (!istRotanzeigeAktiv && wartetAufRoteSchriftEndeFuerPlan) {
+            wartetAufRoteSchriftEndeFuerPlan = false;
+            var cb = planSichtbarWarteschlange;
+            planSichtbarWarteschlange = null;
+            if (typeof cb === 'function') cb();
+            else if (aktuellesObjekt) zeigePlan();
         }
+    }
+
+    function setzePlanSichtbarNachRoterSchrift(renderFn) {
+        if (!istRotanzeigeAktiv) {
+            renderFn();
+            return;
+        }
+        wartetAufRoteSchriftEndeFuerPlan = true;
+        planSichtbarWarteschlange = renderFn;
+        var wrapper = document.getElementById('planContentWrapper');
+        if (wrapper) wrapper.style.visibility = 'hidden';
     }
 
     function renderRefreshIconHtml(spinning) {
@@ -794,15 +138,18 @@
     async function manuellAktualisieren() {
         if (istAktualisierungAktiv) return;
         setzeRefreshSpinner(true);
-        var jetztZeit = getUhrzeitKurz();
-        setzeDownloadZeit(jetztZeit);
-        sessionRotBis = Date.now() + 2500;
-        aktualisiereStartStatusZeilen();
+        setzeRoteSchriftAktiv(true);
+        var wrapper = document.getElementById('planContentWrapper');
+        if (wrapper) wrapper.style.visibility = 'hidden';
+
         await ladeDatenAusCloud(true);
-        setTimeout(function() {
-            setzeRefreshSpinner(false);
-            aktualisiereStartStatusZeilen();
-        }, 450);
+        sessionZuletztHeruntergeladenZeit = getUhrzeitKurz();
+
+        setzeRefreshSpinner(false);
+        setzeRoteSchriftAktiv(false);
+
+        if (wrapper) wrapper.style.visibility = 'visible';
+        if (aktuellesObjekt) zeigePlan();
     }
 
     function logoSvgZuDataUrl() {
@@ -844,8 +191,10 @@
     }
 
     function leereDownloadAnzeigeBeimVerlassen() {
-        sessionRotBis = 0;
-        if (roterBannerTimeout) { clearTimeout(roterBannerTimeout); roterBannerTimeout = null; }
+        sessionZuletztHeruntergeladenZeit = '';
+        istRotanzeigeAktiv = false;
+        wartetAufRoteSchriftEndeFuerPlan = false;
+        planSichtbarWarteschlange = null;
         aktualisiereStartStatusZeilen();
     }
 
@@ -911,36 +260,24 @@
         else { oeffneZugangFuerSchule(schuleId); }
     }
 
-    function formatAktualisierungsZeitAusIso(isoStr) {
-        if (!isoStr) return getUhrzeitKurz();
-        var d = new Date(isoStr);
-        if (isNaN(d.getTime())) return getUhrzeitKurz();
-        return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
-    }
-
     function pruefeUndStarteRotanzeigeBeiExport() {
         if (!lastExportToken) return;
         if (geseheneExportTokens.indexOf(lastExportToken) === -1) {
             geseheneExportTokens.push(lastExportToken);
             localStorage.setItem('vpmobil24_seen_export_tokens', JSON.stringify(geseheneExportTokens));
-            setzeDownloadZeit(formatAktualisierungsZeitAusIso(lastPublishedAt));
-            sessionRotBis = Date.now() + 10000;
+            setzeRoteSchriftAktiv(true);
         }
     }
-
-    function istRotanzeigeAktiv() { return !!(sessionRotBis && Date.now() < sessionRotBis); }
 
     function aktualisiereStartStatusZeilen() {
         var el = document.getElementById('startStatusZeilen');
         if (!el) return;
         var sucheText = lastSearchTime ? ('letzte Suche: ' + lastSearchTime + ' Uhr') : '';
         var downloadHtml = '';
-        if (istRotanzeigeAktiv()) {
+        if (istRotanzeigeAktiv) {
             downloadHtml = '<div class="status-line-red">Plan wird heruntergeladen…</div>';
-            if (roterBannerTimeout) clearTimeout(roterBannerTimeout);
-            roterBannerTimeout = setTimeout(aktualisiereStartStatusZeilen, Math.max(100, (sessionRotBis - Date.now()) + 50));
-        } else if (sessionDownloadTime) {
-            downloadHtml = '<div>letzter Download: ' + sessionDownloadTime + ' Uhr</div>';
+        } else if (sessionZuletztHeruntergeladenZeit) {
+            downloadHtml = '<div>zuletzt heruntergeladen: ' + sessionZuletztHeruntergeladenZeit + ' Uhr</div>';
         }
         el.innerHTML = (sucheText ? '<div>' + sucheText + '</div>' : '') + downloadHtml;
     }
@@ -1217,21 +554,25 @@
         pruefeObjektZugriffUndAusfuehren(name, modus, function() {
             aktuellesObjekt = name; aktuellerModus = modus || 'klassen'; aktualisiereSchulHeader();
             schnelleWocheOffset = (typeof customOffset === 'number') ? customOffset : 0;
-            aktualisiereSucheZeitstempel(); zeigePlan();
+            aktualisiereSucheZeitstempel();
+            setzePlanSichtbarNachRoterSchrift(zeigePlan);
         });
     }
 
-    function wocheWechseln(r) { schnelleWocheOffset += r; zeigePlan(); }
+    function wocheWechseln(r) {
+        schnelleWocheOffset += r;
+        setzePlanSichtbarNachRoterSchrift(zeigePlan);
+    }
 
     function deaktiviereListenAnsicht() {
         if (!kompaktListenAnsicht) return;
         kompaktListenAnsicht = false;
-        zeigePlan();
+        setzePlanSichtbarNachRoterSchrift(zeigePlan);
     }
 
     function toggleKompaktListenAnsicht() {
         kompaktListenAnsicht = !kompaktListenAnsicht;
-        zeigePlan();
+        setzePlanSichtbarNachRoterSchrift(zeigePlan);
     }
 
     function aktualisierePlanAktionsIcons() {
@@ -1409,6 +750,17 @@
 
         var tabEl = document.getElementById('planWochenTabelle');
         var kompEl = document.getElementById('lehrerKompaktContainer');
+        var wrapper = document.getElementById('planContentWrapper');
+
+        if (istRotanzeigeAktiv) {
+            wartetAufRoteSchriftEndeFuerPlan = true;
+            planSichtbarWarteschlange = zeigePlan;
+            if (wrapper) wrapper.style.visibility = 'hidden';
+            zeigeScreen('planScreen');
+            return;
+        }
+
+        if (wrapper) wrapper.style.visibility = 'visible';
 
         if (kompaktListenAnsicht) {
             tabEl.style.display = 'none';
@@ -1557,7 +909,7 @@
     function zurBlockAnsichtWechseln() {
         closeModal();
         kompaktListenAnsicht = false;
-        zeigePlan();
+        setzePlanSichtbarNachRoterSchrift(zeigePlan);
     }
 
     function oeffneAdminEditorAusListenPopup() {
@@ -1736,7 +1088,7 @@
             userUnterrichtFilter[aktuellesObjekt] = deaktivierte;
             localStorage.setItem('vpmobil24_ufilter', JSON.stringify(userUnterrichtFilter));
         }
-        zeigePlan();
+        setzePlanSichtbarNachRoterSchrift(zeigePlan);
     }
 
     function klickeTagHeader(tagIndex) {
@@ -1829,11 +1181,9 @@
         if (btn) { btn.disabled = true; btn.innerText = "Wird hochgeladen..."; }
         var zeitstempel = getAktuellenZeitstempel(), jetztIso = new Date().toISOString();
         lastPublishedAt = jetztIso; localStorage.setItem('vpmobil24_last_published_at', lastPublishedAt);
-        setzeDownloadZeit(formatAktualisierungsZeitAusIso(jetztIso)); sessionRotBis = Date.now() + 10000;
         lastExportToken = lastPublishedAt + "_" + Math.random().toString(36).slice(2, 8);
         localStorage.setItem('vpmobil24_last_export_token', lastExportToken); geseheneExportTokens.push(lastExportToken);
         localStorage.setItem('vpmobil24_seen_export_tokens', JSON.stringify(geseheneExportTokens));
-        aktualisiereStartStatusZeilen();
         for (var k in draftPlaene) {
             publishedPlaene[k] = JSON.parse(JSON.stringify(draftPlaene[k]));
             var parts = k.split('_');
@@ -1904,7 +1254,9 @@
             if (istAdmin) aktualisiereAdminStatusAnzeige();
             aktualisiereStartStatusZeilen();
 
-            if ((alterPlan !== JSON.stringify(publishedPlaene) || alterMeta !== JSON.stringify(dayMeta)) && document.getElementById('planScreen').classList.contains('active') && aktuellesObjekt) zeigePlan();
+            if ((alterPlan !== JSON.stringify(publishedPlaene) || alterMeta !== JSON.stringify(dayMeta)) && document.getElementById('planScreen').classList.contains('active') && aktuellesObjekt && !istRotanzeigeAktiv) {
+                zeigePlan();
+            }
         } catch (e) { console.error("Cloud-Ladefehler:", e); }
     }
 
@@ -1926,21 +1278,29 @@
         finally { istGeradeAmSpeichern = false; }
     }
 
+    async function fuehreAutomatischenDownloadAus() {
+        setzeRoteSchriftAktiv(true);
+        await ladeDatenAusCloud(false);
+        sessionZuletztHeruntergeladenZeit = getUhrzeitKurz();
+        setzeRoteSchriftAktiv(false);
+    }
+
     window.addEventListener('DOMContentLoaded', async () => {
         initialisiereAppIconsUndManifest();
         sortiereListenUndSpeichereLokal();
         wendeZugangFuerSchuleAn(aktiveSchuleId);
         aktualisiereSucheZeitstempel(); erstelleFavoritenRaster(); aktualisiereAdminStatusAnzeige(); aktualisiereStartStatusZeilen();
         if (!istEingeloggt) oeffneZugangFuerSchule(aktiveSchuleId); else zeigeScreen('hauptmenueScreen');
-        await ladeDatenAusCloud(false);
-        setInterval(() => ladeDatenAusCloud(false), 60000);
-        document.addEventListener("visibilitychange", () => {
-            if (document.visibilityState === "visible") { ladeDatenAusCloud(false); aktualisiereStartStatusZeilen(); }
-            else leereDownloadAnzeigeBeimVerlassen();
+        await fuehreAutomatischenDownloadAus();
+        setInterval(fuehreAutomatischenDownloadAus, 60000);
+        document.addEventListener("visibilitychange", async () => {
+            if (document.visibilityState === "visible") {
+                await fuehreAutomatischenDownloadAus();
+            } else {
+                leereDownloadAnzeigeBeimVerlassen();
+            }
         });
         window.addEventListener("pagehide", leereDownloadAnzeigeBeimVerlassen);
         window.addEventListener("beforeunload", leereDownloadAnzeigeBeimVerlassen);
     });
 </script>
-</body>
-</html>
