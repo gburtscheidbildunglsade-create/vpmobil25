@@ -27,7 +27,7 @@
         .sub-icon-btn.active-mode-btn { background-color: rgba(255, 255, 255, 0.45); border-radius: 5px; padding: 2px 5px; box-shadow: 0 0 0 1px rgba(255,255,255,0.65); }
         .user-filter-icon { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #486ca8; background-color: rgba(255, 255, 255, 0.25); display: inline-flex; align-items: center; justify-content: center; color: #3f639e; cursor: pointer; padding: 0; font-family: var(--ios-font); }
         .free-rooms-loupe-btn { background: none; border: none; padding: 2px 4px; margin: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-family: var(--ios-font); }
-        .status-dot { width: 22px; height: 22px; background-color: #4cd964; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border: none; padding: 0; color: #ffffff; font-family: var(--ios-font); }
+        .status-dot { width: 22px; height: 22px; background-color: transparent; border: 1.8px solid #34c759; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; color: #34c759; font-family: var(--ios-font); }
         .refresh-btn-icon { cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: #2f66e8; }
 
         /* STARTSEITE */
@@ -1146,7 +1146,9 @@
                 '<button type="button" class="user-filter-icon" onclick="oeffneUnterrichtAuswahl()" title="Unterricht filtern">' +
                 '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3a5f9e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' +
                 '<circle cx="12" cy="8" r="4"></circle><path d="M5 20c1.5-3.5 12.5-3.5 14 0"></path></svg></button>' +
-                '<button type="button" class="status-dot" onclick="oeffneUnterrichtAuswahl()" title="Unterricht auswählen"></button>';
+                '<button type="button" class="status-dot" onclick="oeffneUnterrichtAuswahl()" title="Unterricht hinzufügen">' +
+                '<svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="#34c759" stroke-width="2.2" stroke-linecap="round">' +
+                '<line x1="7" y1="2.5" x2="7" y2="11.5"></line><line x1="2.5" y1="7" x2="11.5" y2="7"></line></svg></button>';
         } else {
             slot.innerHTML =
                 '<button type="button" class="free-rooms-loupe-btn" onclick="oeffneFreieRaeume()" title="Unverplante Räume">' +
@@ -1226,6 +1228,43 @@
             dayMeta[metaKey].dirty = true;
             localStorage.setItem('vpmobil24_daymeta', JSON.stringify(dayMeta));
         }
+    }
+
+    function synchronisiereRaumPlaeneAusKlassenPlan(klassenName, wochenId, planObj, zielSpeicher) {
+        if (!klassenName || !wochenId || datenKlassen.indexOf(klassenName) === -1) return;
+        var raumEintraege = {};
+        Object.keys(planObj || {}).forEach(function(cellKey) {
+            var d = normalisiereBlockDaten(planObj[cellKey]);
+            if (!d) return;
+            for (var i = 1; i <= 3; i++) {
+                var rm = (d['raum' + i] || '').trim();
+                var f = (d['fach' + i] || '').trim();
+                var l = (d['lehrer' + i] || '').trim();
+                if (!rm || (!f && !l)) continue;
+                var raumPlanKey = rm + '_' + wochenId;
+                if (!raumEintraege[raumPlanKey]) raumEintraege[raumPlanKey] = {};
+                raumEintraege[raumPlanKey][cellKey] = {
+                    fach1: f,
+                    lehrer1: l,
+                    raum1: klassenName,
+                    redF1: !!d['redF' + i],
+                    redL1: !!d['redL' + i],
+                    redR1: !!d['redR' + i],
+                    fach2: "", lehrer2: "", raum2: "", redF2: false, redL2: false, redR2: false,
+                    fach3: "", lehrer3: "", raum3: "", redF3: false, redL3: false, redR3: false,
+                    info: d.info || "",
+                    aufsichtOrt: "", aufsichtZeit: "", aufsichtUhrzeit: "", aufsichtInfo: "", redAufsicht: false
+                };
+            }
+        });
+        Object.keys(raumEintraege).forEach(function(rk) {
+            if (!zielSpeicher[rk]) zielSpeicher[rk] = {};
+            Object.keys(raumEintraege[rk]).forEach(function(ck) {
+                if (!zielSpeicher[rk][ck]) {
+                    zielSpeicher[rk][ck] = raumEintraege[rk][ck];
+                }
+            });
+        });
     }
 
     function istBlockSichtbarFuerNutzer(blockDaten) {
@@ -1313,22 +1352,15 @@
                 var isDraft = istAdmin && (JSON.stringify(d) !== JSON.stringify(pubBlock));
                 var items = [];
                 if (d) {
-                    var f1Raw = (d.fach1 || '').trim();
-                    if (f1Raw === '…' || f1Raw === '...') {
-                        items.push('<div class="compact-lesson-card' + (isDraft ? ' draft-slot' : '') + '" onclick="klickeKompaktBlock(\'' + cellKey + '\', 0)">' +
-                            (d.info ? '<div class="info-icon">i</div>' : '') +
-                            '<span class="red-text-thin">…</span></div>');
-                    } else {
-                        for (var i = 1; i <= 3; i++) {
-                            var f = (d['fach' + i] || '').trim(), l = (d['lehrer' + i] || '').trim(), r = (d['raum' + i] || '').trim();
-                            if (!f && !l && !r) continue;
-                            if (!istBlockSichtbarFuerNutzer({ fach1: f, lehrer1: l })) continue;
-                            items.push('<div class="compact-lesson-card' + (isDraft ? ' draft-slot' : '') + '" onclick="klickeKompaktBlock(\'' + cellKey + '\', ' + i + ')">' +
-                                (items.length === 0 && d.info ? '<div class="info-icon">i</div>' : '') +
-                                '<span class="' + (d['redF' + i] ? 'red-text-thin' : '') + '">' + (f || '') + '</span>' +
-                                '<strong class="' + (d['redL' + i] ? 'red-text-bold' : 'black-text-bold') + '">' + (l || '') + '</strong>' +
-                                '<span class="' + (d['redR' + i] ? 'red-text-thin' : '') + '">' + (r || '') + '</span></div>');
-                        }
+                    for (var i = 1; i <= 3; i++) {
+                        var f = (d['fach' + i] || '').trim(), l = (d['lehrer' + i] || '').trim(), r = (d['raum' + i] || '').trim();
+                        if (!f && !l && !r) continue;
+                        if (!istBlockSichtbarFuerNutzer({ fach1: f, lehrer1: l })) continue;
+                        items.push('<div class="compact-lesson-card' + (isDraft ? ' draft-slot' : '') + '" onclick="klickeKompaktBlock(\'' + cellKey + '\', ' + i + ')">' +
+                            (items.length === 0 && d.info ? '<div class="info-icon">i</div>' : '') +
+                            '<span class="' + (d['redF' + i] ? 'red-text-thin' : '') + '">' + (f || '') + '</span>' +
+                            '<strong class="' + (d['redL' + i] ? 'red-text-bold' : 'black-text-bold') + '">' + (l || '') + '</strong>' +
+                            '<span class="' + (d['redR' + i] ? 'red-text-thin' : '') + '">' + (r || '') + '</span></div>');
                     }
                     if (hatPausenaufsicht(d)) {
                         var ortText = d.aufsichtOrt || "Aufsicht";
@@ -1392,8 +1424,6 @@
                 '<div class="lesson-line-2 ' + (d['redL' + blockSlot] ? 'red-text-bold' : 'black-text-bold') + '">' + (l || '—') + '</div>' +
                 '<div class="lesson-line-3 ' + (d['redR' + blockSlot] ? 'red-text-thin' : '') + '">' + (r || '—') + '</div>' +
                 '</div>';
-        } else if (d && ((d.fach1 || '').trim() === '…' || (d.fach1 || '').trim() === '...')) {
-            cardHtml = '<div class="block-preview-box"><div class="lesson-line-1 red-text-thin">…</div></div>';
         } else {
             cardHtml = '<div class="block-preview-box"><div class="lesson-line-1">Kein Eintrag</div></div>';
         }
@@ -1430,20 +1460,15 @@
         if (!d) return '<div class="lesson-box empty-slot' + draftClass + '" onclick="klickeZelle(\'' + cellKey + '\')"></div>';
 
         var lessonBoxes = [];
-        var f1Raw = (d.fach1 || '').trim();
-        if (f1Raw === '…' || f1Raw === '...') {
-            lessonBoxes.push('<div class="lesson-box' + draftClass + '" onclick="klickeZelle(\'' + cellKey + '\')">' + (d.info ? '<div class="info-icon">i</div>' : '') + '<div class="lesson-line-1 red-text-thin">…</div></div>');
-        } else {
-            for (var i = 1; i <= 3; i++) {
-                var f = (d['fach' + i] || '').trim(), l = (d['lehrer' + i] || '').trim(), r = (d['raum' + i] || '').trim();
-                if (!f && !l && !r) continue;
-                if (!istBlockSichtbarFuerNutzer({ fach1: f, lehrer1: l })) continue;
-                lessonBoxes.push('<div class="lesson-box' + draftClass + '" onclick="klickeZelle(\'' + cellKey + '\')">' +
-                    (lessonBoxes.length === 0 && d.info ? '<div class="info-icon">i</div>' : '') +
-                    '<div class="lesson-line-1 ' + (d['redF' + i] ? "red-text-thin" : "") + '">' + (f || '&nbsp;') + '</div>' +
-                    '<div class="lesson-line-2 ' + (d['redL' + i] ? "red-text-bold" : "black-text-bold") + '">' + (l || '&nbsp;') + '</div>' +
-                    '<div class="lesson-line-3 ' + (d['redR' + i] ? "red-text-thin" : "") + '">' + (r || '&nbsp;') + '</div></div>');
-            }
+        for (var i = 1; i <= 3; i++) {
+            var f = (d['fach' + i] || '').trim(), l = (d['lehrer' + i] || '').trim(), r = (d['raum' + i] || '').trim();
+            if (!f && !l && !r) continue;
+            if (!istBlockSichtbarFuerNutzer({ fach1: f, lehrer1: l })) continue;
+            lessonBoxes.push('<div class="lesson-box' + draftClass + '" onclick="klickeZelle(\'' + cellKey + '\')">' +
+                (lessonBoxes.length === 0 && d.info ? '<div class="info-icon">i</div>' : '') +
+                '<div class="lesson-line-1 ' + (d['redF' + i] ? "red-text-thin" : "") + '">' + (f || '&nbsp;') + '</div>' +
+                '<div class="lesson-line-2 ' + (d['redL' + i] ? "red-text-bold" : "black-text-bold") + '">' + (l || '&nbsp;') + '</div>' +
+                '<div class="lesson-line-3 ' + (d['redR' + i] ? "red-text-thin" : "") + '">' + (r || '&nbsp;') + '</div></div>');
         }
 
         var aufsichtHtml = "";
@@ -1667,13 +1692,13 @@
         };
         for (var i = 1; i <= 3; i++) {
             var fVal = document.getElementById('editFach' + i).value.trim(), lVal = document.getElementById('editLehrer' + i).value.trim(), rVal = document.getElementById('editRaum' + i).value.trim();
-            if (fVal === '…' || fVal === '...') { fVal = '…'; lVal = ''; rVal = ''; document.getElementById('checkRedFach' + i).checked = true; }
             newData['fach' + i] = fVal; newData['lehrer' + i] = lVal; newData['raum' + i] = rVal;
             newData['redF' + i] = document.getElementById('checkRedFach' + i).checked; newData['redL' + i] = document.getElementById('checkRedLehrer' + i).checked; newData['redR' + i] = document.getElementById('checkRedRaum' + i).checked;
         }
-        var lTokens = (newData.lehrer1 || '').trim().split(/\s+/).filter(Boolean);
-        if (!newData.info && lTokens.length >= 2 && newData.redL1) newData.info = "für Fach " + getLehrerAnzeigeName(lTokens[0]);
         draftPlaene[planKey][aktuellerCellKey] = newData;
+        if (aktuellerModus === 'klassen') {
+            synchronisiereRaumPlaeneAusKlassenPlan(aktuellesObjekt, getIsoWochenId(schnelleWocheOffset), draftPlaene[planKey], draftPlaene);
+        }
         markiereTagAlsGeaendert(planKey, tagIndex); localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
         aktualisiereAdminStatusAnzeige(); speichereDatenInCloud(); closeModal(); zeigePlan();
     }
@@ -1703,6 +1728,8 @@
             var parts = k.split('_');
             if (parts.length >= 2) {
                 var wId = parts.slice(1).join('_');
+                var objName = parts[0];
+                synchronisiereRaumPlaeneAusKlassenPlan(objName, wId, publishedPlaene[k], publishedPlaene);
                 for (var tag = 0; tag < 5; tag++) {
                     var metaKey = 'global_w_' + wId + '_d' + tag;
                     if (dayMeta[metaKey] && dayMeta[metaKey].dirty) {
