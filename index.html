@@ -12,7 +12,7 @@
     <style>
         :root {
             --ios-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
-            --legacy-serif: Georgia, "Times New Roman", Times, serif;
+            --bits-sans: Arial, "Helvetica Neue", Helvetica, sans-serif;
         }
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         body { font-family: var(--ios-font); background-color: #ffffff; margin: 0; padding: 0; color: #000000; -webkit-font-smoothing: antialiased; }
@@ -115,37 +115,37 @@
         .settings-item:last-child { border-bottom: none; }
         .settings-header-title { font-size: 12px; color: #666; margin-bottom: 6px; font-weight: 700; text-transform: uppercase; padding-left: 5px; }
 
-        /* STUNDENPLAN SCREEN (klassisch veraltete Schrift + Optik) */
-        #planScreen { background-color: #9cb6d4; min-height: 100vh; padding-bottom: 40px; font-family: var(--legacy-serif); }
+        /* STUNDENPLAN SCREEN (Bits Sans-Serif wie Bild 2) */
+        #planScreen { background-color: #9cb6d4; min-height: 100vh; padding-bottom: 40px; font-family: var(--bits-sans); }
         .plan-wrapper { padding: 8px 6px; overflow-x: auto; }
-        .schedule-table { width: auto; border-collapse: separate; border-spacing: 3px; table-layout: fixed; font-family: var(--legacy-serif); }
+        .schedule-table { width: auto; border-collapse: separate; border-spacing: 3px; table-layout: fixed; font-family: var(--bits-sans); }
         .hour-col-td { width: 44px; min-width: 44px; max-width: 44px; padding: 0; vertical-align: top; }
-        .hour-col { background-color: #f9d8a7; width: 44px; min-width: 44px; max-width: 44px; height: 60px; min-height: 60px; max-height: 60px; border-radius: 5px; padding: 2px 1px; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-family: var(--legacy-serif); }
-        .time-top, .time-bot { font-size: 10px; color: #111111; display: block; line-height: 1.1; font-weight: 400; font-family: var(--legacy-serif); }
-        .hour-num { font-size: 13.5px; font-weight: 700; color: #000000; display: block; margin: 1.5px 0; line-height: 1.1; font-family: var(--legacy-serif); }
+        .hour-col { background-color: #f9d8a7; width: 44px; min-width: 44px; max-width: 44px; height: 60px; min-height: 60px; max-height: 60px; border-radius: 5px; padding: 2px 1px; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-family: var(--bits-sans); }
+        .time-top, .time-bot { font-size: 10px; color: #111111; display: block; line-height: 1.12; font-weight: 400; font-family: var(--bits-sans); }
+        .hour-num { font-size: 13px; font-weight: 700; color: #000000; display: block; margin: 1.5px 0; line-height: 1.12; font-family: var(--bits-sans); }
         .day-header { width: 64px; min-width: 64px; max-width: 64px; height: 60px; min-height: 60px; max-height: 60px; padding: 0; background: transparent; box-shadow: none; vertical-align: middle; position: relative; cursor: pointer; }
-        .day-box { background-color: #f9d8a7; width: 64px; height: 60px; border-radius: 5px; padding: 2px 2px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: var(--legacy-serif); }
-        .day-name { font-size: 11.5px; font-weight: 700; color: #000; display: block; line-height: 1.15; font-family: var(--legacy-serif); }
-        .day-date { font-size: 11.5px; font-weight: 700; color: #000; display: block; line-height: 1.15; font-family: var(--legacy-serif); }
-        .day-export-time { font-size: 8.5px; color: #222; display: block; margin-top: 2px; line-height: 1.05; letter-spacing: -0.2px; white-space: nowrap; font-weight: 400; font-family: var(--legacy-serif); }
+        .day-box { background-color: #f9d8a7; width: 64px; height: 60px; border-radius: 5px; padding: 2px 2px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: var(--bits-sans); }
+        .day-name { font-size: 11px; font-weight: 700; color: #000; display: block; line-height: 1.15; font-family: var(--bits-sans); }
+        .day-date { font-size: 11px; font-weight: 700; color: #000; display: block; line-height: 1.15; font-family: var(--bits-sans); }
+        .day-export-time { font-size: 8px; color: #222; display: block; margin-top: 2px; line-height: 1.05; letter-spacing: -0.1px; white-space: nowrap; font-weight: 400; font-family: var(--bits-sans); }
         .schedule-table td.slot-cell { padding: 0; width: 64px; min-width: 64px; max-width: 64px; vertical-align: top; text-align: center; }
         .slot-stack { display: flex; flex-direction: column; gap: 3px; width: 64px; margin-bottom: 4px; }
-        .lesson-box { background-color: #ffffff; border-radius: 5px; padding: 2px 2px; width: 64px; height: 60px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: var(--legacy-serif); }
+        .lesson-box { background-color: #ffffff; border-radius: 5px; padding: 2px 2px; width: 64px; height: 60px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: var(--bits-sans); }
         .lesson-box.empty-slot { background-color: transparent; box-shadow: none; }
         .lesson-box.draft-slot { border: 1.5px dashed #e67e22; background-color: #fffaf0; }
 
         /* Flache graue Aufsichtsleiste unten am Slot */
-        .aufsicht-strip { background-color: #b4b6bc; color: #111111; border-radius: 4px; width: 64px; height: 22px; padding: 0 4px; margin-top: 3px; display: flex; align-items: center; justify-content: flex-start; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: var(--legacy-serif); }
-        .aufsicht-strip-text { font-size: 11.5px; line-height: 1; font-weight: 400; color: #111111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; text-align: left; font-family: var(--legacy-serif); }
+        .aufsicht-strip { background-color: #b4b6bc; color: #111111; border-radius: 4px; width: 64px; height: 22px; padding: 0 4px; margin-top: 3px; display: flex; align-items: center; justify-content: flex-start; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: var(--bits-sans); }
+        .aufsicht-strip-text { font-size: 11px; line-height: 1; font-weight: 400; color: #111111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; text-align: left; font-family: var(--bits-sans); }
 
         .red-text-thin { color: #b80000 !important; font-weight: 400 !important; }
         .red-text-bold { color: #b80000 !important; font-weight: 700 !important; }
         .black-text-bold { color: #000000 !important; font-weight: 700 !important; }
-        .lesson-line-1 { font-size: 13px; color: #000000; font-weight: 400; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.18; letter-spacing: -0.1px; font-family: var(--legacy-serif); }
-        .lesson-line-2 { font-size: 13.5px; color: #000000; font-weight: 700; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.18; letter-spacing: -0.1px; font-family: var(--legacy-serif); }
-        .lesson-line-3 { font-size: 12.5px; color: #000000; font-weight: 400; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.18; letter-spacing: -0.1px; font-family: var(--legacy-serif); }
+        .lesson-line-1 { font-size: 12.5px; color: #000000; font-weight: 400; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.18; font-family: var(--bits-sans); }
+        .lesson-line-2 { font-size: 13px; color: #000000; font-weight: 700; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.18; font-family: var(--bits-sans); }
+        .lesson-line-3 { font-size: 12px; color: #000000; font-weight: 400; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.18; font-family: var(--bits-sans); }
 
-        /* Retro Glossy Info-i: oben rechts positioniert, gerades weißes Serifen-i */
+        /* Glossy Info-i (unverändert) */
         .info-icon {
             position: absolute;
             top: -6px;
@@ -182,19 +182,19 @@
         }
 
         /* KOMPAKTE LISTENANSICHT FÜR KLASSEN, LEHRER UND RÄUME */
-        .compact-day-block { margin-bottom: 10px; font-family: var(--legacy-serif); }
-        .compact-day-header { background-color: #f9d8a7; border-radius: 5px; padding: 5px 8px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: #000000; margin-bottom: 3px; cursor: pointer; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: var(--legacy-serif); }
+        .compact-day-block { margin-bottom: 10px; font-family: var(--bits-sans); }
+        .compact-day-header { background-color: #f9d8a7; border-radius: 5px; padding: 5px 8px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: #000000; margin-bottom: 3px; cursor: pointer; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: var(--bits-sans); }
         .compact-row { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px; margin-bottom: 3px; align-items: stretch; }
-        .compact-hour-cell { background-color: #ffffff; border-radius: 5px; padding: 3px 2px; text-align: center; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-family: var(--legacy-serif); }
-        .compact-hour-num { font-size: 13px; font-weight: 700; color: #000000; line-height: 1.1; font-family: var(--legacy-serif); }
-        .compact-hour-time { font-size: 9px; color: #333333; line-height: 1.1; font-family: var(--legacy-serif); }
+        .compact-hour-cell { background-color: #ffffff; border-radius: 5px; padding: 3px 2px; text-align: center; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-family: var(--bits-sans); }
+        .compact-hour-num { font-size: 13px; font-weight: 700; color: #000000; line-height: 1.1; font-family: var(--bits-sans); }
+        .compact-hour-time { font-size: 9px; color: #333333; line-height: 1.1; font-family: var(--bits-sans); }
         .compact-items-col { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-        .compact-lesson-card { background-color: #ffffff; border-radius: 5px; padding: 4px 8px; display: flex; align-items: center; gap: 10px; min-height: 30px; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-size: 13px; overflow: visible; font-family: var(--legacy-serif); }
-        .compact-aufsicht-strip { background-color: #b4b6bc; border-radius: 4px; padding: 3px 8px; min-height: 22px; display: flex; align-items: center; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-size: 12px; color: #111111; overflow: visible; font-family: var(--legacy-serif); }
+        .compact-lesson-card { background-color: #ffffff; border-radius: 5px; padding: 4px 8px; display: flex; align-items: center; gap: 10px; min-height: 30px; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-size: 12.5px; overflow: visible; font-family: var(--bits-sans); }
+        .compact-aufsicht-strip { background-color: #b4b6bc; border-radius: 4px; padding: 3px 8px; min-height: 22px; display: flex; align-items: center; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-size: 11.5px; color: #111111; overflow: visible; font-family: var(--bits-sans); }
 
         /* BLOCK-POPUP IN DER LISTENANSICHT */
         .block-preview-card { background: #f2f4f8; border: 1px solid #d0d7e2; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
-        .block-preview-box { background: #ffffff; border-radius: 8px; padding: 10px 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); display: flex; flex-direction: column; gap: 4px; }
+        .block-preview-box { background: #ffffff; border-radius: 8px; padding: 10px 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); display: flex; flex-direction: column; gap: 4px; font-family: var(--bits-sans); }
         .block-preview-meta { font-size: 12.5px; color: #444444; margin-top: 8px; line-height: 1.4; }
 
         /* UNVERPLANTE RÄUME SCREEN */
