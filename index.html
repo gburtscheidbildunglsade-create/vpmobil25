@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <script>
     var JSONBIN_BIN_ID = "6b1588a375de94618d474b9e";
     var JSONBIN_MASTER_KEY = "$2a$10$3q8AJhzo5XtPBctPLAC/luGh/E/0N7bit73Nwj0N1gM5aD2/C3l8C";
@@ -75,6 +76,7 @@
     var geseheneExportTokens = JSON.parse(localStorage.getItem('vpmobil24_seen_export_tokens') || '[]');
     var lastSearchTime = localStorage.getItem('vpmobil24_last_search_time') || '';
 
+    // Nur für die laufende Sitzung im Speicher — beim Verlassen oder Refresh weg
     var sessionZuletztHeruntergeladenZeit = '';
     var istRotanzeigeAktiv = false;
     var istAktualisierungAktiv = false;
@@ -96,6 +98,15 @@
         { stunde: 8, start: "14:35", ende: "15:20" }
     ];
 
+    function setzePlanBereichSichtbar(sichtbar) {
+        var tabEl = document.getElementById('planWochenTabelle');
+        var kompEl = document.getElementById('lehrerKompaktContainer');
+        if (!sichtbar) {
+            if (tabEl) tabEl.style.display = 'none';
+            if (kompEl) kompEl.style.display = 'none';
+        }
+    }
+
     function setzeRoteSchriftAktiv(aktiv) {
         istRotanzeigeAktiv = !!aktiv;
         aktualisiereStartStatusZeilen();
@@ -104,7 +115,7 @@
             var cb = planSichtbarWarteschlange;
             planSichtbarWarteschlange = null;
             if (typeof cb === 'function') cb();
-            else if (aktuellesObjekt) zeigePlan();
+            else if (aktuellesObjekt && document.getElementById('planScreen') && document.getElementById('planScreen').classList.contains('active')) zeigePlan();
         }
     }
 
@@ -115,6 +126,8 @@
         }
         wartetAufRoteSchriftEndeFuerPlan = true;
         planSichtbarWarteschlange = renderFn;
+        setzePlanBereichSichtbar(false);
+        zeigeScreen('planScreen');
     }
 
     function renderRefreshIconHtml(spinning) {
@@ -136,6 +149,7 @@
         if (istAktualisierungAktiv) return;
         setzeRefreshSpinner(true);
         setzeRoteSchriftAktiv(true);
+        setzePlanBereichSichtbar(false);
         await ladeDatenAusCloud(true);
         sessionZuletztHeruntergeladenZeit = getUhrzeitKurz();
         setzeRefreshSpinner(false);
@@ -222,9 +236,12 @@
         var aktiverScreen = document.querySelector('.screen.active');
         if (aktiverScreen && aktiverScreen.id !== 'zugangsdatenScreen') vorherigerScreenId = aktiverScreen.id;
         var bestehender = schulZugaenge[String(schuleId)];
-        document.getElementById('inputSchulnummer').value = bestehender ? bestehender.schulnr : '';
-        document.getElementById('inputBenutzer').value = bestehender ? bestehender.rolle : 'schueler';
-        document.getElementById('inputPasswort').value = bestehender ? bestehender.passwort : '';
+        var sNr = document.getElementById('inputSchulnummer');
+        var sBen = document.getElementById('inputBenutzer');
+        var sPw = document.getElementById('inputPasswort');
+        if (sNr) sNr.value = bestehender ? bestehender.schulnr : '';
+        if (sBen) sBen.value = bestehender ? bestehender.rolle : 'schueler';
+        if (sPw) sPw.value = bestehender ? bestehender.passwort : '';
         zeigeScreen('zugangsdatenScreen');
     }
 
@@ -276,32 +293,47 @@
     function speichereFavoritenLokal() { localStorage.setItem('vpmobil24_favoriten', JSON.stringify(favoriten)); }
 
     function zeigeAppleInfoPopup(text) {
-        document.getElementById('modalBoxContainer').style.display = 'none';
-        document.getElementById('appleAlertContainer').style.display = 'block';
-        document.getElementById('appleAlertMessage').innerText = text || '';
-        document.getElementById('infoModal').style.display = 'flex';
+        var mBox = document.getElementById('modalBoxContainer');
+        var aBox = document.getElementById('appleAlertContainer');
+        var aMsg = document.getElementById('appleAlertMessage');
+        var modal = document.getElementById('infoModal');
+        if (mBox) mBox.style.display = 'none';
+        if (aBox) aBox.style.display = 'block';
+        if (aMsg) aMsg.innerText = text || '';
+        if (modal) modal.style.display = 'flex';
     }
 
     function zeigeStandardModal() {
-        document.getElementById('appleAlertContainer').style.display = 'none';
-        document.getElementById('modalBoxContainer').style.display = 'block';
-        document.getElementById('listenBlockPopupArea').style.display = 'none';
-        document.getElementById('modalInfoBox').style.display = 'none';
-        document.getElementById('adminBearbeitenArea').style.display = 'none';
-        document.getElementById('adminTagArea').style.display = 'none';
-        document.getElementById('adminUnterrichtEditArea').style.display = 'none';
-        document.getElementById('modalCloseBtn').style.display = 'block';
-        document.getElementById('infoModal').style.display = 'flex';
+        var aBox = document.getElementById('appleAlertContainer');
+        var mBox = document.getElementById('modalBoxContainer');
+        var lBox = document.getElementById('listenBlockPopupArea');
+        var iBox = document.getElementById('modalInfoBox');
+        var bBox = document.getElementById('adminBearbeitenArea');
+        var tBox = document.getElementById('adminTagArea');
+        var uBox = document.getElementById('adminUnterrichtEditArea');
+        var cBtn = document.getElementById('modalCloseBtn');
+        var modal = document.getElementById('infoModal');
+        if (aBox) aBox.style.display = 'none';
+        if (mBox) mBox.style.display = 'block';
+        if (lBox) lBox.style.display = 'none';
+        if (iBox) iBox.style.display = 'none';
+        if (bBox) bBox.style.display = 'none';
+        if (tBox) tBox.style.display = 'none';
+        if (uBox) uBox.style.display = 'none';
+        if (cBtn) cBtn.style.display = 'block';
+        if (modal) modal.style.display = 'flex';
     }
 
     function aktualisiereAdminStatusAnzeige() {
         var box = document.getElementById('adminUploadContainer'), statusTxt = document.getElementById('entwurfStatusText'), stpBox = document.getElementById('stundenplanPasswortBox');
         if (stpBox) stpBox.style.display = istStundenplanZugang ? 'block' : 'none';
         if (!istAdmin) { if (box) box.style.display = 'none'; return; }
-        box.style.display = 'block';
+        if (box) box.style.display = 'block';
         var hatEntwurf = Object.keys(draftPlaene).length > 0;
-        statusTxt.innerText = hatEntwurf ? "Unveröffentlichte Änderungen vorhanden – auf Veröffentlichen drücken!" : "Alle Pläne sind aktuell veröffentlicht.";
-        statusTxt.style.color = hatEntwurf ? "#d35400" : "#27ae60";
+        if (statusTxt) {
+            statusTxt.innerText = hatEntwurf ? "Unveröffentlichte Änderungen vorhanden – auf Veröffentlichen drücken!" : "Alle Pläne sind aktuell veröffentlicht.";
+            statusTxt.style.color = hatEntwurf ? "#d35400" : "#27ae60";
+        }
     }
 
     async function oeffnePasswortVerwaltung() {
@@ -313,15 +345,18 @@
 
     function renderPasswortListen() {
         sortiereListenUndSpeichereLokal();
-        document.getElementById('listeLehrerPasswoerter').innerHTML = datenLehrer.map(function(kr) {
+        var lEl = document.getElementById('listeLehrerPasswoerter');
+        var kEl = document.getElementById('listeKlassePasswoerter');
+        var rEl = document.getElementById('listeRaumPasswoerter');
+        if (lEl) lEl.innerHTML = datenLehrer.map(function(kr) {
             var pw = (lehrerMeta[kr] && lehrerMeta[kr].passwort) ? lehrerMeta[kr].passwort : '';
             return '<div class="stamm-row"><span><strong>' + kr + '</strong> · Passwort: <code>' + (pw || '(keins)') + '</code></span><button type="button" class="stamm-btn-sm" style="background:#3b73e8;" onclick="bearbeitePasswort(\'lehrer\', \'' + kr + '\')">Passwort ändern</button></div>';
         }).join('');
-        document.getElementById('listeKlassePasswoerter').innerHTML = datenKlassen.map(function(kl) {
+        if (kEl) kEl.innerHTML = datenKlassen.map(function(kl) {
             var pw = klassenPasswoerter[kl] || '';
             return '<div class="stamm-row"><span><strong>' + kl + '</strong> · Passwort: <code>' + (pw || '(keins)') + '</code></span><button type="button" class="stamm-btn-sm" style="background:#3b73e8;" onclick="bearbeitePasswort(\'klassen\', \'' + kl + '\')">Passwort ändern</button></div>';
         }).join('');
-        document.getElementById('listeRaumPasswoerter').innerHTML = datenRaeume.map(function(rm) {
+        if (rEl) rEl.innerHTML = datenRaeume.map(function(rm) {
             var pw = raumPasswoerter[rm] || '';
             return '<div class="stamm-row"><span><strong>' + rm + '</strong> · Passwort: <code>' + (pw || '(keins)') + '</code></span><button type="button" class="stamm-btn-sm" style="background:#3b73e8;" onclick="bearbeitePasswort(\'raeume\', \'' + rm + '\')">Passwort ändern</button></div>';
         }).join('');
@@ -373,13 +408,13 @@
 
     function toggleObjektPasswortSichtbar() {
         var inp = document.getElementById('objektPasswortInput');
-        inp.type = (inp.type === 'password') ? 'text' : 'password';
+        if (inp) inp.type = (inp.type === 'password') ? 'text' : 'password';
     }
 
     function abbrechenObjektPasswort() {
         pendingObjektCallback = null;
-        document.getElementById('objektPasswortInput').value = '';
-        document.getElementById('objektPasswortInput').type = 'password';
+        var inp = document.getElementById('objektPasswortInput');
+        if (inp) { inp.value = ''; inp.type = 'password'; }
         zeigeScreen(passwortRueckkehrScreenId || 'hauptmenueScreen');
     }
 
@@ -395,23 +430,24 @@
             passwortRueckkehrScreenId = aktiverScreen.id;
         }
         pendingObjektCallback = { key: lockKey, name: name, modus: modus, fn: onSuccess };
-        document.getElementById('objektPasswortLabel').innerText = "Passwort für " + name + ":";
+        var lbl = document.getElementById('objektPasswortLabel');
+        if (lbl) lbl.innerText = "Passwort für " + name + ":";
         var inp = document.getElementById('objektPasswortInput');
-        inp.value = "";
-        inp.type = "password";
+        if (inp) { inp.value = ""; inp.type = "password"; }
         zeigeScreen('objektPasswortScreen');
-        setTimeout(function() { inp.focus(); }, 60);
+        setTimeout(function() { if (inp) inp.focus(); }, 60);
     }
 
     async function pruefeObjektPasswort() {
         if (!pendingObjektCallback) return;
         await ladeDatenAusCloud(false);
-        var eingegeben = document.getElementById('objektPasswortInput').value.trim();
+        var inp = document.getElementById('objektPasswortInput');
+        var eingegeben = inp ? inp.value.trim() : '';
         var richtig = getBenoetigtesObjektPasswort(pendingObjektCallback.name, pendingObjektCallback.modus);
         if (!richtig) {
             var cbNo = pendingObjektCallback.fn;
             pendingObjektCallback = null;
-            document.getElementById('objektPasswortInput').type = 'password';
+            if (inp) inp.type = 'password';
             cbNo();
             return;
         }
@@ -426,15 +462,19 @@
         }
         var cb = pendingObjektCallback.fn;
         pendingObjektCallback = null;
-        document.getElementById('objektPasswortInput').value = '';
-        document.getElementById('objektPasswortInput').type = 'password';
+        if (inp) { inp.value = ''; inp.type = 'password'; }
         cb();
     }
 
     function zeigeScreen(screenId) {
-        document.querySelectorAll('.screen').forEach(function(s) { s.classList.remove('active'); });
+        var screens = document.querySelectorAll('.screen');
+        screens.forEach(function(s) { s.classList.remove('active'); });
         var target = document.getElementById(screenId);
-        if (target) target.classList.add('active');
+        if (target) {
+            target.classList.add('active');
+        } else if (screens.length > 0) {
+            screens[0].classList.add('active');
+        }
         if (screenId === 'hauptmenueScreen') {
             aktualisiereSchulHeader(); erstelleFavoritenRaster(); aktualisiereAdminStatusAnzeige(); aktualisiereStartStatusZeilen();
         }
@@ -518,7 +558,11 @@
     }
 
     function filterListe() {
-        var term = document.getElementById('suchFeld').value.toLowerCase(), container = document.getElementById('auswahlListe'), aktiveModus = istSchueler ? 'klassen' : aktuellerModus;
+        var suchInp = document.getElementById('suchFeld');
+        var term = suchInp ? suchInp.value.toLowerCase() : '';
+        var container = document.getElementById('auswahlListe');
+        if (!container) return;
+        var aktiveModus = istSchueler ? 'klassen' : aktuellerModus;
         var basisListe = aktiveModus === 'klassen' ? datenKlassen : (aktiveModus === 'lehrer' ? Object.keys(lehrerMeta) : datenRaeume);
         var sortierteListe = basisListe.slice().sort(sortiereAlphabetisch);
         container.innerHTML = sortierteListe.filter(function(i) { return i.toLowerCase().includes(term); }).map(function(item) {
@@ -737,15 +781,18 @@
 
     function zeigePlan() {
         if (!aktuellesObjekt) return;
-        document.getElementById('planObjektTitel').innerText = aktuellesObjekt;
+        var titelEl = document.getElementById('planObjektTitel');
+        if (titelEl) titelEl.innerText = aktuellesObjekt;
         setzeRefreshSpinner(istAktualisierungAktiv);
         aktualisierePlanAktionsIcons();
         var wochenDaten = getWochenTageDaten(schnelleWocheOffset);
-        document.getElementById('planWocheTitel').innerText = wochenDaten[0].titelDatum + " - " + wochenDaten[4].titelDatum + " " + wochenDaten[4].jahr + " (" + wochenDaten[0].wochenTyp + ")";
+        var wocheEl = document.getElementById('planWocheTitel');
+        if (wocheEl) wocheEl.innerText = wochenDaten[0].titelDatum + " - " + wochenDaten[4].titelDatum + " " + wochenDaten[4].jahr + " (" + wochenDaten[0].wochenTyp + ")";
 
         if (istRotanzeigeAktiv) {
             wartetAufRoteSchriftEndeFuerPlan = true;
             planSichtbarWarteschlange = zeigePlan;
+            setzePlanBereichSichtbar(false);
             zeigeScreen('planScreen');
             return;
         }
@@ -993,18 +1040,24 @@
     }
 
     function renderFreieRaeume() {
-        var tagIndex = parseInt(document.getElementById('frTagSelect').value, 10) || 0;
-        var auchBelegte = !!document.getElementById('frAuchBelegteCheck').checked;
-        document.getElementById('frStundeWert').innerText = String(frStundeAktuell);
+        var selEl = document.getElementById('frTagSelect');
+        var chkEl = document.getElementById('frAuchBelegteCheck');
+        var stEl = document.getElementById('frStundeWert');
+        var ktEl = document.getElementById('frKontextTitel');
+        var grid = document.getElementById('frRaeumeGrid');
+        if (!grid) return;
+
+        var tagIndex = selEl ? (parseInt(selEl.value, 10) || 0) : 0;
+        var auchBelegte = chkEl ? !!chkEl.checked : false;
+        if (stEl) stEl.innerText = String(frStundeAktuell);
         var wDaten = getWochenTageDaten(schnelleWocheOffset);
         var tagNamenLang = ["Mo.", "Di.", "Mi.", "Do.", "Fr."];
-        document.getElementById('frKontextTitel').innerText = tagNamenLang[tagIndex] + ", " + wDaten[tagIndex].titelDatum + " " + wDaten[tagIndex].jahr + " (" + wDaten[tagIndex].wochenTyp + ") - " + frStundeAktuell + ". Stunde";
+        if (ktEl) ktEl.innerText = tagNamenLang[tagIndex] + ", " + wDaten[tagIndex].titelDatum + " " + wDaten[tagIndex].jahr + " (" + wDaten[tagIndex].wochenTyp + ") - " + frStundeAktuell + ". Stunde";
 
         var belegtMap = getBelegteRaeumeFuerTagUndStunde(tagIndex, frStundeAktuell);
         var sortierteRaeume = datenRaeume.slice().sort(sortiereAlphabetisch);
         var liste = auchBelegte ? sortierteRaeume : sortierteRaeume.filter(function(r) { return !belegtMap[r]; });
 
-        var grid = document.getElementById('frRaeumeGrid');
         if (!liste.length) {
             grid.innerHTML = '<div style="grid-column: 1 / -1; color:#666; font-size:14px; padding:10px 0;">Keine freien Räume in dieser Stunde.</div>';
             return;
@@ -1017,15 +1070,18 @@
 
     function oeffneUnterrichtAuswahl() {
         if (!aktuellesObjekt) return;
-        document.getElementById('unterrichtScreenTitel').innerText = "Unterricht auswählen (" + (datenKlassen.indexOf(aktuellesObjekt) !== -1 ? "Klasse " + aktuellesObjekt : aktuellesObjekt) + ")";
-        document.getElementById('uAdminAddBar').style.display = istAdmin ? 'flex' : 'none';
+        var tEl = document.getElementById('unterrichtScreenTitel');
+        var bEl = document.getElementById('uAdminAddBar');
+        if (tEl) tEl.innerText = "Unterricht auswählen (" + (datenKlassen.indexOf(aktuellesObjekt) !== -1 ? "Klasse " + aktuellesObjekt : aktuellesObjekt) + ")";
+        if (bEl) bEl.style.display = istAdmin ? 'flex' : 'none';
         var liste = klassenUnterricht[aktuellesObjekt] || [], deaktivierte = userUnterrichtFilter[aktuellesObjekt] || [];
         tempUnterrichtSelection = liste.map(function(item) { return deaktivierte.indexOf(item.fach + "|" + getItemKuerzel(item)) === -1; });
         renderUnterrichtKarten(); zeigeScreen('unterrichtScreen');
     }
 
     function renderUnterrichtKarten() {
-        var container = document.getElementById('uKartenRaster'), liste = klassenUnterricht[aktuellesObjekt] || [];
+        var container = document.getElementById('uKartenRaster'); if (!container) return;
+        var liste = klassenUnterricht[aktuellesObjekt] || [];
         if (liste.length === 0) { container.innerHTML = '<div style="grid-column: 1/-1; text-align:center; color:#666; padding:30px;">Noch keine Fächer hinterlegt.</div>'; return; }
         container.innerHTML = liste.map(function(item, idx) {
             var checked = tempUnterrichtSelection[idx], kr = getItemKuerzel(item), zebra = (Math.floor(idx / 2) % 2 === 1) ? ' zebra-alt' : '';
@@ -1207,24 +1263,28 @@
         if (btn) { btn.disabled = false; btn.innerText = alterText; }
         if (!ok) { draftPlaene = backup; localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene)); aktualisiereAdminStatusAnzeige(); alert("Fehler beim Hochladen!"); return; }
         aktualisiereAdminStatusAnzeige();
-        if (document.getElementById('planScreen').classList.contains('active') && aktuellesObjekt) zeigePlan();
+        if (document.getElementById('planScreen') && document.getElementById('planScreen').classList.contains('active') && aktuellesObjekt) zeigePlan();
         alert("Alle Pläne erfolgreich veröffentlicht (" + zeitstempel + ")");
     }
 
     function closeModal() {
-        document.getElementById('infoModal').style.display = 'none';
-        document.getElementById('appleAlertContainer').style.display = 'none';
-        document.getElementById('modalBoxContainer').style.display = 'block';
-        document.getElementById('listenBlockPopupArea').style.display = 'none';
+        var modal = document.getElementById('infoModal');
+        var aBox = document.getElementById('appleAlertContainer');
+        var mBox = document.getElementById('modalBoxContainer');
+        var lBox = document.getElementById('listenBlockPopupArea');
+        if (modal) modal.style.display = 'none';
+        if (aBox) aBox.style.display = 'none';
+        if (mBox) mBox.style.display = 'block';
+        if (lBox) lBox.style.display = 'none';
     }
 
     async function ladeDatenAusCloud(manuell) {
         if (istGeradeAmSpeichern) return;
         try {
-            let response = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`, { cache: "no-store", headers: { "X-Master-Key": JSONBIN_MASTER_KEY } });
+            let response = await fetch("https://api.jsonbin.io/v3/b/" + JSONBIN_BIN_ID + "/latest", { cache: "no-store", headers: { "X-Master-Key": JSONBIN_MASTER_KEY } });
             if (!response.ok || istGeradeAmSpeichern) return;
             let data = await response.json();
-            if (!data.record) return;
+            if (!data || !data.record) return;
             var r = data.record, alterPlan = JSON.stringify(publishedPlaene), alterMeta = JSON.stringify(dayMeta);
 
             if (r.publishedPlaene) { publishedPlaene = r.publishedPlaene; localStorage.setItem('vpmobil24_published', JSON.stringify(publishedPlaene)); }
@@ -1245,13 +1305,13 @@
             if (r.raumPasswoerter && typeof r.raumPasswoerter === 'object') raumPasswoerter = JSON.parse(JSON.stringify(r.raumPasswoerter));
             sortiereListenUndSpeichereLokal();
 
-            if (document.getElementById('stammdatenScreen').classList.contains('active') && istStundenplanZugang) renderPasswortListen();
-            if (document.getElementById('auswahlScreen').classList.contains('active')) filterListe();
-            if (document.getElementById('freieRaeumeScreen').classList.contains('active')) renderFreieRaeume();
+            if (document.getElementById('stammdatenScreen') && document.getElementById('stammdatenScreen').classList.contains('active') && istStundenplanZugang) renderPasswortListen();
+            if (document.getElementById('auswahlScreen') && document.getElementById('auswahlScreen').classList.contains('active')) filterListe();
+            if (document.getElementById('freieRaeumeScreen') && document.getElementById('freieRaeumeScreen').classList.contains('active')) renderFreieRaeume();
             if (istAdmin) aktualisiereAdminStatusAnzeige();
             aktualisiereStartStatusZeilen();
 
-            if ((alterPlan !== JSON.stringify(publishedPlaene) || alterMeta !== JSON.stringify(dayMeta)) && document.getElementById('planScreen').classList.contains('active') && aktuellesObjekt && !istRotanzeigeAktiv) {
+            if ((alterPlan !== JSON.stringify(publishedPlaene) || alterMeta !== JSON.stringify(dayMeta)) && document.getElementById('planScreen') && document.getElementById('planScreen').classList.contains('active') && aktuellesObjekt && !istRotanzeigeAktiv) {
                 zeigePlan();
             }
         } catch (e) { console.error("Cloud-Ladefehler:", e); }
@@ -1260,7 +1320,7 @@
     async function speichereDatenInCloud() {
         istGeradeAmSpeichern = true;
         try {
-            let response = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`, {
+            let response = await fetch("https://api.jsonbin.io/v3/b/" + JSONBIN_BIN_ID, {
                 method: "PUT",
                 headers: { "Content-Type": "application/json", "X-Master-Key": JSONBIN_MASTER_KEY },
                 body: JSON.stringify({
@@ -1282,22 +1342,34 @@
         setzeRoteSchriftAktiv(false);
     }
 
-    window.addEventListener('DOMContentLoaded', async () => {
+    function starteAppInitialisierung() {
         initialisiereAppIconsUndManifest();
         sortiereListenUndSpeichereLokal();
         wendeZugangFuerSchuleAn(aktiveSchuleId);
-        aktualisiereSucheZeitstempel(); erstelleFavoritenRaster(); aktualisiereAdminStatusAnzeige(); aktualisiereStartStatusZeilen();
-        if (!istEingeloggt) oeffneZugangFuerSchule(aktiveSchuleId); else zeigeScreen('hauptmenueScreen');
-        await fuehreAutomatischenDownloadAus();
+        aktualisiereSucheZeitstempel();
+        erstelleFavoritenRaster();
+        aktualisiereAdminStatusAnzeige();
+        aktualisiereStartStatusZeilen();
+        if (!istEingeloggt) oeffneZugangFuerSchule(aktiveSchuleId);
+        else zeigeScreen('hauptmenueScreen');
+
+        fuehreAutomatischenDownloadAus();
         setInterval(fuehreAutomatischenDownloadAus, 60000);
-        document.addEventListener("visibilitychange", async () => {
+
+        document.addEventListener("visibilitychange", function() {
             if (document.visibilityState === "visible") {
-                await fuehreAutomatischenDownloadAus();
+                fuehreAutomatischenDownloadAus();
             } else {
                 leereDownloadAnzeigeBeimVerlassen();
             }
         });
         window.addEventListener("pagehide", leereDownloadAnzeigeBeimVerlassen);
         window.addEventListener("beforeunload", leereDownloadAnzeigeBeimVerlassen);
-    });
+    }
+
+    if (document.readyState === "loading") {
+        window.addEventListener("DOMContentLoaded", starteAppInitialisierung);
+    } else {
+        starteAppInitialisierung();
+    }
 </script>
