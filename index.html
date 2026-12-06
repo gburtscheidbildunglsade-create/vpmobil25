@@ -75,7 +75,6 @@
     var geseheneExportTokens = JSON.parse(localStorage.getItem('vpmobil24_seen_export_tokens') || '[]');
     var lastSearchTime = localStorage.getItem('vpmobil24_last_search_time') || '';
 
-    // Nur im Arbeitsspeicher für die aktuelle Sitzung — beim Verlassen oder Refresh weg
     var sessionZuletztHeruntergeladenZeit = '';
     var istRotanzeigeAktiv = false;
     var istAktualisierungAktiv = false;
@@ -116,8 +115,6 @@
         }
         wartetAufRoteSchriftEndeFuerPlan = true;
         planSichtbarWarteschlange = renderFn;
-        var wrapper = document.getElementById('planContentWrapper');
-        if (wrapper) wrapper.style.visibility = 'hidden';
     }
 
     function renderRefreshIconHtml(spinning) {
@@ -139,16 +136,10 @@
         if (istAktualisierungAktiv) return;
         setzeRefreshSpinner(true);
         setzeRoteSchriftAktiv(true);
-        var wrapper = document.getElementById('planContentWrapper');
-        if (wrapper) wrapper.style.visibility = 'hidden';
-
         await ladeDatenAusCloud(true);
         sessionZuletztHeruntergeladenZeit = getUhrzeitKurz();
-
         setzeRefreshSpinner(false);
         setzeRoteSchriftAktiv(false);
-
-        if (wrapper) wrapper.style.visibility = 'visible';
         if (aktuellesObjekt) zeigePlan();
     }
 
@@ -442,7 +433,8 @@
 
     function zeigeScreen(screenId) {
         document.querySelectorAll('.screen').forEach(function(s) { s.classList.remove('active'); });
-        document.getElementById(screenId).classList.add('active');
+        var target = document.getElementById(screenId);
+        if (target) target.classList.add('active');
         if (screenId === 'hauptmenueScreen') {
             aktualisiereSchulHeader(); erstelleFavoritenRaster(); aktualisiereAdminStatusAnzeige(); aktualisiereStartStatusZeilen();
         }
@@ -469,7 +461,8 @@
     }
 
     function erstelleFavoritenRaster() {
-        var raster = document.getElementById('favoritenRaster'); raster.innerHTML = '';
+        var raster = document.getElementById('favoritenRaster'); if (!raster) return;
+        raster.innerHTML = '';
         var sichtbareFavs = favoriten.filter(function(f) { return !(istSchueler && f.modus !== 'klassen'); });
         for (var i = 0; i < 5; i++) {
             var fav = sichtbareFavs[i] || null;
@@ -507,16 +500,19 @@
     function wechselTab(modus) {
         if (istSchueler && modus !== 'klassen') return;
         aktuellerModus = modus;
-        ['tabLehrerHead', 'tabKlassenHead', 'tabRaeumeHead'].forEach(function(id) { document.getElementById(id).classList.remove('active', 'disabled'); });
+        ['tabLehrerHead', 'tabKlassenHead', 'tabRaeumeHead'].forEach(function(id) {
+            var el = document.getElementById(id);
+            if (el) el.classList.remove('active', 'disabled');
+        });
         if (istSchueler) {
-            document.getElementById('tabLehrerHead').classList.add('disabled');
-            document.getElementById('tabRaeumeHead').classList.add('disabled');
-            document.getElementById('tabKlassenHead').classList.add('active');
+            var tl = document.getElementById('tabLehrerHead'); if (tl) tl.classList.add('disabled');
+            var tr = document.getElementById('tabRaeumeHead'); if (tr) tr.classList.add('disabled');
+            var tk = document.getElementById('tabKlassenHead'); if (tk) tk.classList.add('active');
             aktuellerModus = 'klassen';
         } else {
-            if (modus === 'lehrer') document.getElementById('tabLehrerHead').classList.add('active');
-            if (modus === 'klassen') document.getElementById('tabKlassenHead').classList.add('active');
-            if (modus === 'raeume') document.getElementById('tabRaeumeHead').classList.add('active');
+            if (modus === 'lehrer') { var elL = document.getElementById('tabLehrerHead'); if (elL) elL.classList.add('active'); }
+            if (modus === 'klassen') { var elK = document.getElementById('tabKlassenHead'); if (elK) elK.classList.add('active'); }
+            if (modus === 'raeume') { var elR = document.getElementById('tabRaeumeHead'); if (elR) elR.classList.add('active'); }
         }
         filterListe();
     }
@@ -746,36 +742,33 @@
         aktualisierePlanAktionsIcons();
         var wochenDaten = getWochenTageDaten(schnelleWocheOffset);
         document.getElementById('planWocheTitel').innerText = wochenDaten[0].titelDatum + " - " + wochenDaten[4].titelDatum + " " + wochenDaten[4].jahr + " (" + wochenDaten[0].wochenTyp + ")";
-        var planKey = getKlassenPlanKey(), aktiverPlanDaten = istAdmin ? (draftPlaene[planKey] || publishedPlaene[planKey] || {}) : (publishedPlaene[planKey] || {});
-
-        var tabEl = document.getElementById('planWochenTabelle');
-        var kompEl = document.getElementById('lehrerKompaktContainer');
-        var wrapper = document.getElementById('planContentWrapper');
 
         if (istRotanzeigeAktiv) {
             wartetAufRoteSchriftEndeFuerPlan = true;
             planSichtbarWarteschlange = zeigePlan;
-            if (wrapper) wrapper.style.visibility = 'hidden';
             zeigeScreen('planScreen');
             return;
         }
 
-        if (wrapper) wrapper.style.visibility = 'visible';
+        var planKey = getKlassenPlanKey(), aktiverPlanDaten = istAdmin ? (draftPlaene[planKey] || publishedPlaene[planKey] || {}) : (publishedPlaene[planKey] || {});
+        var tabEl = document.getElementById('planWochenTabelle');
+        var kompEl = document.getElementById('lehrerKompaktContainer');
 
         if (kompaktListenAnsicht) {
-            tabEl.style.display = 'none';
-            kompEl.style.display = 'block';
+            if (tabEl) tabEl.style.display = 'none';
+            if (kompEl) kompEl.style.display = 'block';
             renderKompaktListenAnsicht(wochenDaten, planKey, aktiverPlanDaten);
             zeigeScreen('planScreen');
             return;
         }
 
-        tabEl.style.display = 'table';
-        kompEl.style.display = 'none';
+        if (tabEl) tabEl.style.display = 'table';
+        if (kompEl) kompEl.style.display = 'none';
 
         for (var t = 0; t < 5; t++) {
             var meta = dayMeta[getDayMetaKey(t)] || { exportTime: "", info: "" };
-            document.getElementById('th_' + t).innerHTML = '<div class="day-box">' + renderInfoIconHtml(!!meta.info) + '<span class="day-name">' + wochenDaten[t].kurz + '</span><span class="day-date">' + wochenDaten[t].datum + '</span><span class="day-export-time">' + (meta.exportTime || '&nbsp;') + '</span></div>';
+            var th = document.getElementById('th_' + t);
+            if (th) th.innerHTML = '<div class="day-box">' + renderInfoIconHtml(!!meta.info) + '<span class="day-name">' + wochenDaten[t].kurz + '</span><span class="day-date">' + wochenDaten[t].datum + '</span><span class="day-export-time">' + (meta.exportTime || '&nbsp;') + '</span></div>';
         }
         zeigeScreen('planScreen');
 
@@ -789,16 +782,19 @@
             });
         }
         var sichtbareZeiten = istAdmin ? stundenZeiten : stundenZeiten.filter(function(s) { return s.stunde <= maxStunde; });
-        document.getElementById('stundenRasterKoerper').innerHTML = sichtbareZeiten.map(function(s) {
-            var tds = '';
-            for (var tag = 0; tag < 5; tag++) {
-                var cellKey = s.stunde + '_' + tag, blockDaten = normalisiereBlockDaten(aktiverPlanDaten[cellKey] || null);
-                if (blockDaten && !hatPausenaufsicht(blockDaten) && !istBlockSichtbarFuerNutzer(blockDaten)) blockDaten = null;
-                var pubBlock = normalisiereBlockDaten((publishedPlaene[planKey] && publishedPlaene[planKey][cellKey]) || null);
-                tds += '<td class="slot-cell">' + renderBlockHtml(blockDaten, cellKey, istAdmin && (JSON.stringify(blockDaten) !== JSON.stringify(pubBlock))) + '</td>';
-            }
-            return '<tr><td class="hour-col-td"><div class="hour-col"><span class="time-top">' + s.start + '</span><span class="hour-num">' + s.stunde + '</span><span class="time-bot">' + s.ende + '</span></div></td>' + tds + '</tr>';
-        }).join('');
+        var tbody = document.getElementById('stundenRasterKoerper');
+        if (tbody) {
+            tbody.innerHTML = sichtbareZeiten.map(function(s) {
+                var tds = '';
+                for (var tag = 0; tag < 5; tag++) {
+                    var cellKey = s.stunde + '_' + tag, blockDaten = normalisiereBlockDaten(aktiverPlanDaten[cellKey] || null);
+                    if (blockDaten && !hatPausenaufsicht(blockDaten) && !istBlockSichtbarFuerNutzer(blockDaten)) blockDaten = null;
+                    var pubBlock = normalisiereBlockDaten((publishedPlaene[planKey] && publishedPlaene[planKey][cellKey]) || null);
+                    tds += '<td class="slot-cell">' + renderBlockHtml(blockDaten, cellKey, istAdmin && (JSON.stringify(blockDaten) !== JSON.stringify(pubBlock))) + '</td>';
+                }
+                return '<tr><td class="hour-col-td"><div class="hour-col"><span class="time-top">' + s.start + '</span><span class="hour-num">' + s.stunde + '</span><span class="time-bot">' + s.ende + '</span></div></td>' + tds + '</tr>';
+            }).join('');
+        }
     }
 
     function renderKompaktListenAnsicht(wochenDaten, planKey, aktiverPlanDaten) {
@@ -851,7 +847,8 @@
                     rowsHtml + '</div>';
             }
         }
-        document.getElementById('lehrerKompaktContainer').innerHTML = html || '<div style="text-align:center; padding:20px; color:#222;">Keine Einträge in dieser Woche.</div>';
+        var kompContainer = document.getElementById('lehrerKompaktContainer');
+        if (kompContainer) kompContainer.innerHTML = html || '<div style="text-align:center; padding:20px; color:#222;">Keine Einträge in dieser Woche.</div>';
     }
 
     function klickeKompaktBlock(cellKey, blockSlot) {
