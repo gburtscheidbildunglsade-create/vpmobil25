@@ -2120,9 +2120,18 @@
         return !!(window.firestoreBridge && window.firestoreBridge.isReady());
     }
 
+    function fuehrePlaeneZusammen(lokalObj, cloudObj) {
+        var ergebnis = JSON.parse(JSON.stringify(lokalObj || {}));
+        if (!cloudObj || typeof cloudObj !== 'object') return ergebnis;
+        Object.keys(cloudObj).forEach(function(planKey) {
+            ergebnis[planKey] = JSON.parse(JSON.stringify(cloudObj[planKey] || {}));
+        });
+        return ergebnis;
+    }
+
     async function ladeDatenAusCloud(manuell) {
         if (istGeradeAmSpeichern) return;
-        var ready = await warteAufFirestore(300);
+        var ready = await warteAufFirestore(600);
         if (!ready || istGeradeAmSpeichern) return;
         try {
             var docData = await window.firestoreBridge.readDoc(FIREBASE_COLLECTION, FIREBASE_DOC_ID);
@@ -2134,8 +2143,8 @@
             var alterPlan = JSON.stringify(publishedPlaene);
             var alterMeta = JSON.stringify(dayMeta);
 
-            if (r.publishedPlaene) {
-                publishedPlaene = r.publishedPlaene;
+            if (r.publishedPlaene && typeof r.publishedPlaene === 'object') {
+                publishedPlaene = fuehrePlaeneZusammen(publishedPlaene, r.publishedPlaene);
                 localStorage.setItem('vpmobil24_published', JSON.stringify(publishedPlaene));
             }
             if (r.lastPublishedAt) { lastPublishedAt = r.lastPublishedAt; localStorage.setItem('vpmobil24_last_published_at', lastPublishedAt); }
@@ -2163,14 +2172,14 @@
             if (istAdmin) aktualisiereAdminStatusAnzeige();
             aktualisiereStartStatusZeilen();
 
-            if ((alterPlan !== JSON.stringify(publishedPlaene) || alterMeta !== JSON.stringify(dayMeta)) && document.getElementById('planScreen').classList.contains('active') && aktuellesObjekt) zeigePlan();
+            if ((alterPlan !== JSON.stringify(publishedPlaene) || alterMeta !== JSON.stringify(dayMeta) || manuell) && document.getElementById('planScreen').classList.contains('active') && aktuellesObjekt) zeigePlan();
         } catch (e) {
             console.error("Firebase Ladefehler:", e);
         }
     }
 
     async function speichereDatenInCloud() {
-        var ready = await warteAufFirestore(200);
+        var ready = await warteAufFirestore(600);
         if (!ready) {
             console.warn("Firebase ist noch nicht bereit – Daten wurden lokal gespeichert.");
             return false;
@@ -2205,7 +2214,7 @@
     }
 
     async function migriereLokaleDatenNachFirebase() {
-        var ready = await warteAufFirestore(400);
+        var ready = await warteAufFirestore(600);
         if (!ready) {
             alert("Firebase konnte nicht initialisiert werden.");
             return;
