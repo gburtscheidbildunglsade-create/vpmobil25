@@ -29,14 +29,14 @@
         .user-filter-icon { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #486ca8; background-color: rgba(255, 255, 255, 0.25); display: inline-flex; align-items: center; justify-content: center; color: #3f639e; cursor: pointer; padding: 0; font-family: var(--ios-font); }
         .free-rooms-loupe-btn { background: none; border: none; padding: 2px 4px; margin: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-family: var(--ios-font); }
         .status-dot { width: 22px; height: 22px; background-color: transparent; border: 1.8px solid #34c759; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; color: #34c759; font-family: var(--ios-font); }
-        .refresh-btn-icon { cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: #2f66e8; }
+        .refresh-btn-icon { cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: #2f66e8; background: none; border: none; padding: 0; }
 
         /* STARTSEITE */
         #hauptmenueScreen { background-color: #ffffff; min-height: 100vh; padding-bottom: 24px; }
         .home-top-header { background-color: #ffffff; height: 46px; display: flex; align-items: center; justify-content: center; position: relative; border-bottom: 1px solid #e5e5ea; }
         .home-app-title { font-size: 17px; font-weight: 700; color: #000000; display: inline-flex; align-items: center; gap: 7px; }
         .home-title-logo { width: 22px; height: 22px; border-radius: 5px; display: inline-block; vertical-align: middle; }
-        .home-burger { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); cursor: pointer; padding: 6px; display: inline-flex; align-items: center; justify-content: center; }
+        .home-burger { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); cursor: pointer; padding: 6px; display: inline-flex; align-items: center; justify-content: center; background: none; border: none; }
         .home-blue-banner { background-color: #3b73e8; color: #ffffff; text-align: center; padding: 10px 12px; line-height: 1.25; }
         .home-school-title { font-size: 16px; font-weight: 700; color: #ffffff; }
         .home-content { padding: 14px 12px 10px 12px; }
@@ -313,11 +313,11 @@
             <img id="headerLogoImg" class="home-title-logo" alt="Vplan25 Logo">
             <span>Vplan25</span>
         </span>
-        <span class="home-burger" onclick="zeigeScreen('einstellungenScreen')" title="Menü">
+        <button type="button" class="home-burger" onclick="zeigeScreen('einstellungenScreen')" title="Menü">
             <svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="#3b73e8" stroke-width="1.8" stroke-linecap="round">
                 <line x1="2" y1="3" x2="20" y2="3"></line><line x1="2" y1="8" x2="20" y2="8"></line><line x1="2" y1="13" x2="20" y2="13"></line>
             </svg>
-        </span>
+        </button>
     </div>
     <div class="home-blue-banner"><div class="home-school-title" id="schulBannerText">Schule 1</div></div>
     <div class="home-content">
@@ -362,7 +362,7 @@
 <!-- PASSWORTVERWALTUNG -->
 <div id="stammdatenScreen" class="screen">
     <div class="ios-top-nav">
-        <span class="ios-link" onclick="zeigeScreen('hauptmenueScreen')"><span class="ios-chevron-back">&lsaquo;</span></span>
+        <button type="button" class="ios-link" onclick="zeigeScreen('hauptmenueScreen')"><span class="ios-chevron-back">&lsaquo;</span></button>
         <span style="font-weight:700;">Passwörter verwalten</span>
         <span style="width:28px;"></span>
     </div>
@@ -421,7 +421,7 @@
 
 <div id="einstellungenScreen" class="screen">
     <div class="ios-top-nav">
-        <span class="ios-link" onclick="zeigeScreen('hauptmenueScreen')"><span class="ios-chevron-back">&lsaquo;</span></span>
+        <button type="button" class="ios-link" onclick="zeigeScreen('hauptmenueScreen')"><span class="ios-chevron-back">&lsaquo;</span></button>
         <span style="font-weight:700;">Einstellungen</span>
         <span style="width: 28px;"></span>
     </div>
@@ -448,17 +448,17 @@
 <div id="planScreen" class="screen">
     <div class="ios-top-nav">
         <div style="display:flex; align-items:center; gap:14px;">
-            <span class="ios-link" onclick="zeigeScreen('hauptmenueScreen')">Start</span>
-            <span class="ios-link" onclick="zeigeAuswahl(aktuellerModus, false)" title="Auswahl suchen">
+            <button type="button" class="ios-link" onclick="zeigeScreen('hauptmenueScreen')">Start</button>
+            <button type="button" class="ios-link" onclick="zeigeAuswahl(aktuellerModus, false)" title="Auswahl suchen">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2f66e8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="10.5" cy="10.5" r="7"></circle>
                     <line x1="15.8" y1="15.8" x2="21" y2="21"></line>
                 </svg>
-            </span>
-            <span class="ios-link" onclick="wocheWechseln(-1)" style="font-size:22px;">&lsaquo;</span>
+            </button>
+            <button type="button" class="ios-link" onclick="wocheWechseln(-1)" style="font-size:22px;">&lsaquo;</button>
         </div>
         <div class="ios-week-title" id="planWocheTitel">5. Dez. - 11. Dez. 2026 (A)</div>
-        <div><span class="ios-link" onclick="wocheWechseln(1)" style="font-size:22px;">&rsaquo;</span></div>
+        <div><button type="button" class="ios-link" onclick="wocheWechseln(1)" style="font-size:22px;">&rsaquo;</button></div>
     </div>
     <div class="blue-sub-bar">
         <div class="sub-bar-left">
@@ -479,12 +479,12 @@
             <span id="planObjektTitel">06/1</span>
             <span id="planActionIconsSlot" style="display:inline-flex; align-items:center; gap:8px;"></span>
         </div>
-        <span class="refresh-btn-icon" onclick="ladeDatenAusCloud(true)" title="Aktualisieren">
+        <button type="button" class="refresh-btn-icon" onclick="ladeDatenAusCloud(true)" title="Aktualisieren">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2f66e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
                 <polyline points="21 3 21 9 15 9"></polyline>
             </svg>
-        </span>
+        </button>
     </div>
     <div class="plan-wrapper" id="planContentWrapper">
         <table class="schedule-table" id="planWochenTabelle">
@@ -617,13 +617,13 @@
                 <label style="font-size:12px; font-weight:700; color:#666;">Popup Text:</label>
                 <input type="text" id="editInfo" class="modal-input">
             </div>
-            <button class="modal-btn" style="background:#34c759; margin-top:12px;" onclick="speichereEntwurfBlock()">Entwurf speichern</button>
-            <button class="modal-btn" style="background:#ff3b30;" onclick="loescheEntwurfBlock()">Entwurf löschen</button>
+            <button type="button" class="modal-btn" style="background:#34c759; margin-top:12px;" onclick="speichereEntwurfBlock()">Entwurf speichern</button>
+            <button type="button" class="modal-btn" style="background:#ff3b30;" onclick="loescheEntwurfBlock()">Entwurf löschen</button>
         </div>
         <div id="adminTagArea" style="display:none;">
             <label style="font-size:12px; font-weight:700; color:#666;">Tages-Info:</label>
             <textarea id="editTagInfo" class="modal-input" rows="3"></textarea>
-            <button class="modal-btn" style="background:#34c759; margin-top:8px;" onclick="speichereTagInfo()">Tages-Info speichern</button>
+            <button type="button" class="modal-btn" style="background:#34c759; margin-top:8px;" onclick="speichereTagInfo()">Tages-Info speichern</button>
         </div>
         <div id="adminUnterrichtEditArea" style="display:none;">
             <label style="font-size:12px; font-weight:700; color:#666;">Kürzel:</label>
@@ -632,9 +632,9 @@
             <input type="text" id="editUName" class="modal-input">
             <label style="font-size:12px; font-weight:700; color:#666; margin-top:8px; display:block;">Passwort:</label>
             <input type="password" id="editUPasswort" class="modal-input">
-            <button class="modal-btn" style="background:#34c759;" onclick="speichereUnterrichtEdit()">Speichern</button>
+            <button type="button" class="modal-btn" style="background:#34c759;" onclick="speichereUnterrichtEdit()">Speichern</button>
         </div>
-        <button class="modal-btn" id="modalCloseBtn" style="background:#8e8e93; margin-top:10px;" onclick="closeModal()">Schließen</button>
+        <button type="button" class="modal-btn" id="modalCloseBtn" style="background:#8e8e93; margin-top:10px;" onclick="closeModal()">Schließen</button>
     </div>
     <div class="modal-content apple-alert" id="appleAlertContainer" style="display:none;">
         <div class="apple-alert-body" id="appleAlertMessage"></div>
@@ -957,9 +957,9 @@
 
     async function oeffnePasswortVerwaltung() {
         if (!istStundenplanZugang) return;
-        await ladeDatenAusCloud(true);
         renderPasswortListen();
         zeigeScreen('stammdatenScreen');
+        ladeDatenAusCloud(true);
     }
 
     function renderPasswortListen() {
@@ -1034,9 +1034,8 @@
         zeigeScreen(passwortRueckkehrScreenId || 'hauptmenueScreen');
     }
 
-    async function pruefeObjektZugriffUndAusfuehren(name, modus, onSuccess) {
+    function pruefeObjektZugriffUndAusfuehren(name, modus, onSuccess) {
         if (istAdmin || istSekretariat || istStundenplanZugang) { onSuccess(); return; }
-        await ladeDatenAusCloud(false);
         var pwErforderlich = getBenoetigtesObjektPasswort(name, modus);
         var lockKey = modus + ":" + name + ":" + pwErforderlich;
         if (!pwErforderlich || freigeschalteteObjekte.indexOf(lockKey) !== -1) { onSuccess(); return; }
@@ -1054,9 +1053,8 @@
         setTimeout(function() { inp.focus(); }, 60);
     }
 
-    async function pruefeObjektPasswort() {
+    function pruefeObjektPasswort() {
         if (!pendingObjektCallback) return;
-        await ladeDatenAusCloud(false);
         var eingegeben = document.getElementById('objektPasswortInput').value.trim();
         var richtig = getBenoetigtesObjektPasswort(pendingObjektCallback.name, pendingObjektCallback.modus);
         if (!richtig) {
@@ -1084,7 +1082,8 @@
 
     function zeigeScreen(screenId) {
         document.querySelectorAll('.screen').forEach(function(s) { s.classList.remove('active'); });
-        document.getElementById(screenId).classList.add('active');
+        var target = document.getElementById(screenId);
+        if (target) target.classList.add('active');
         if (screenId === 'hauptmenueScreen') {
             aktualisiereSchulHeader(); erstelleFavoritenRaster(); aktualisiereAdminStatusAnzeige(); aktualisiereStartStatusZeilen();
         }
@@ -1111,26 +1110,80 @@
     }
 
     function erstelleFavoritenRaster() {
-        var raster = document.getElementById('favoritenRaster'); raster.innerHTML = '';
-        var sichtbareFavs = favoriten.filter(function(f) { return !(istSchueler && f.modus !== 'klassen'); });
+        var raster = document.getElementById('favoritenRaster');
+        if (!raster) return;
+        raster.innerHTML = '';
+
+        var sichtbareFavs = favoriten.filter(function(f) {
+            return !(istSchueler && f.modus !== 'klassen');
+        });
+
         for (var i = 0; i < 5; i++) {
             var fav = sichtbareFavs[i] || null;
+            var tile = document.createElement('div');
+
             if (fav) {
                 var realIdx = favoriten.indexOf(fav);
-                raster.innerHTML += '<div class="fav-tile filled" onclick="ladePlanAnsicht(\'' + fav.name + '\', \'' + fav.modus + '\')"><span class="fav-remove-x" onclick="event.stopPropagation(); loescheFavoriten(' + realIdx + ')">&times;</span><span class="fav-star">&#9734;</span><span class="fav-label">' + fav.name + '</span></div>';
+                tile.className = 'fav-tile filled';
+                tile.innerHTML =
+                    '<span class="fav-remove-x">&times;</span>' +
+                    '<span class="fav-star">&#9734;</span>' +
+                    '<span class="fav-label"></span>';
+                tile.querySelector('.fav-label').textContent = fav.name;
+
+                var removeBtn = tile.querySelector('.fav-remove-x');
+                removeBtn.addEventListener('click', (function(idx) {
+                    return function(ev) {
+                        ev.stopPropagation();
+                        loescheFavoriten(idx);
+                    };
+                })(realIdx));
+
+                tile.addEventListener('click', (function(item) {
+                    return function() {
+                        ladePlanAnsicht(item.name, item.modus);
+                    };
+                })(fav));
             } else {
-                raster.innerHTML += '<div class="fav-tile" onclick="oeffneFavoritAuswahl(' + i + ')"><span class="fav-remove-x" onclick="event.stopPropagation(); oeffneFavoritAuswahl(' + i + ')">&times;</span><span class="fav-star">&#9734;</span><span class="fav-label">Favorit festlegen</span></div>';
+                tile.className = 'fav-tile';
+                tile.innerHTML =
+                    '<span class="fav-remove-x">&times;</span>' +
+                    '<span class="fav-star">&#9734;</span>' +
+                    '<span class="fav-label">Favorit festlegen</span>';
+
+                var clearBtn = tile.querySelector('.fav-remove-x');
+                clearBtn.addEventListener('click', (function(slot) {
+                    return function(ev) {
+                        ev.stopPropagation();
+                        oeffneFavoritAuswahl(slot);
+                    };
+                })(i));
+
+                tile.addEventListener('click', (function(slot) {
+                    return function() {
+                        oeffneFavoritAuswahl(slot);
+                    };
+                })(i));
             }
+
+            raster.appendChild(tile);
         }
-        raster.innerHTML += '<div class="fav-tile search-tile" onclick="zeigeAuswahl(istSchueler ? \'klassen\' : aktuellerModus, false)">' +
+
+        var searchTile = document.createElement('div');
+        searchTile.className = 'fav-tile search-tile';
+        searchTile.innerHTML =
             '<span class="fav-search-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"></circle><line x1="15.8" y1="15.8" x2="21" y2="21"></line></svg></span>' +
-            '<span class="fav-label">Plan anzeigen</span></div>';
+            '<span class="fav-label">Plan anzeigen</span>';
+        searchTile.addEventListener('click', function() {
+            zeigeAuswahl(istSchueler ? 'klassen' : aktuellerModus, false);
+        });
+        raster.appendChild(searchTile);
     }
 
     function loescheFavoriten(index) { favoriten.splice(index, 1); speichereFavoritenLokal(); erstelleFavoritenRaster(); }
     function oeffneFavoritAuswahl(slotIndex) { aktiverFavoritSlotIndex = slotIndex; zeigeAuswahl(istSchueler ? 'klassen' : aktuellerModus, true); }
 
-    async function zeigeAuswahl(modus, alsFavorit) {
+    function zeigeAuswahl(modus, alsFavorit) {
         if (!istEingeloggt) { oeffneZugangFuerSchule(aktiveSchuleId); return; }
         var aktiverScreen = document.querySelector('.screen.active');
         if (aktiverScreen && aktiverScreen.id !== 'auswahlScreen' && aktiverScreen.id !== 'objektPasswortScreen') auswahlRueckkehrScreenId = aktiverScreen.id;
@@ -1139,9 +1192,9 @@
         if (istSchueler && modus !== 'klassen') modus = 'klassen';
         aktuellerModus = modus || 'klassen';
         aktualisiereSchulHeader();
-        await ladeDatenAusCloud(false);
         zeigeScreen('auswahlScreen');
         wechselTab(aktuellerModus);
+        ladeDatenAusCloud(false);
     }
 
     function schliesseAuswahlScreen() { auswahlAlsFavoritModus = false; aktiverFavoritSlotIndex = null; zeigeScreen(auswahlRueckkehrScreenId || 'hauptmenueScreen'); }
@@ -1167,9 +1220,17 @@
         var term = document.getElementById('suchFeld').value.toLowerCase(), container = document.getElementById('auswahlListe'), aktiveModus = istSchueler ? 'klassen' : aktuellerModus;
         var basisListe = aktiveModus === 'klassen' ? datenKlassen : (aktiveModus === 'lehrer' ? Object.keys(lehrerMeta) : datenRaeume);
         var sortierteListe = basisListe.slice().sort(sortiereAlphabetisch);
-        container.innerHTML = sortierteListe.filter(function(i) { return i.toLowerCase().includes(term); }).map(function(item) {
-            return '<div class="auswahl-list-item" onclick="waehleAuswahlEintrag(\'' + item + '\', \'' + aktiveModus + '\')"><span>' + item + '</span><span class="auswahl-chevron">&rsaquo;</span></div>';
-        }).join('');
+        container.innerHTML = '';
+        sortierteListe.filter(function(i) { return i.toLowerCase().includes(term); }).forEach(function(item) {
+            var row = document.createElement('div');
+            row.className = 'auswahl-list-item';
+            row.innerHTML = '<span></span><span class="auswahl-chevron">&rsaquo;</span>';
+            row.firstChild.textContent = item;
+            row.addEventListener('click', function() {
+                waehleAuswahlEintrag(item, aktiveModus);
+            });
+            container.appendChild(row);
+        });
     }
 
     function waehleAuswahlEintrag(name, modus) {
@@ -1638,10 +1699,17 @@
             grid.innerHTML = '<div style="grid-column: 1 / -1; color:#666; font-size:14px; padding:10px 0;">Keine freien Räume in dieser Stunde.</div>';
             return;
         }
-        grid.innerHTML = liste.map(function(rm) {
+        grid.innerHTML = '';
+        liste.forEach(function(rm) {
             var istBelegt = !!belegtMap[rm];
-            return '<div class="fr-room-cell' + (istBelegt ? ' occupied-room' : '') + '" onclick="ladePlanAnsicht(\'' + rm + '\', \'raeume\', schnelleWocheOffset)">' + rm + '</div>';
-        }).join('');
+            var cell = document.createElement('div');
+            cell.className = 'fr-room-cell' + (istBelegt ? ' occupied-room' : '');
+            cell.textContent = rm;
+            cell.addEventListener('click', function() {
+                ladePlanAnsicht(rm, 'raeume', schnelleWocheOffset);
+            });
+            grid.appendChild(cell);
+        });
     }
 
     function oeffneUnterrichtAuswahl() {
@@ -1854,7 +1922,7 @@
     // =========================================================================
     async function warteAufFirestore(maxMs) {
         var start = Date.now();
-        while (!window.firestoreBridge && (Date.now() - start) < (maxMs || 2500)) {
+        while (!window.firestoreBridge && (Date.now() - start) < (maxMs || 1500)) {
             await new Promise(function(r) { setTimeout(r, 50); });
         }
         return !!(window.firestoreBridge && window.firestoreBridge.isReady());
@@ -1862,7 +1930,7 @@
 
     async function ladeDatenAusCloud(manuell) {
         if (istGeradeAmSpeichern) return;
-        var ready = await warteAufFirestore(2000);
+        var ready = await warteAufFirestore(1200);
         if (!ready || istGeradeAmSpeichern) return;
         try {
             var docData = await window.firestoreBridge.readDoc(FIREBASE_COLLECTION, FIREBASE_DOC_ID);
@@ -1905,7 +1973,7 @@
     }
 
     async function speichereDatenInCloud() {
-        var ready = await warteAufFirestore(2000);
+        var ready = await warteAufFirestore(1500);
         if (!ready) {
             console.warn("Firebase ist noch nicht bereit – Daten wurden lokal gespeichert.");
             return false;
@@ -1940,7 +2008,7 @@
     }
 
     async function migriereLokaleDatenNachFirebase() {
-        var ready = await warteAufFirestore(2500);
+        var ready = await warteAufFirestore(2000);
         if (!ready) {
             alert("Firebase konnte nicht initialisiert werden.");
             return;
