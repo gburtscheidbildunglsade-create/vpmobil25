@@ -115,7 +115,7 @@
         .settings-item:last-child { border-bottom: none; }
         .settings-header-title { font-size: 12px; color: #666; margin-bottom: 6px; font-weight: 700; text-transform: uppercase; padding-left: 5px; }
 
-        /* STUNDENPLAN SCREEN (Exakte Block-Schrift wie Vorlage, Feldgrößen unverändert) */
+        /* STUNDENPLAN SCREEN */
         #planScreen { background-color: #9cb6d4; min-height: 100vh; padding-bottom: 40px; font-family: var(--bits-sans); letter-spacing: -0.025em; }
         .plan-wrapper { padding: 8px 6px; overflow-x: auto; }
         .schedule-table { width: auto; border-collapse: separate; border-spacing: 3px; table-layout: fixed; font-family: var(--bits-sans); }
@@ -134,7 +134,6 @@
         .lesson-box.empty-slot { background-color: transparent; box-shadow: none; }
         .lesson-box.draft-slot { border: 1.5px dashed #e67e22; background-color: #fffaf0; }
 
-        /* Flache graue Aufsichtsleiste unten am Slot */
         .aufsicht-strip { background-color: #b4b6bc; color: #111111; border-radius: 4px; width: 64px; height: 22px; padding: 0 4px; margin-top: 3px; display: flex; align-items: center; justify-content: flex-start; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: var(--bits-sans); }
         .aufsicht-strip-text { font-size: 11px; line-height: 1; font-weight: 400; color: #111111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; text-align: left; font-family: var(--bits-sans); letter-spacing: -0.025em; }
 
@@ -145,7 +144,6 @@
         .lesson-line-2 { font-size: 13px; color: #000000; font-weight: 700; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.18; font-family: var(--bits-sans); letter-spacing: -0.025em; }
         .lesson-line-3 { font-size: 12px; color: #000000; font-weight: 400; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.18; font-family: var(--bits-sans); letter-spacing: -0.025em; }
 
-        /* Glossy Info-i (unverändert) */
         .info-icon {
             position: absolute;
             top: -6px;
@@ -181,7 +179,7 @@
             pointer-events: none;
         }
 
-        /* KOMPAKTE LISTENANSICHT FÜR KLASSEN, LEHRER UND RÄUME */
+        /* KOMPAKTE LISTENANSICHT */
         .compact-day-block { margin-bottom: 10px; font-family: var(--bits-sans); letter-spacing: -0.025em; }
         .compact-day-header { background-color: #f9d8a7; border-radius: 5px; padding: 5px 8px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 400; color: #000000; margin-bottom: 3px; cursor: pointer; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: var(--bits-sans); letter-spacing: -0.025em; }
         .compact-row { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px; margin-bottom: 3px; align-items: stretch; }
@@ -192,7 +190,6 @@
         .compact-lesson-card { background-color: #ffffff; border-radius: 5px; padding: 4px 8px; display: flex; align-items: center; gap: 10px; min-height: 30px; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-size: 12.5px; font-weight: 400; overflow: visible; font-family: var(--bits-sans); letter-spacing: -0.025em; }
         .compact-aufsicht-strip { background-color: #b4b6bc; border-radius: 4px; padding: 3px 8px; min-height: 22px; display: flex; align-items: center; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-size: 11.5px; font-weight: 400; color: #111111; overflow: visible; font-family: var(--bits-sans); letter-spacing: -0.025em; }
 
-        /* BLOCK-POPUP IN DER LISTENANSICHT */
         .block-preview-card { background: #f2f4f8; border: 1px solid #d0d7e2; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
         .block-preview-box { background: #ffffff; border-radius: 8px; padding: 10px 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); display: flex; flex-direction: column; gap: 4px; font-family: var(--bits-sans); letter-spacing: -0.025em; }
         .block-preview-meta { font-size: 12.5px; font-weight: 400; color: #444444; margin-top: 8px; line-height: 1.4; }
@@ -645,14 +642,12 @@
     </div>
 </div>
 
+<!-- FIREBASE SDK MODULE -->
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
     import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // =========================================================================
-    // FIREBASE KONFIGURATION
-    // =========================================================================
     const firebaseConfig = {
         apiKey: "AIzaSyChEQmo4y8tGEYEDxK8YWn1DPsjIHMHT_E",
         authDomain: "vplan25.firebaseapp.com",
@@ -663,18 +658,39 @@
         measurementId: "G-8H442367PF"
     };
 
-    const FIREBASE_COLLECTION = "vplan_store";
-    const FIREBASE_DOC_ID = "main_vplan25";
-
     let firebaseApp = null;
     let db = null;
     try {
         firebaseApp = initializeApp(firebaseConfig);
-        getAnalytics(firebaseApp);
         db = getFirestore(firebaseApp);
     } catch (err) {
         console.error("Firebase Init-Fehler:", err);
     }
+    try {
+        if (firebaseApp) getAnalytics(firebaseApp);
+    } catch (analyticsErr) {
+        console.warn("Analytics übersprungen:", analyticsErr);
+    }
+
+    window.firestoreBridge = {
+        isReady: function() { return !!db; },
+        readDoc: async function(collectionName, docId) {
+            if (!db) return null;
+            const snap = await getDoc(doc(db, collectionName, docId));
+            return snap.exists() ? snap.data() : null;
+        },
+        writeDoc: async function(collectionName, docId, valueObj) {
+            if (!db) return false;
+            await setDoc(doc(db, collectionName, docId), valueObj, { merge: true });
+            return true;
+        }
+    };
+</script>
+
+<!-- HAUPT-APP-LOGIK -->
+<script>
+    const FIREBASE_COLLECTION = "vplan_store";
+    const FIREBASE_DOC_ID = "main_vplan25";
 
     var datenKlassen = JSON.parse(localStorage.getItem('vplan25_klassen_list') || 'null') || [
         "01/1", "01/2", "01/3", "01/4", "02/1", "02/2", "02/3", "02/4", "03/1", "03/2", "03/3", "03/4", "04/1", "04/2", "04/3", "04/4",
@@ -1836,18 +1852,23 @@
     // =========================================================================
     // FIREBASE CLOUD-SYNC FUNKTIONEN (FIRESTORE)
     // =========================================================================
+    async function warteAufFirestore(maxMs) {
+        var start = Date.now();
+        while (!window.firestoreBridge && (Date.now() - start) < (maxMs || 2500)) {
+            await new Promise(function(r) { setTimeout(r, 50); });
+        }
+        return !!(window.firestoreBridge && window.firestoreBridge.isReady());
+    }
+
     async function ladeDatenAusCloud(manuell) {
-        if (istGeradeAmSpeichern || !db) return;
+        if (istGeradeAmSpeichern) return;
+        var ready = await warteAufFirestore(2000);
+        if (!ready || istGeradeAmSpeichern) return;
         try {
-            const docRef = doc(db, FIREBASE_COLLECTION, FIREBASE_DOC_ID);
-            const docSnap = await getDoc(docRef);
+            var docData = await window.firestoreBridge.readDoc(FIREBASE_COLLECTION, FIREBASE_DOC_ID);
+            if (!docData || istGeradeAmSpeichern) return;
 
-            if (!docSnap.exists() || istGeradeAmSpeichern) {
-                return;
-            }
-
-            var docData = docSnap.data();
-            var r = docData && docData.data ? docData.data : docData;
+            var r = docData.data ? docData.data : docData;
             if (!r) return;
 
             var alterPlan = JSON.stringify(publishedPlaene);
@@ -1856,7 +1877,7 @@
             if (r.publishedPlaene) { publishedPlaene = r.publishedPlaene; localStorage.setItem('vpmobil24_published', JSON.stringify(publishedPlaene)); }
             if (r.lastPublishedAt) { lastPublishedAt = r.lastPublishedAt; localStorage.setItem('vpmobil24_last_published_at', lastPublishedAt); }
             if (r.lastExportToken) { lastExportToken = r.lastExportToken; localStorage.setItem('vpmobil24_last_export_token', lastExportToken); pruefeUndStarteRotanzeigeBeiExport(); }
-            if (r.dayMeta) { for (let k in r.dayMeta) { if (!dayMeta[k] || !dayMeta[k].dirty) dayMeta[k] = r.dayMeta[k]; } localStorage.setItem('vpmobil24_daymeta', JSON.stringify(dayMeta)); }
+            if (r.dayMeta) { for (var k in r.dayMeta) { if (!dayMeta[k] || !dayMeta[k].dirty) dayMeta[k] = r.dayMeta[k]; } localStorage.setItem('vpmobil24_daymeta', JSON.stringify(dayMeta)); }
             if (r.klassenUnterricht) { klassenUnterricht = r.klassenUnterricht; localStorage.setItem('vpmobil24_unterricht', JSON.stringify(klassenUnterricht)); }
 
             if (r.lehrerMeta && typeof r.lehrerMeta === 'object') {
@@ -1884,8 +1905,9 @@
     }
 
     async function speichereDatenInCloud() {
-        if (!db) {
-            console.warn("Firebase ist nicht initialisiert – Daten wurden nur lokal gespeichert.");
+        var ready = await warteAufFirestore(2000);
+        if (!ready) {
+            console.warn("Firebase ist noch nicht bereit – Daten wurden lokal gespeichert.");
             return false;
         }
         istGeradeAmSpeichern = true;
@@ -1904,14 +1926,11 @@
                 raumPasswoerter: raumPasswoerter
             };
 
-            const docRef = doc(db, FIREBASE_COLLECTION, FIREBASE_DOC_ID);
-            await setDoc(docRef, {
+            return await window.firestoreBridge.writeDoc(FIREBASE_COLLECTION, FIREBASE_DOC_ID, {
                 id: FIREBASE_DOC_ID,
                 data: payload,
                 updated_at: new Date().toISOString()
-            }, { merge: true });
-
-            return true;
+            });
         } catch (e) {
             console.error("Firebase Speicherfehler:", e);
             return false;
@@ -1921,7 +1940,8 @@
     }
 
     async function migriereLokaleDatenNachFirebase() {
-        if (!db) {
+        var ready = await warteAufFirestore(2500);
+        if (!ready) {
             alert("Firebase konnte nicht initialisiert werden.");
             return;
         }
@@ -1933,74 +1953,36 @@
         }
     }
 
-    // Funktionen global für HTML onclick-Handler verfügbar machen
-    Object.assign(window, {
-        abbrechenZugang,
-        speichereZugang,
-        abbrechenObjektPasswort,
-        pruefeObjektPasswort,
-        toggleObjektPasswortSichtbar,
-        zeigeScreen,
-        veroeffentlicheAllePlaene,
-        oeffnePasswortVerwaltung,
-        waehleSchule,
-        speichereLehrerPasswortNeu,
-        speichereKlassePasswortNeu,
-        speichereRaumPasswortNeu,
-        bearbeitePasswort,
-        schliesseAuswahlScreen,
-        wechselTab,
-        filterListe,
-        waehleAuswahlEintrag,
-        oeffneZugangFuerSchule,
-        abmeldenAktiveSchule,
-        migriereLokaleDatenNachFirebase,
-        zeigeAuswahl,
-        wocheWechseln,
-        deaktiviereListenAnsicht,
-        toggleKompaktListenAnsicht,
-        ladeDatenAusCloud,
-        klickeTagHeader,
-        aendereFreieRaumStunde,
-        renderFreieRaeume,
-        zeigePlan,
-        schliesseUnterrichtAuswahl,
-        adminFuegeUnterrichtHinzu,
-        unterrichtAlleWaehlen,
-        speichereEntwurfBlock,
-        loescheEntwurfBlock,
-        speichereTagInfo,
-        speichereUnterrichtEdit,
-        closeModal,
-        loescheFavoriten,
-        oeffneFavoritAuswahl,
-        ladePlanAnsicht,
-        oeffneUnterrichtAuswahl,
-        oeffneFreieRaeume,
-        klickeKompaktBlock,
-        zurBlockAnsichtWechseln,
-        oeffneAdminEditorAusListenPopup,
-        klickeZelle,
-        toggleUnterrichtItem,
-        oeffneUnterrichtEdit,
-        adminLoescheUnterricht
-    });
-
-    window.addEventListener('DOMContentLoaded', async () => {
+    function starteApp() {
         initialisiereAppIconsUndManifest();
         sortiereListenUndSpeichereLokal();
         wendeZugangFuerSchuleAn(aktiveSchuleId);
-        aktualisiereSucheZeitstempel(); erstelleFavoritenRaster(); aktualisiereAdminStatusAnzeige(); aktualisiereStartStatusZeilen();
-        if (!istEingeloggt) oeffneZugangFuerSchule(aktiveSchuleId); else zeigeScreen('hauptmenueScreen');
-        await ladeDatenAusCloud(false);
-        setInterval(() => ladeDatenAusCloud(false), 60000);
-        document.addEventListener("visibilitychange", () => {
-            if (document.visibilityState === "visible") { ladeDatenAusCloud(false); aktualisiereStartStatusZeilen(); }
-            else leereDownloadAnzeigeBeimVerlassen();
+        aktualisiereSucheZeitstempel();
+        erstelleFavoritenRaster();
+        aktualisiereAdminStatusAnzeige();
+        aktualisiereStartStatusZeilen();
+        if (!istEingeloggt) oeffneZugangFuerSchule(aktiveSchuleId);
+        else zeigeScreen('hauptmenueScreen');
+
+        ladeDatenAusCloud(false);
+        setInterval(function() { ladeDatenAusCloud(false); }, 60000);
+        document.addEventListener("visibilitychange", function() {
+            if (document.visibilityState === "visible") {
+                ladeDatenAusCloud(false);
+                aktualisiereStartStatusZeilen();
+            } else {
+                leereDownloadAnzeigeBeimVerlassen();
+            }
         });
         window.addEventListener("pagehide", leereDownloadAnzeigeBeimVerlassen);
         window.addEventListener("beforeunload", leereDownloadAnzeigeBeimVerlassen);
-    });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", starteApp);
+    } else {
+        starteApp();
+    }
 </script>
 </body>
 </html>
