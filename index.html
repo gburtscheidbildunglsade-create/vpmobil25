@@ -9,6 +9,8 @@
     <meta name="application-name" content="Vplan25">
     <meta name="theme-color" content="#6e9be8">
     <title>Vplan25</title>
+    <!-- Supabase Bibliothek -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         :root {
             --ios-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -438,6 +440,12 @@
                 <span style="color:#ff3b30; font-weight:700;">Zugang dieser Schule löschen</span><span>&rsaquo;</span>
             </div>
         </div>
+        <div class="settings-header-title">Supabase Cloud-Datenbank</div>
+        <div class="settings-group">
+            <div class="settings-item" onclick="migriereLokaleDatenNachSupabase()">
+                <span style="color:#007aff; font-weight:600;">Lokale Pläne &amp; Entwürfe in Supabase hochladen</span><span>&rsaquo;</span>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -640,8 +648,22 @@
 </div>
 
 <script>
-    var JSONBIN_BIN_ID = "6b16bc3575de94618d4956be";
-    var JSONBIN_MASTER_KEY = "$2a$10$Z2.glnhSGFKYRTTxsCbvG.T.gFQZ7.eqeAB0.b3V8EHq5MmXFXXHC";
+    // =========================================================================
+    // SUPABASE KONFIGURATION (Hier deine URL & deinen Key aus Project Settings -> API eintragen)
+    // =========================================================================
+    var SUPABASE_URL = "https://hcvroldtskwmzdlq.supabase.co"; // <-- Prüfe deine exakte Project URL in Supabase!
+    var SUPABASE_ANON_KEY = "sb_publishable_ZdHlvqfUKRZSNVpO4798ig_iW36PBBS";
+    var SUPABASE_TABLE = "vplan_store";
+    var SUPABASE_RECORD_ID = "main_vplan25";
+
+    var supabaseClient = null;
+    try {
+        if (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== "sb_publishable_ZdHlvqfUKRZSNVpO4798ig_iW36PBBS") {
+            supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        }
+    } catch (err) {
+        console.error("Supabase Init-Fehler:", err);
+    }
 
     var datenKlassen = JSON.parse(localStorage.getItem('vplan25_klassen_list') || 'null') || [
         "01/1", "01/2", "01/3", "01/4", "02/1", "02/2", "02/3", "02/4", "03/1", "03/2", "03/3", "03/4", "04/1", "04/2", "04/3", "04/4",
@@ -664,8 +686,8 @@
         lehrerMeta = {};
         defaultLehrerKuerzel.forEach(function(k) { lehrerMeta[k] = { name: k, passwort: "" }; });
     }
-    if (!lehrerMeta["Brt"]) lehrerMeta["Brt"] = { name: "Herr Burtscheid", passwort: "" };
-    if (!lehrerMeta["Kut"]) lehrerMeta["Kut"] = { name: "Herr Kut", passwort: "" };
+    if (!lehrerMeta["Brt"]) lehrerMeta["Brt"] = { name: "Herr Burtscheid", passwort: "Brt1." };
+    if (!lehrerMeta["Kut"]) lehrerMeta["Kut"] = { name: "Frau Kunert", passwort: "Kut1." };
     var datenLehrer = Object.keys(lehrerMeta);
 
     var datenRaeume = JSON.parse(localStorage.getItem('vplan25_raeume_list') || 'null') || [
@@ -1787,10 +1809,10 @@
         var backup = JSON.parse(JSON.stringify(draftPlaene)); draftPlaene = {}; localStorage.removeItem('vpmobil24_drafts');
         var ok = await speichereDatenInCloud();
         if (btn) { btn.disabled = false; btn.innerText = alterText; }
-        if (!ok) { draftPlaene = backup; localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene)); aktualisiereAdminStatusAnzeige(); alert("Fehler beim Hochladen!"); return; }
+        if (!ok) { draftPlaene = backup; localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene)); aktualisiereAdminStatusAnzeige(); alert("Fehler beim Hochladen zu Supabase!"); return; }
         aktualisiereAdminStatusAnzeige();
         if (document.getElementById('planScreen').classList.contains('active') && aktuellesObjekt) zeigePlan();
-        alert("Alle Pläne erfolgreich veröffentlicht (" + zeitstempel + ")");
+        alert("Alle Pläne erfolgreich in Supabase veröffentlicht (" + zeitstempel + ")");
     }
 
     function closeModal() {
@@ -1800,14 +1822,26 @@
         document.getElementById('listenBlockPopupArea').style.display = 'none';
     }
 
+    // =========================================================================
+    // SUPABASE CLOUD-SYNC FUNKTIONEN
+    // =========================================================================
     async function ladeDatenAusCloud(manuell) {
-        if (istGeradeAmSpeichern) return;
+        if (istGeradeAmSpeichern || !supabaseClient) return;
         try {
-            let response = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}/latest`, { cache: "no-store", headers: { "X-Master-Key": JSONBIN_MASTER_KEY } });
-            if (!response.ok || istGeradeAmSpeichern) return;
-            let data = await response.json();
-            if (!data.record) return;
-            var r = data.record, alterPlan = JSON.stringify(publishedPlaene), alterMeta = JSON.stringify(dayMeta);
+            const { data, error } = await supabaseClient
+                .from(SUPABASE_TABLE)
+                .select('data')
+                .eq('id', SUPABASE_RECORD_ID)
+                .maybeSingle();
+
+            if (error || !data || !data.data || istGeradeAmSpeichern) {
+                if (error) console.error("Supabase Ladefehler:", error.message);
+                return;
+            }
+
+            var r = data.data;
+            var alterPlan = JSON.stringify(publishedPlaene);
+            var alterMeta = JSON.stringify(dayMeta);
 
             if (r.publishedPlaene) { publishedPlaene = r.publishedPlaene; localStorage.setItem('vpmobil24_published', JSON.stringify(publishedPlaene)); }
             if (r.lastPublishedAt) { lastPublishedAt = r.lastPublishedAt; localStorage.setItem('vpmobil24_last_published_at', lastPublishedAt); }
@@ -1834,25 +1868,64 @@
             aktualisiereStartStatusZeilen();
 
             if ((alterPlan !== JSON.stringify(publishedPlaene) || alterMeta !== JSON.stringify(dayMeta)) && document.getElementById('planScreen').classList.contains('active') && aktuellesObjekt) zeigePlan();
-        } catch (e) { console.error("Cloud-Ladefehler:", e); }
+        } catch (e) {
+            console.error("Cloud-Ladefehler:", e);
+        }
     }
 
     async function speichereDatenInCloud() {
+        if (!supabaseClient) {
+            console.warn("Supabase ist noch nicht konfiguriert – Daten wurden nur lokal gespeichert.");
+            return false;
+        }
         istGeradeAmSpeichern = true;
         try {
-            let response = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`, {
-                method: "PUT",
-                headers: { "Content-Type": "application/json", "X-Master-Key": JSONBIN_MASTER_KEY },
-                body: JSON.stringify({
-                    publishedPlaene: publishedPlaene, draftPlaene: draftPlaene, dayMeta: dayMeta,
-                    klassenUnterricht: klassenUnterricht, lastPublishedAt: lastPublishedAt, lastExportToken: lastExportToken,
-                    lehrerMeta: lehrerMeta, datenKlassen: datenKlassen, datenRaeume: datenRaeume,
-                    klassenPasswoerter: klassenPasswoerter, raumPasswoerter: raumPasswoerter
-                })
-            });
-            return response.ok;
-        } catch (e) { console.error("Cloud-Speicherfehler:", e); return false; }
-        finally { istGeradeAmSpeichern = false; }
+            var payload = {
+                publishedPlaene: publishedPlaene,
+                draftPlaene: draftPlaene,
+                dayMeta: dayMeta,
+                klassenUnterricht: klassenUnterricht,
+                lastPublishedAt: lastPublishedAt,
+                lastExportToken: lastExportToken,
+                lehrerMeta: lehrerMeta,
+                datenKlassen: datenKlassen,
+                datenRaeume: datenRaeume,
+                klassenPasswoerter: klassenPasswoerter,
+                raumPasswoerter: raumPasswoerter
+            };
+
+            const { error } = await supabaseClient
+                .from(SUPABASE_TABLE)
+                .upsert({
+                    id: SUPABASE_RECORD_ID,
+                    data: payload,
+                    updated_at: new Date().toISOString()
+                }, { onConflict: 'id' });
+
+            if (error) {
+                console.error("Supabase Speicherfehler:", error.message);
+                return false;
+            }
+            return true;
+        } catch (e) {
+            console.error("Cloud-Speicherfehler:", e);
+            return false;
+        } finally {
+            istGeradeAmSpeichern = false;
+        }
+    }
+
+    async function migriereLokaleDatenNachSupabase() {
+        if (!supabaseClient) {
+            alert("Bitte trage zuerst deine Supabase-URL und deinen API-Key im Quellcode ein.");
+            return;
+        }
+        var ok = await speichereDatenInCloud();
+        if (ok) {
+            zeigeAppleInfoPopup("Alle lokalen Pläne, Entwürfe & Passwörter wurden erfolgreich in Supabase hochgeladen!");
+        } else {
+            alert("Fehler beim Hochladen in Supabase. Prüfe bitte, ob die Tabelle 'vplan_store' erstellt wurde.");
+        }
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
