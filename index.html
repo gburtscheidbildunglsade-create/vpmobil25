@@ -692,7 +692,6 @@
 <script>
     const FIREBASE_COLLECTION = "vplan_store";
     const FIREBASE_DOC_ID = "main_vplan25";
-    const MITTWOCH_TAG_INDEX = 2;
 
     var datenKlassen = JSON.parse(localStorage.getItem('vplan25_klassen_list') || 'null') || [
         "01/1", "01/2", "01/3", "01/4", "02/1", "02/2", "02/3", "02/4", "03/1", "03/2", "03/3", "03/4", "04/1", "04/2", "04/3", "04/4",
@@ -953,7 +952,7 @@
         if (!istAdmin) { if (box) box.style.display = 'none'; return; }
         box.style.display = 'block';
         var hatEntwurf = Object.keys(draftPlaene).length > 0;
-        statusTxt.innerText = hatEntwurf ? "Unveröffentlichte Änderungen vorhanden (nur auf diesem Gerät sichtbar bis Veröffentlichung)!" : "Alle Pläne sind aktuell veröffentlicht.";
+        statusTxt.innerText = hatEntwurf ? "Unveröffentlichte Änderungen vorhanden – auf Veröffentlichen drücken!" : "Alle Pläne sind aktuell veröffentlicht.";
         statusTxt.style.color = hatEntwurf ? "#d35400" : "#27ae60";
     }
 
@@ -1529,15 +1528,6 @@
     function getKlassenPlanKey(offset, objektName) { return (objektName || aktuellesObjekt) + '_' + getIsoWochenId(offset); }
     function getDayMetaKey(tagIndex) { return 'global_w_' + getIsoWochenId() + '_d' + tagIndex; }
 
-    function hatLokalenEntwurfFuerTag(planKey, tagIndex) {
-        var dPlan = draftPlaene[planKey];
-        if (!dPlan || typeof dPlan !== 'object') return false;
-        var suffix = '_' + tagIndex;
-        return Object.keys(dPlan).some(function(cellKey) {
-            return cellKey.endsWith(suffix);
-        });
-    }
-
     function markiereTagAlsGeaendert(planKey, tagIndex) {
         var parts = planKey.split('_');
         if (parts.length >= 2) {
@@ -1639,7 +1629,6 @@
             maxStunde = 0;
             stundenZeiten.forEach(function(s) {
                 for (var tag = 0; tag < 5; tag++) {
-                    if (tag === MITTWOCH_TAG_INDEX && hatLokalenEntwurfFuerTag(planKey, MITTWOCH_TAG_INDEX)) continue;
                     if (hatSichtbarenInhalt(normalisiereBlockDaten(aktiverPlanDaten[s.stunde + '_' + tag] || null)) && s.stunde > maxStunde) maxStunde = s.stunde;
                 }
             });
@@ -1648,10 +1637,6 @@
         document.getElementById('stundenRasterKoerper').innerHTML = sichtbareZeiten.map(function(s) {
             var tds = '';
             for (var tag = 0; tag < 5; tag++) {
-                if (!istAdmin && tag === MITTWOCH_TAG_INDEX && hatLokalenEntwurfFuerTag(planKey, MITTWOCH_TAG_INDEX)) {
-                    tds += '<td class="slot-cell">' + renderBlockHtml(null, s.stunde + '_' + tag, false) + '</td>';
-                    continue;
-                }
                 var cellKey = s.stunde + '_' + tag, blockDaten = normalisiereBlockDaten(aktiverPlanDaten[cellKey] || null);
                 if (blockDaten && !hatPausenaufsicht(blockDaten) && !istBlockSichtbarFuerNutzer(blockDaten)) blockDaten = null;
                 var pubBlock = normalisiereBlockDaten((publishedPlaene[planKey] && publishedPlaene[planKey][cellKey]) || null);
@@ -1665,7 +1650,6 @@
         var langNamen = ["Mo., ", "Di., ", "Mi., ", "Do., ", "Fr., "];
         var html = '';
         for (var tag = 0; tag < 5; tag++) {
-            if (!istAdmin && tag === MITTWOCH_TAG_INDEX && hatLokalenEntwurfFuerTag(planKey, MITTWOCH_TAG_INDEX)) continue;
             var meta = dayMeta[getDayMetaKey(tag)] || { exportTime: "", info: "" };
             var rowsHtml = '';
             stundenZeiten.forEach(function(s) {
@@ -2033,7 +2017,7 @@
         markiereTagAlsGeaendert(planKey, tagIndex);
         localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
         aktualisiereAdminStatusAnzeige();
-        if (tagIndex !== MITTWOCH_TAG_INDEX) speichereDatenInCloud();
+        speichereDatenInCloud();
         closeModal(); zeigePlan();
     }
 
@@ -2045,21 +2029,11 @@
         markiereTagAlsGeaendert(planKey, tagIndex);
         localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
         aktualisiereAdminStatusAnzeige();
-        if (tagIndex !== MITTWOCH_TAG_INDEX) speichereDatenInCloud();
+        speichereDatenInCloud();
         closeModal(); zeigePlan();
     }
 
-    async function veroeffentlicheAllePlaene() {
-        if (!istAdmin) return;
-        var btn = document.getElementById('uploadBtn'), alterText = btn ? btn.innerText : '';
-        if (btn) { btn.disabled = true; btn.innerText = "Wird hochgeladen..."; }
-        var zeitstempel = getAktuellenZeitstempel(), jetztIso = new Date().toISOString();
-        lastPublishedAt = jetztIso; localStorage.setItem('vpmobil24_last_published_at', lastPublishedAt);
-        sessionDownloadTime = formatAktualisierungsZeitAusIso(jetztIso); sessionRotBis = Date.now() + 10000;
-        lastExportToken = lastPublishedAt + "_" + Math.random().toString(36).slice(2, 8);
-        localStorage.setItem('vpmobil24_last_export_token', lastExportToken); geseheneExportTokens.push(lastExportToken);
-        localStorage.setItem('vpmobil24_seen_export_tokens', JSON.stringify(geseheneExportTokens));
-        aktualisiereStartStatusZeilen();
+    function uebernehmeAlleEntwuerfeInVeroeffentlichtePlaene(zeitstempel) {
         for (var k in draftPlaene) {
             publishedPlaene[k] = JSON.parse(JSON.stringify(draftPlaene[k]));
             var parts = k.split('_');
@@ -2075,18 +2049,56 @@
                             var dc = normalisiereBlockDaten(publishedPlaene[k][st + '_' + tag]);
                             if (dc && (dc.fach1 || dc.lehrer1 || dc.raum1 || dc.fach2 || dc.lehrer2 || dc.raum2 || dc.fach3 || dc.lehrer3 || dc.raum3 || hatPausenaufsicht(dc))) { hatStunden = true; break; }
                         }
-                        dayMeta[metaKey].exportTime = hatStunden ? zeitstempel : ""; dayMeta[metaKey].dirty = false;
+                        dayMeta[metaKey].exportTime = hatStunden ? zeitstempel : "";
+                        dayMeta[metaKey].dirty = false;
                     }
                 }
             }
         }
-        localStorage.setItem('vpmobil24_published', JSON.stringify(publishedPlaene)); localStorage.setItem('vpmobil24_daymeta', JSON.stringify(dayMeta));
-        var backup = JSON.parse(JSON.stringify(draftPlaene)); draftPlaene = {}; localStorage.removeItem('vpmobil24_drafts');
-        var ok = await speichereDatenInCloud();
-        if (btn) { btn.disabled = false; btn.innerText = alterText; }
-        if (!ok) { draftPlaene = backup; localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene)); aktualisiereAdminStatusAnzeige(); alert("Fehler beim Hochladen zu Firebase!"); return; }
+    }
+
+    async function veroeffentlicheAllePlaene() {
+        if (!istAdmin) return;
+        var btn = document.getElementById('uploadBtn'), alterText = btn ? btn.innerText : '';
+        if (btn) { btn.disabled = true; btn.innerText = "Wird hochgeladen..."; }
+
+        var zeitstempel = getAktuellenZeitstempel();
+        var jetztIso = new Date().toISOString();
+        lastPublishedAt = jetztIso;
+        localStorage.setItem('vpmobil24_last_published_at', lastPublishedAt);
+        sessionDownloadTime = formatAktualisierungsZeitAusIso(jetztIso);
+        sessionRotBis = Date.now() + 10000;
+        lastExportToken = lastPublishedAt + "_" + Math.random().toString(36).slice(2, 8);
+        localStorage.setItem('vpmobil24_last_export_token', lastExportToken);
+        geseheneExportTokens.push(lastExportToken);
+        localStorage.setItem('vpmobil24_seen_export_tokens', JSON.stringify(geseheneExportTokens));
+        aktualisiereStartStatusZeilen();
+
+        var backupPublished = JSON.parse(JSON.stringify(publishedPlaene));
+        var backupDayMeta = JSON.parse(JSON.stringify(dayMeta));
+        var backupDrafts = JSON.parse(JSON.stringify(draftPlaene));
+
+        uebernehmeAlleEntwuerfeInVeroeffentlichtePlaene(zeitstempel);
+        localStorage.setItem('vpmobil24_published', JSON.stringify(publishedPlaene));
+        localStorage.setItem('vpmobil24_daymeta', JSON.stringify(dayMeta));
+        draftPlaene = {};
+        localStorage.removeItem('vpmobil24_drafts');
         aktualisiereAdminStatusAnzeige();
         if (document.getElementById('planScreen').classList.contains('active') && aktuellesObjekt) zeigePlan();
+
+        var ok = await speichereDatenInCloud();
+        if (btn) { btn.disabled = false; btn.innerText = alterText; }
+        if (!ok) {
+            publishedPlaene = backupPublished;
+            dayMeta = backupDayMeta;
+            draftPlaene = backupDrafts;
+            localStorage.setItem('vpmobil24_published', JSON.stringify(publishedPlaene));
+            localStorage.setItem('vpmobil24_daymeta', JSON.stringify(dayMeta));
+            localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
+            aktualisiereAdminStatusAnzeige();
+            alert("Fehler beim Hochladen zu Firebase!");
+            return;
+        }
         alert("Alle Pläne erfolgreich in Firebase veröffentlicht (" + zeitstempel + ")");
     }
 
@@ -2102,34 +2114,15 @@
     // =========================================================================
     async function warteAufFirestore(maxMs) {
         var start = Date.now();
-        while (!window.firestoreBridge && (Date.now() - start) < (maxMs || 1500)) {
-            await new Promise(function(r) { setTimeout(r, 50); });
+        while (!window.firestoreBridge && (Date.now() - start) < (maxMs || 250)) {
+            await new Promise(function(r) { setTimeout(r, 20); });
         }
         return !!(window.firestoreBridge && window.firestoreBridge.isReady());
     }
 
-    function mergePublishedOhneLokalenMittwochEntwurf(cloudPublished, localPublished) {
-        var merged = JSON.parse(JSON.stringify(cloudPublished || {}));
-        var suffix = '_' + MITTWOCH_TAG_INDEX;
-        Object.keys(draftPlaene || {}).forEach(function(pk) {
-            if (!hatLokalenEntwurfFuerTag(pk, MITTWOCH_TAG_INDEX)) return;
-            if (!merged[pk]) merged[pk] = {};
-            Object.keys(merged[pk]).forEach(function(cellKey) {
-                if (cellKey.endsWith(suffix)) {
-                    if (localPublished && localPublished[pk] && localPublished[pk][cellKey]) {
-                        merged[pk][cellKey] = JSON.parse(JSON.stringify(localPublished[pk][cellKey]));
-                    } else {
-                        delete merged[pk][cellKey];
-                    }
-                }
-            });
-        });
-        return merged;
-    }
-
     async function ladeDatenAusCloud(manuell) {
         if (istGeradeAmSpeichern) return;
-        var ready = await warteAufFirestore(1200);
+        var ready = await warteAufFirestore(300);
         if (!ready || istGeradeAmSpeichern) return;
         try {
             var docData = await window.firestoreBridge.readDoc(FIREBASE_COLLECTION, FIREBASE_DOC_ID);
@@ -2142,7 +2135,7 @@
             var alterMeta = JSON.stringify(dayMeta);
 
             if (r.publishedPlaene) {
-                publishedPlaene = mergePublishedOhneLokalenMittwochEntwurf(r.publishedPlaene, publishedPlaene);
+                publishedPlaene = r.publishedPlaene;
                 localStorage.setItem('vpmobil24_published', JSON.stringify(publishedPlaene));
             }
             if (r.lastPublishedAt) { lastPublishedAt = r.lastPublishedAt; localStorage.setItem('vpmobil24_last_published_at', lastPublishedAt); }
@@ -2176,27 +2169,8 @@
         }
     }
 
-    function getCloudDraftsOhneLokalenMittwoch() {
-        var cloudDrafts = {};
-        var suffix = '_' + MITTWOCH_TAG_INDEX;
-        Object.keys(draftPlaene || {}).forEach(function(pk) {
-            var obj = draftPlaene[pk];
-            if (!obj || typeof obj !== 'object') return;
-            var filtered = {};
-            Object.keys(obj).forEach(function(cellKey) {
-                if (!cellKey.endsWith(suffix)) {
-                    filtered[cellKey] = obj[cellKey];
-                }
-            });
-            if (Object.keys(filtered).length > 0) {
-                cloudDrafts[pk] = filtered;
-            }
-        });
-        return cloudDrafts;
-    }
-
     async function speichereDatenInCloud() {
-        var ready = await warteAufFirestore(1500);
+        var ready = await warteAufFirestore(200);
         if (!ready) {
             console.warn("Firebase ist noch nicht bereit – Daten wurden lokal gespeichert.");
             return false;
@@ -2205,7 +2179,7 @@
         try {
             var payload = {
                 publishedPlaene: publishedPlaene,
-                draftPlaene: getCloudDraftsOhneLokalenMittwoch(),
+                draftPlaene: draftPlaene,
                 dayMeta: dayMeta,
                 klassenUnterricht: klassenUnterricht,
                 lastPublishedAt: lastPublishedAt,
@@ -2231,7 +2205,7 @@
     }
 
     async function migriereLokaleDatenNachFirebase() {
-        var ready = await warteAufFirestore(2000);
+        var ready = await warteAufFirestore(400);
         if (!ready) {
             alert("Firebase konnte nicht initialisiert werden.");
             return;
