@@ -436,10 +436,10 @@
                 <span style="color:#ff3b30; font-weight:700;">Zugang dieser Schule löschen</span><span>&rsaquo;</span>
             </div>
         </div>
-        <div class="settings-header-title">Firebase Cloud-Datenbank</div>
+        <div class="settings-header-title">JSONBin Cloud-Datenbank</div>
         <div class="settings-group">
-            <div class="settings-item" onclick="migriereLokaleDatenNachFirebase()">
-                <span style="color:#007aff; font-weight:600;">Lokale Pläne &amp; Entwürfe in Firebase hochladen</span><span>&rsaquo;</span>
+            <div class="settings-item" onclick="migriereLokaleDatenNachCloud()">
+                <span style="color:#007aff; font-weight:600;">Lokale Pläne &amp; Entwürfe in JSONBin hochladen</span><span>&rsaquo;</span>
             </div>
         </div>
     </div>
@@ -643,56 +643,8 @@
     </div>
 </div>
 
-<!-- FIREBASE SDK MODULE -->
-<script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
-    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    const firebaseConfig = {
-        apiKey: "AIzaSyChEQmo4y8tGEYEDxK8YWn1DPsjIHMHT_E",
-        authDomain: "vplan25.firebaseapp.com",
-        projectId: "vplan25",
-        storageBucket: "vplan25.firebasestorage.app",
-        messagingSenderId: "542410358064",
-        appId: "1:542410358064:web:656df5dce55b2788031cf5",
-        measurementId: "G-8H442367PF"
-    };
-
-    let firebaseApp = null;
-    let db = null;
-    try {
-        firebaseApp = initializeApp(firebaseConfig);
-        db = getFirestore(firebaseApp);
-    } catch (err) {
-        console.error("Firebase Init-Fehler:", err);
-    }
-    try {
-        if (firebaseApp) getAnalytics(firebaseApp);
-    } catch (analyticsErr) {
-        console.warn("Analytics übersprungen:", analyticsErr);
-    }
-
-    window.firestoreBridge = {
-        isReady: function() { return !!db; },
-        readDoc: async function(collectionName, docId) {
-            if (!db) return null;
-            const snap = await getDoc(doc(db, collectionName, docId));
-            return snap.exists() ? snap.data() : null;
-        },
-        writeDoc: async function(collectionName, docId, valueObj) {
-            if (!db) return false;
-            await setDoc(doc(db, collectionName, docId), valueObj, { merge: true });
-            return true;
-        }
-    };
-</script>
-
 <!-- HAUPT-APP-LOGIK -->
 <script>
-    const FIREBASE_COLLECTION = "vplan_store";
-    const FIREBASE_DOC_ID = "main_vplan25";
-
     var datenKlassen = JSON.parse(localStorage.getItem('vplan25_klassen_list') || 'null') || [
         "01/1", "01/2", "01/3", "01/4", "02/1", "02/2", "02/3", "02/4", "03/1", "03/2", "03/3", "03/4", "04/1", "04/2", "04/3", "04/4",
         "05/1", "05/2", "05/3", "05/4", "05/5", "06/1", "06/2", "06/3", "06/4", "06/5",
@@ -2096,10 +2048,10 @@
             localStorage.setItem('vpmobil24_daymeta', JSON.stringify(dayMeta));
             localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
             aktualisiereAdminStatusAnzeige();
-            alert("Fehler beim Hochladen zu Firebase!");
+            alert("Fehler beim Hochladen zu JSONBin!");
             return;
         }
-        alert("Alle Pläne erfolgreich in Firebase veröffentlicht (" + zeitstempel + ")");
+        alert("Alle Pläne erfolgreich in JSONBin veröffentlicht (" + zeitstempel + ")");
     }
 
     function closeModal() {
@@ -2110,15 +2062,12 @@
     }
 
     // =========================================================================
-    // FIREBASE CLOUD-SYNC FUNKTIONEN (FIRESTORE)
+    // JSONBIN CLOUD-SYNC FUNKTIONEN
     // =========================================================================
-    async function warteAufFirestore(maxMs) {
-        var start = Date.now();
-        while (!window.firestoreBridge && (Date.now() - start) < (maxMs || 250)) {
-            await new Promise(function(r) { setTimeout(r, 20); });
-        }
-        return !!(window.firestoreBridge && window.firestoreBridge.isReady());
-    }
+    var JSONBIN_CONFIG = {
+        binId: "6b1851b49ae09061bba0cb21",
+        masterKey: "$2a$10$TSfwKVeJDFZLWKd5HLPKmecSex5otG4XUTXNkE/Ub6PVVg1rJM6bu"
+    };
 
     function fuehrePlaeneZusammen(lokalObj, cloudObj) {
         var ergebnis = JSON.parse(JSON.stringify(lokalObj || {}));
@@ -2131,14 +2080,18 @@
 
     async function ladeDatenAusCloud(manuell) {
         if (istGeradeAmSpeichern) return;
-        var ready = await warteAufFirestore(600);
-        if (!ready || istGeradeAmSpeichern) return;
         try {
-            var docData = await window.firestoreBridge.readDoc(FIREBASE_COLLECTION, FIREBASE_DOC_ID);
-            if (!docData || istGeradeAmSpeichern) return;
+            var url = "https://api.jsonbin.io/v3/b/" + encodeURIComponent(JSONBIN_CONFIG.binId) + "/latest?t=" + Date.now();
+            var res = await fetch(url, {
+                method: "GET",
+                headers: { "X-Master-Key": JSONBIN_CONFIG.masterKey },
+                cache: "no-store"
+            });
+            if (!res.ok) throw new Error("HTTP " + res.status);
 
-            var r = docData.data ? docData.data : docData;
-            if (!r) return;
+            var json = await res.json();
+            var r = (json && json.record && typeof json.record === "object") ? json.record : {};
+            if (istGeradeAmSpeichern) return;
 
             var alterPlan = JSON.stringify(publishedPlaene);
             var alterMeta = JSON.stringify(dayMeta);
@@ -2146,6 +2099,10 @@
             if (r.publishedPlaene && typeof r.publishedPlaene === 'object') {
                 publishedPlaene = fuehrePlaeneZusammen(publishedPlaene, r.publishedPlaene);
                 localStorage.setItem('vpmobil24_published', JSON.stringify(publishedPlaene));
+            }
+            if (r.draftPlaene && typeof r.draftPlaene === 'object' && istAdmin) {
+                draftPlaene = fuehrePlaeneZusammen(draftPlaene, r.draftPlaene);
+                localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
             }
             if (r.lastPublishedAt) { lastPublishedAt = r.lastPublishedAt; localStorage.setItem('vpmobil24_last_published_at', lastPublishedAt); }
             if (r.lastExportToken) { lastExportToken = r.lastExportToken; localStorage.setItem('vpmobil24_last_export_token', lastExportToken); pruefeUndStarteRotanzeigeBeiExport(); }
@@ -2174,16 +2131,11 @@
 
             if ((alterPlan !== JSON.stringify(publishedPlaene) || alterMeta !== JSON.stringify(dayMeta) || manuell) && document.getElementById('planScreen').classList.contains('active') && aktuellesObjekt) zeigePlan();
         } catch (e) {
-            console.error("Firebase Ladefehler:", e);
+            console.error("JSONBin Ladefehler:", e);
         }
     }
 
     async function speichereDatenInCloud() {
-        var ready = await warteAufFirestore(600);
-        if (!ready) {
-            console.warn("Firebase ist noch nicht bereit – Daten wurden lokal gespeichert.");
-            return false;
-        }
         istGeradeAmSpeichern = true;
         try {
             var payload = {
@@ -2197,33 +2149,35 @@
                 datenKlassen: datenKlassen,
                 datenRaeume: datenRaeume,
                 klassenPasswoerter: klassenPasswoerter,
-                raumPasswoerter: raumPasswoerter
+                raumPasswoerter: raumPasswoerter,
+                updated_at: new Date().toISOString()
             };
 
-            return await window.firestoreBridge.writeDoc(FIREBASE_COLLECTION, FIREBASE_DOC_ID, {
-                id: FIREBASE_DOC_ID,
-                data: payload,
-                updated_at: new Date().toISOString()
+            var url = "https://api.jsonbin.io/v3/b/" + encodeURIComponent(JSONBIN_CONFIG.binId);
+            var res = await fetch(url, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-Master-Key": JSONBIN_CONFIG.masterKey
+                },
+                body: JSON.stringify(payload)
             });
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return true;
         } catch (e) {
-            console.error("Firebase Speicherfehler:", e);
+            console.error("JSONBin Speicherfehler:", e);
             return false;
         } finally {
             istGeradeAmSpeichern = false;
         }
     }
 
-    async function migriereLokaleDatenNachFirebase() {
-        var ready = await warteAufFirestore(600);
-        if (!ready) {
-            alert("Firebase konnte nicht initialisiert werden.");
-            return;
-        }
+    async function migriereLokaleDatenNachCloud() {
         var ok = await speichereDatenInCloud();
         if (ok) {
-            zeigeAppleInfoPopup("Alle lokalen Pläne, Entwürfe & Passwörter wurden erfolgreich in Firebase hochgeladen!");
+            zeigeAppleInfoPopup("Alle lokalen Pläne & Entwürfe wurden erfolgreich in JSONBin hochgeladen!");
         } else {
-            alert("Fehler beim Hochladen in Firebase. Prüfe bitte in der Firebase-Konsole, ob Firestore aktiviert ist und die Schreibregeln (Rules) erlaubt sind.");
+            alert("Fehler beim Hochladen in JSONBin. Prüfe bitte Bin-ID, Master-Key und deine Internetverbindung.");
         }
     }
 
