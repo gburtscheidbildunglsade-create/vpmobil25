@@ -9,8 +9,6 @@
     <meta name="application-name" content="Vplan25">
     <meta name="theme-color" content="#6e9be8">
     <title>Vplan25</title>
-    <!-- Supabase Bibliothek -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         :root {
             --ios-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -440,10 +438,10 @@
                 <span style="color:#ff3b30; font-weight:700;">Zugang dieser Schule löschen</span><span>&rsaquo;</span>
             </div>
         </div>
-        <div class="settings-header-title">Supabase Cloud-Datenbank</div>
+        <div class="settings-header-title">Firebase Cloud-Datenbank</div>
         <div class="settings-group">
-            <div class="settings-item" onclick="migriereLokaleDatenNachSupabase()">
-                <span style="color:#007aff; font-weight:600;">Lokale Pläne &amp; Entwürfe in Supabase hochladen</span><span>&rsaquo;</span>
+            <div class="settings-item" onclick="migriereLokaleDatenNachFirebase()">
+                <span style="color:#007aff; font-weight:600;">Lokale Pläne &amp; Entwürfe in Firebase hochladen</span><span>&rsaquo;</span>
             </div>
         </div>
     </div>
@@ -647,22 +645,35 @@
     </div>
 </div>
 
-<script>
-    // =========================================================================
-    // SUPABASE KONFIGURATION (Hier deine URL & deinen Key aus Project Settings -> API eintragen)
-    // =========================================================================
-    var SUPABASE_URL = "https://hcvrotdtskwnzdlybqjl.supabase.co"; // <-- Prüfe deine exakte Project URL in Supabase!
-    var SUPABASE_ANON_KEY = "sb_publishable_ZdHlvqfUKRZSNVpO4798ig_iW36PBBS";
-    var SUPABASE_TABLE = "vplan_store"
-    var SUPABASE_RECORD_ID = "main_vplan25";
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    var supabaseClient = null;
+    // =========================================================================
+    // FIREBASE KONFIGURATION
+    // =========================================================================
+    const firebaseConfig = {
+        apiKey: "AIzaSyChEQmo4y8tGEYEDxK8YWn1DPsjIHMHT_E",
+        authDomain: "vplan25.firebaseapp.com",
+        projectId: "vplan25",
+        storageBucket: "vplan25.firebasestorage.app",
+        messagingSenderId: "542410358064",
+        appId: "1:542410358064:web:656df5dce55b2788031cf5",
+        measurementId: "G-8H442367PF"
+    };
+
+    const FIREBASE_COLLECTION = "vplan_store";
+    const FIREBASE_DOC_ID = "main_vplan25";
+
+    let firebaseApp = null;
+    let db = null;
     try {
-        if (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== "sb_publishable_ZdHlvqfUKRZSNVpO4798ig_iW36PBBS") {
-            supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-        }
+        firebaseApp = initializeApp(firebaseConfig);
+        getAnalytics(firebaseApp);
+        db = getFirestore(firebaseApp);
     } catch (err) {
-        console.error("Supabase Init-Fehler:", err);
+        console.error("Firebase Init-Fehler:", err);
     }
 
     var datenKlassen = JSON.parse(localStorage.getItem('vplan25_klassen_list') || 'null') || [
@@ -1809,10 +1820,10 @@
         var backup = JSON.parse(JSON.stringify(draftPlaene)); draftPlaene = {}; localStorage.removeItem('vpmobil24_drafts');
         var ok = await speichereDatenInCloud();
         if (btn) { btn.disabled = false; btn.innerText = alterText; }
-        if (!ok) { draftPlaene = backup; localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene)); aktualisiereAdminStatusAnzeige(); alert("Fehler beim Hochladen zu Supabase!"); return; }
+        if (!ok) { draftPlaene = backup; localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene)); aktualisiereAdminStatusAnzeige(); alert("Fehler beim Hochladen zu Firebase!"); return; }
         aktualisiereAdminStatusAnzeige();
         if (document.getElementById('planScreen').classList.contains('active') && aktuellesObjekt) zeigePlan();
-        alert("Alle Pläne erfolgreich in Supabase veröffentlicht (" + zeitstempel + ")");
+        alert("Alle Pläne erfolgreich in Firebase veröffentlicht (" + zeitstempel + ")");
     }
 
     function closeModal() {
@@ -1823,23 +1834,22 @@
     }
 
     // =========================================================================
-    // SUPABASE CLOUD-SYNC FUNKTIONEN
+    // FIREBASE CLOUD-SYNC FUNKTIONEN (FIRESTORE)
     // =========================================================================
     async function ladeDatenAusCloud(manuell) {
-        if (istGeradeAmSpeichern || !supabaseClient) return;
+        if (istGeradeAmSpeichern || !db) return;
         try {
-            const { data, error } = await supabaseClient
-                .from(SUPABASE_TABLE)
-                .select('data')
-                .eq('id', SUPABASE_RECORD_ID)
-                .maybeSingle();
+            const docRef = doc(db, FIREBASE_COLLECTION, FIREBASE_DOC_ID);
+            const docSnap = await getDoc(docRef);
 
-            if (error || !data || !data.data || istGeradeAmSpeichern) {
-                if (error) console.error("Supabase Ladefehler:", error.message);
+            if (!docSnap.exists() || istGeradeAmSpeichern) {
                 return;
             }
 
-            var r = data.data;
+            var docData = docSnap.data();
+            var r = docData && docData.data ? docData.data : docData;
+            if (!r) return;
+
             var alterPlan = JSON.stringify(publishedPlaene);
             var alterMeta = JSON.stringify(dayMeta);
 
@@ -1869,13 +1879,13 @@
 
             if ((alterPlan !== JSON.stringify(publishedPlaene) || alterMeta !== JSON.stringify(dayMeta)) && document.getElementById('planScreen').classList.contains('active') && aktuellesObjekt) zeigePlan();
         } catch (e) {
-            console.error("Cloud-Ladefehler:", e);
+            console.error("Firebase Ladefehler:", e);
         }
     }
 
     async function speichereDatenInCloud() {
-        if (!supabaseClient) {
-            console.warn("Supabase ist noch nicht konfiguriert – Daten wurden nur lokal gespeichert.");
+        if (!db) {
+            console.warn("Firebase ist nicht initialisiert – Daten wurden nur lokal gespeichert.");
             return false;
         }
         istGeradeAmSpeichern = true;
@@ -1894,39 +1904,87 @@
                 raumPasswoerter: raumPasswoerter
             };
 
-            const { error } = await supabaseClient
-                .from(SUPABASE_TABLE)
-                .upsert({
-                    id: SUPABASE_RECORD_ID,
-                    data: payload,
-                    updated_at: new Date().toISOString()
-                }, { onConflict: 'id' });
+            const docRef = doc(db, FIREBASE_COLLECTION, FIREBASE_DOC_ID);
+            await setDoc(docRef, {
+                id: FIREBASE_DOC_ID,
+                data: payload,
+                updated_at: new Date().toISOString()
+            }, { merge: true });
 
-            if (error) {
-                console.error("Supabase Speicherfehler:", error.message);
-                return false;
-            }
             return true;
         } catch (e) {
-            console.error("Cloud-Speicherfehler:", e);
+            console.error("Firebase Speicherfehler:", e);
             return false;
         } finally {
             istGeradeAmSpeichern = false;
         }
     }
 
-    async function migriereLokaleDatenNachSupabase() {
-        if (!supabaseClient) {
-            alert("Bitte trage zuerst deine Supabase-URL und deinen API-Key im Quellcode ein.");
+    async function migriereLokaleDatenNachFirebase() {
+        if (!db) {
+            alert("Firebase konnte nicht initialisiert werden.");
             return;
         }
         var ok = await speichereDatenInCloud();
         if (ok) {
-            zeigeAppleInfoPopup("Alle lokalen Pläne, Entwürfe & Passwörter wurden erfolgreich in Supabase hochgeladen!");
+            zeigeAppleInfoPopup("Alle lokalen Pläne, Entwürfe & Passwörter wurden erfolgreich in Firebase hochgeladen!");
         } else {
-            alert("Fehler beim Hochladen in Supabase. Prüfe bitte, ob die Tabelle 'vplan_store' erstellt wurde.");
+            alert("Fehler beim Hochladen in Firebase. Prüfe bitte in der Firebase-Konsole, ob Firestore aktiviert ist und die Schreibregeln (Rules) erlaubt sind.");
         }
     }
+
+    // Funktionen global für HTML onclick-Handler verfügbar machen
+    Object.assign(window, {
+        abbrechenZugang,
+        speichereZugang,
+        abbrechenObjektPasswort,
+        pruefeObjektPasswort,
+        toggleObjektPasswortSichtbar,
+        zeigeScreen,
+        veroeffentlicheAllePlaene,
+        oeffnePasswortVerwaltung,
+        waehleSchule,
+        speichereLehrerPasswortNeu,
+        speichereKlassePasswortNeu,
+        speichereRaumPasswortNeu,
+        bearbeitePasswort,
+        schliesseAuswahlScreen,
+        wechselTab,
+        filterListe,
+        waehleAuswahlEintrag,
+        oeffneZugangFuerSchule,
+        abmeldenAktiveSchule,
+        migriereLokaleDatenNachFirebase,
+        zeigeAuswahl,
+        wocheWechseln,
+        deaktiviereListenAnsicht,
+        toggleKompaktListenAnsicht,
+        ladeDatenAusCloud,
+        klickeTagHeader,
+        aendereFreieRaumStunde,
+        renderFreieRaeume,
+        zeigePlan,
+        schliesseUnterrichtAuswahl,
+        adminFuegeUnterrichtHinzu,
+        unterrichtAlleWaehlen,
+        speichereEntwurfBlock,
+        loescheEntwurfBlock,
+        speichereTagInfo,
+        speichereUnterrichtEdit,
+        closeModal,
+        loescheFavoriten,
+        oeffneFavoritAuswahl,
+        ladePlanAnsicht,
+        oeffneUnterrichtAuswahl,
+        oeffneFreieRaeume,
+        klickeKompaktBlock,
+        zurBlockAnsichtWechseln,
+        oeffneAdminEditorAusListenPopup,
+        klickeZelle,
+        toggleUnterrichtItem,
+        oeffneUnterrichtEdit,
+        adminLoescheUnterricht
+    });
 
     window.addEventListener('DOMContentLoaded', async () => {
         initialisiereAppIconsUndManifest();
