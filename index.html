@@ -105,10 +105,11 @@
         .zugang-input { flex: 1; border: none; outline: none; font-size: 15px; color: #000000; background: transparent; font-family: var(--ios-font); }
         .zugang-hint { text-align: center; font-size: 12px; color: #6e6e73; margin-top: 12px; }
         .stamm-box { background: #ffffff; margin: 12px; border-radius: 10px; padding: 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
-        .stamm-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 4px; border-bottom: 1px solid #ececef; gap: 8px; font-size: 14px; }
+        .stamm-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 4px; border-bottom: 1px solid #ececef; gap: 8px; font-size: 13.5px; flex-wrap: wrap; }
         .stamm-row:last-child { border-bottom: none; }
+        .stamm-actions { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
         .stamm-input { border: 1px solid #cbd5e1; border-radius: 6px; padding: 7px 8px; font-size: 13px; background: #ffffff; color: #000000; width: 100%; font-family: var(--ios-font); }
-        .stamm-btn-sm { border: none; border-radius: 5px; padding: 6px 9px; font-size: 12px; font-weight: 700; cursor: pointer; color: #ffffff; white-space: nowrap; font-family: var(--ios-font); }
+        .stamm-btn-sm { border: none; border-radius: 5px; padding: 5px 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; color: #ffffff; white-space: nowrap; font-family: var(--ios-font); }
         .settings-container { padding: 15px; }
         .settings-group { background: white; border-radius: 10px; margin-bottom: 15px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
         .settings-item { padding: 14px 15px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; font-size: 15px; cursor: pointer; }
@@ -326,7 +327,7 @@
             <span id="entwurfStatusText" class="draft-badge">Alle Pläne sind aktuell veröffentlicht.</span>
         </div>
         <div id="stundenplanPasswortBox" class="stp-panel-box" style="display: none;">
-            <button type="button" class="stp-btn" onclick="oeffnePasswortVerwaltung()">Passwörter (Lehrer, Klassen &amp; Räume)</button>
+            <button type="button" class="stp-btn" onclick="oeffnePasswortVerwaltung()">Kürzel, Klassen, Räume &amp; Passwörter</button>
         </div>
         <div class="fav-grid" id="favoritenRaster"></div>
         <div class="schools-row">
@@ -359,24 +360,24 @@
     </div>
 </div>
 
-<!-- PASSWORTVERWALTUNG -->
+<!-- STAMMDATEN- & PASSWORTVERWALTUNG -->
 <div id="stammdatenScreen" class="screen">
     <div class="ios-top-nav">
         <button type="button" class="ios-link" onclick="zeigeScreen('hauptmenueScreen')"><span class="ios-chevron-back">&lsaquo;</span></button>
-        <span style="font-weight:700;">Passwörter verwalten</span>
+        <span style="font-weight:700;">Kürzel, Klassen &amp; Räume</span>
         <span style="width:28px;"></span>
     </div>
     <div class="stamm-box">
-        <div class="modal-title">Lehrer-Passwörter</div>
+        <div class="modal-title">Lehrer-Kürzel &amp; Passwörter</div>
         <div style="display:grid; grid-template-columns: 1fr 1.2fr auto; gap:6px; margin-bottom:8px;">
-            <input type="text" id="neuLehrerPwKuerzel" class="stamm-input" placeholder="Lehrer (z.B. Brt)">
+            <input type="text" id="neuLehrerPwKuerzel" class="stamm-input" placeholder="Kürzel (z.B. Brt)">
             <input type="text" id="neuLehrerPwWert" class="stamm-input" placeholder="Passwort">
             <button type="button" class="stamm-btn-sm" style="background:#2ecc71;" onclick="speichereLehrerPasswortNeu()">Speichern</button>
         </div>
         <div id="listeLehrerPasswoerter"></div>
     </div>
     <div class="stamm-box">
-        <div class="modal-title">Klassen-Passwörter</div>
+        <div class="modal-title">Klassen &amp; Passwörter</div>
         <div style="display:grid; grid-template-columns: 1fr 1.2fr auto; gap:6px; margin-bottom:8px;">
             <input type="text" id="neuKlassePwName" class="stamm-input" placeholder="Klasse (z.B. 06/1)">
             <input type="text" id="neuKlassePwWert" class="stamm-input" placeholder="Passwort">
@@ -385,7 +386,7 @@
         <div id="listeKlassePasswoerter"></div>
     </div>
     <div class="stamm-box">
-        <div class="modal-title">Raum-Passwörter</div>
+        <div class="modal-title">Räume &amp; Passwörter</div>
         <div style="display:grid; grid-template-columns: 1fr 1.2fr auto; gap:6px; margin-bottom:8px;">
             <input type="text" id="neuRaumPwName" class="stamm-input" placeholder="Raum (z.B. 123)">
             <input type="text" id="neuRaumPwWert" class="stamm-input" placeholder="Passwort">
@@ -691,6 +692,7 @@
 <script>
     const FIREBASE_COLLECTION = "vplan_store";
     const FIREBASE_DOC_ID = "main_vplan25";
+    const MITTWOCH_TAG_INDEX = 2;
 
     var datenKlassen = JSON.parse(localStorage.getItem('vplan25_klassen_list') || 'null') || [
         "01/1", "01/2", "01/3", "01/4", "02/1", "02/2", "02/3", "02/4", "03/1", "03/2", "03/3", "03/4", "04/1", "04/2", "04/3", "04/4",
@@ -947,16 +949,16 @@
 
     function aktualisiereAdminStatusAnzeige() {
         var box = document.getElementById('adminUploadContainer'), statusTxt = document.getElementById('entwurfStatusText'), stpBox = document.getElementById('stundenplanPasswortBox');
-        if (stpBox) stpBox.style.display = istStundenplanZugang ? 'block' : 'none';
+        if (stpBox) stpBox.style.display = (istStundenplanZugang || istAdmin) ? 'block' : 'none';
         if (!istAdmin) { if (box) box.style.display = 'none'; return; }
         box.style.display = 'block';
         var hatEntwurf = Object.keys(draftPlaene).length > 0;
-        statusTxt.innerText = hatEntwurf ? "Unveröffentlichte Änderungen vorhanden – auf Veröffentlichen drücken!" : "Alle Pläne sind aktuell veröffentlicht.";
+        statusTxt.innerText = hatEntwurf ? "Unveröffentlichte Änderungen vorhanden (nur auf diesem Gerät sichtbar bis Veröffentlichung)!" : "Alle Pläne sind aktuell veröffentlicht.";
         statusTxt.style.color = hatEntwurf ? "#d35400" : "#27ae60";
     }
 
     async function oeffnePasswortVerwaltung() {
-        if (!istStundenplanZugang) return;
+        if (!istStundenplanZugang && !istAdmin) return;
         renderPasswortListen();
         zeigeScreen('stammdatenScreen');
         ladeDatenAusCloud(true);
@@ -964,18 +966,114 @@
 
     function renderPasswortListen() {
         sortiereListenUndSpeichereLokal();
-        document.getElementById('listeLehrerPasswoerter').innerHTML = datenLehrer.map(function(kr) {
+
+        var lehrerContainer = document.getElementById('listeLehrerPasswoerter');
+        lehrerContainer.innerHTML = '';
+        datenLehrer.forEach(function(kr) {
             var pw = (lehrerMeta[kr] && lehrerMeta[kr].passwort) ? lehrerMeta[kr].passwort : '';
-            return '<div class="stamm-row"><span><strong>' + kr + '</strong> · Passwort: <code>' + (pw || '(keins)') + '</code></span><button type="button" class="stamm-btn-sm" style="background:#3b73e8;" onclick="bearbeitePasswort(\'lehrer\', \'' + kr + '\')">Passwort ändern</button></div>';
-        }).join('');
-        document.getElementById('listeKlassePasswoerter').innerHTML = datenKlassen.map(function(kl) {
+            var row = document.createElement('div');
+            row.className = 'stamm-row';
+
+            var infoSpan = document.createElement('span');
+            infoSpan.innerHTML = '<strong></strong> · Passwort: <code></code>';
+            infoSpan.querySelector('strong').textContent = kr;
+            infoSpan.querySelector('code').textContent = pw || '(keins)';
+
+            var actions = document.createElement('div');
+            actions.className = 'stamm-actions';
+
+            var btnEdit = document.createElement('button');
+            btnEdit.type = 'button';
+            btnEdit.className = 'stamm-btn-sm';
+            btnEdit.style.background = '#3b73e8';
+            btnEdit.textContent = 'Bearbeiten';
+            btnEdit.addEventListener('click', function() { bearbeiteEintrag('lehrer', kr); });
+
+            var btnDel = document.createElement('button');
+            btnDel.type = 'button';
+            btnDel.className = 'stamm-btn-sm';
+            btnDel.style.background = '#ff3b30';
+            btnDel.textContent = 'Löschen';
+            btnDel.addEventListener('click', function() { loescheEintrag('lehrer', kr); });
+
+            actions.appendChild(btnEdit);
+            actions.appendChild(btnDel);
+            row.appendChild(infoSpan);
+            row.appendChild(actions);
+            lehrerContainer.appendChild(row);
+        });
+
+        var klassenContainer = document.getElementById('listeKlassePasswoerter');
+        klassenContainer.innerHTML = '';
+        datenKlassen.forEach(function(kl) {
             var pw = klassenPasswoerter[kl] || '';
-            return '<div class="stamm-row"><span><strong>' + kl + '</strong> · Passwort: <code>' + (pw || '(keins)') + '</code></span><button type="button" class="stamm-btn-sm" style="background:#3b73e8;" onclick="bearbeitePasswort(\'klassen\', \'' + kl + '\')">Passwort ändern</button></div>';
-        }).join('');
-        document.getElementById('listeRaumPasswoerter').innerHTML = datenRaeume.map(function(rm) {
+            var row = document.createElement('div');
+            row.className = 'stamm-row';
+
+            var infoSpan = document.createElement('span');
+            infoSpan.innerHTML = '<strong></strong> · Passwort: <code></code>';
+            infoSpan.querySelector('strong').textContent = kl;
+            infoSpan.querySelector('code').textContent = pw || '(keins)';
+
+            var actions = document.createElement('div');
+            actions.className = 'stamm-actions';
+
+            var btnEdit = document.createElement('button');
+            btnEdit.type = 'button';
+            btnEdit.className = 'stamm-btn-sm';
+            btnEdit.style.background = '#3b73e8';
+            btnEdit.textContent = 'Bearbeiten';
+            btnEdit.addEventListener('click', function() { bearbeiteEintrag('klassen', kl); });
+
+            var btnDel = document.createElement('button');
+            btnDel.type = 'button';
+            btnDel.className = 'stamm-btn-sm';
+            btnDel.style.background = '#ff3b30';
+            btnDel.textContent = 'Löschen';
+            btnDel.addEventListener('click', function() { loescheEintrag('klassen', kl); });
+
+            actions.appendChild(btnEdit);
+            actions.appendChild(btnDel);
+            row.appendChild(infoSpan);
+            row.appendChild(actions);
+            klassenContainer.appendChild(row);
+        });
+
+        var raumContainer = document.getElementById('listeRaumPasswoerter');
+        raumContainer.innerHTML = '';
+        datenRaeume.forEach(function(rm) {
             var pw = raumPasswoerter[rm] || '';
-            return '<div class="stamm-row"><span><strong>' + rm + '</strong> · Passwort: <code>' + (pw || '(keins)') + '</code></span><button type="button" class="stamm-btn-sm" style="background:#3b73e8;" onclick="bearbeitePasswort(\'raeume\', \'' + rm + '\')">Passwort ändern</button></div>';
-        }).join('');
+            var row = document.createElement('div');
+            row.className = 'stamm-row';
+
+            var infoSpan = document.createElement('span');
+            infoSpan.innerHTML = '<strong></strong> · Passwort: <code></code>';
+            infoSpan.querySelector('strong').textContent = rm;
+            infoSpan.querySelector('code').textContent = pw || '(keins)';
+
+            var actions = document.createElement('div');
+            actions.className = 'stamm-actions';
+
+            var btnEdit = document.createElement('button');
+            btnEdit.type = 'button';
+            btnEdit.className = 'stamm-btn-sm';
+            btnEdit.style.background = '#3b73e8';
+            btnEdit.textContent = 'Bearbeiten';
+            btnEdit.addEventListener('click', function() { bearbeiteEintrag('raeume', rm); });
+
+            var btnDel = document.createElement('button');
+            btnDel.type = 'button';
+            btnDel.className = 'stamm-btn-sm';
+            btnDel.style.background = '#ff3b30';
+            btnDel.textContent = 'Löschen';
+            btnDel.addEventListener('click', function() { loescheEintrag('raeume', rm); });
+
+            actions.appendChild(btnEdit);
+            actions.appendChild(btnDel);
+            row.appendChild(infoSpan);
+            row.appendChild(actions);
+            raumContainer.appendChild(row);
+        });
     }
 
     async function speichereLehrerPasswortNeu() {
@@ -1004,15 +1102,76 @@
         sortiereListenUndSpeichereLokal(); renderPasswortListen(); await speichereDatenInCloud();
     }
 
-    async function bearbeitePasswort(typ, name) {
-        var altPw = typ === 'lehrer' ? ((lehrerMeta[name] && lehrerMeta[name].passwort) || '') : (typ === 'klassen' ? (klassenPasswoerter[name] || '') : (raumPasswoerter[name] || ''));
-        var neuPw = prompt("Neues Passwort für " + name + " (leer = kein Passwort):", altPw);
+    async function bearbeiteEintrag(typ, alterName) {
+        var altPw = typ === 'lehrer'
+            ? ((lehrerMeta[alterName] && lehrerMeta[alterName].passwort) || '')
+            : (typ === 'klassen' ? (klassenPasswoerter[alterName] || '') : (raumPasswoerter[alterName] || ''));
+
+        var labelText = typ === 'lehrer' ? 'Kürzel' : (typ === 'klassen' ? 'Klasse' : 'Raum');
+        var neuName = prompt("Neuer Name für " + labelText + " '" + alterName + "':", alterName);
+        if (neuName === null) return;
+        neuName = neuName.trim();
+        if (!neuName) return;
+
+        var neuPw = prompt("Passwort für '" + neuName + "' (leer = kein Passwort):", altPw);
         if (neuPw === null) return;
         neuPw = neuPw.trim();
-        if (typ === 'lehrer') { if (!lehrerMeta[name]) lehrerMeta[name] = { name: name, passwort: neuPw }; else lehrerMeta[name].passwort = neuPw; }
-        else if (typ === 'klassen') { if (neuPw) klassenPasswoerter[name] = neuPw; else delete klassenPasswoerter[name]; }
-        else if (typ === 'raeume') { if (neuPw) raumPasswoerter[name] = neuPw; else delete raumPasswoerter[name]; }
-        sortiereListenUndSpeichereLokal(); renderPasswortListen(); await speichereDatenInCloud();
+
+        if (typ === 'lehrer') {
+            var altMeta = lehrerMeta[alterName] || { name: alterName, passwort: "" };
+            if (neuName !== alterName) delete lehrerMeta[alterName];
+            lehrerMeta[neuName] = {
+                name: (altMeta.name && altMeta.name !== alterName) ? altMeta.name : neuName,
+                passwort: neuPw
+            };
+        } else if (typ === 'klassen') {
+            var kIdx = datenKlassen.indexOf(alterName);
+            if (kIdx > -1) datenKlassen.splice(kIdx, 1);
+            if (datenKlassen.indexOf(neuName) === -1) datenKlassen.push(neuName);
+            if (neuName !== alterName) delete klassenPasswoerter[alterName];
+            if (neuPw) klassenPasswoerter[neuName] = neuPw; else delete klassenPasswoerter[neuName];
+        } else if (typ === 'raeume') {
+            var rIdx = datenRaeume.indexOf(alterName);
+            if (rIdx > -1) datenRaeume.splice(rIdx, 1);
+            if (datenRaeume.indexOf(neuName) === -1) datenRaeume.push(neuName);
+            if (neuName !== alterName) delete raumPasswoerter[alterName];
+            if (neuPw) raumPasswoerter[neuName] = neuPw; else delete raumPasswoerter[neuName];
+        }
+
+        if (aktuellesObjekt === alterName) aktuellesObjekt = neuName;
+        favoriten = favoriten.map(function(f) {
+            if (f.modus === typ && f.name === alterName) return { name: neuName, modus: f.modus };
+            return f;
+        });
+        speichereFavoritenLokal();
+        sortiereListenUndSpeichereLokal();
+        renderPasswortListen();
+        await speichereDatenInCloud();
+    }
+
+    async function loescheEintrag(typ, name) {
+        var labelText = typ === 'lehrer' ? 'Kürzel' : (typ === 'klassen' ? 'Klasse' : 'Raum');
+        if (!confirm(labelText + " '" + name + "' wirklich löschen?")) return;
+
+        if (typ === 'lehrer') {
+            delete lehrerMeta[name];
+        } else if (typ === 'klassen') {
+            datenKlassen = datenKlassen.filter(function(item) { return item !== name; });
+            delete klassenPasswoerter[name];
+        } else if (typ === 'raeume') {
+            datenRaeume = datenRaeume.filter(function(item) { return item !== name; });
+            delete raumPasswoerter[name];
+        }
+
+        favoriten = favoriten.filter(function(f) { return !(f.modus === typ && f.name === name); });
+        speichereFavoritenLokal();
+        if (aktuellesObjekt === name && aktuellerModus === typ) {
+            aktuellesObjekt = '';
+            zeigeScreen('hauptmenueScreen');
+        }
+        sortiereListenUndSpeichereLokal();
+        renderPasswortListen();
+        await speichereDatenInCloud();
     }
 
     function getBenoetigtesObjektPasswort(name, modus) {
@@ -1370,6 +1529,15 @@
     function getKlassenPlanKey(offset, objektName) { return (objektName || aktuellesObjekt) + '_' + getIsoWochenId(offset); }
     function getDayMetaKey(tagIndex) { return 'global_w_' + getIsoWochenId() + '_d' + tagIndex; }
 
+    function hatLokalenEntwurfFuerTag(planKey, tagIndex) {
+        var dPlan = draftPlaene[planKey];
+        if (!dPlan || typeof dPlan !== 'object') return false;
+        var suffix = '_' + tagIndex;
+        return Object.keys(dPlan).some(function(cellKey) {
+            return cellKey.endsWith(suffix);
+        });
+    }
+
     function markiereTagAlsGeaendert(planKey, tagIndex) {
         var parts = planKey.split('_');
         if (parts.length >= 2) {
@@ -1471,6 +1639,7 @@
             maxStunde = 0;
             stundenZeiten.forEach(function(s) {
                 for (var tag = 0; tag < 5; tag++) {
+                    if (tag === MITTWOCH_TAG_INDEX && hatLokalenEntwurfFuerTag(planKey, MITTWOCH_TAG_INDEX)) continue;
                     if (hatSichtbarenInhalt(normalisiereBlockDaten(aktiverPlanDaten[s.stunde + '_' + tag] || null)) && s.stunde > maxStunde) maxStunde = s.stunde;
                 }
             });
@@ -1479,6 +1648,10 @@
         document.getElementById('stundenRasterKoerper').innerHTML = sichtbareZeiten.map(function(s) {
             var tds = '';
             for (var tag = 0; tag < 5; tag++) {
+                if (!istAdmin && tag === MITTWOCH_TAG_INDEX && hatLokalenEntwurfFuerTag(planKey, MITTWOCH_TAG_INDEX)) {
+                    tds += '<td class="slot-cell">' + renderBlockHtml(null, s.stunde + '_' + tag, false) + '</td>';
+                    continue;
+                }
                 var cellKey = s.stunde + '_' + tag, blockDaten = normalisiereBlockDaten(aktiverPlanDaten[cellKey] || null);
                 if (blockDaten && !hatPausenaufsicht(blockDaten) && !istBlockSichtbarFuerNutzer(blockDaten)) blockDaten = null;
                 var pubBlock = normalisiereBlockDaten((publishedPlaene[planKey] && publishedPlaene[planKey][cellKey]) || null);
@@ -1492,6 +1665,7 @@
         var langNamen = ["Mo., ", "Di., ", "Mi., ", "Do., ", "Fr., "];
         var html = '';
         for (var tag = 0; tag < 5; tag++) {
+            if (!istAdmin && tag === MITTWOCH_TAG_INDEX && hatLokalenEntwurfFuerTag(planKey, MITTWOCH_TAG_INDEX)) continue;
             var meta = dayMeta[getDayMetaKey(tag)] || { exportTime: "", info: "" };
             var rowsHtml = '';
             stundenZeiten.forEach(function(s) {
@@ -1856,8 +2030,11 @@
         if (aktuellerModus === 'klassen') {
             synchronisiereRaumPlaeneAusKlassenPlan(aktuellesObjekt, getIsoWochenId(schnelleWocheOffset), draftPlaene[planKey], draftPlaene);
         }
-        markiereTagAlsGeaendert(planKey, tagIndex); localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
-        aktualisiereAdminStatusAnzeige(); speichereDatenInCloud(); closeModal(); zeigePlan();
+        markiereTagAlsGeaendert(planKey, tagIndex);
+        localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
+        aktualisiereAdminStatusAnzeige();
+        if (tagIndex !== MITTWOCH_TAG_INDEX) speichereDatenInCloud();
+        closeModal(); zeigePlan();
     }
 
     function loescheEntwurfBlock() {
@@ -1865,8 +2042,11 @@
         var planKey = getKlassenPlanKey(), tagIndex = parseInt(aktuellerCellKey.split('_')[1], 10);
         if (!draftPlaene[planKey]) draftPlaene[planKey] = JSON.parse(JSON.stringify(publishedPlaene[planKey] || {}));
         delete draftPlaene[planKey][aktuellerCellKey];
-        markiereTagAlsGeaendert(planKey, tagIndex); localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
-        aktualisiereAdminStatusAnzeige(); speichereDatenInCloud(); closeModal(); zeigePlan();
+        markiereTagAlsGeaendert(planKey, tagIndex);
+        localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
+        aktualisiereAdminStatusAnzeige();
+        if (tagIndex !== MITTWOCH_TAG_INDEX) speichereDatenInCloud();
+        closeModal(); zeigePlan();
     }
 
     async function veroeffentlicheAllePlaene() {
@@ -1928,6 +2108,25 @@
         return !!(window.firestoreBridge && window.firestoreBridge.isReady());
     }
 
+    function mergePublishedOhneLokalenMittwochEntwurf(cloudPublished, localPublished) {
+        var merged = JSON.parse(JSON.stringify(cloudPublished || {}));
+        var suffix = '_' + MITTWOCH_TAG_INDEX;
+        Object.keys(draftPlaene || {}).forEach(function(pk) {
+            if (!hatLokalenEntwurfFuerTag(pk, MITTWOCH_TAG_INDEX)) return;
+            if (!merged[pk]) merged[pk] = {};
+            Object.keys(merged[pk]).forEach(function(cellKey) {
+                if (cellKey.endsWith(suffix)) {
+                    if (localPublished && localPublished[pk] && localPublished[pk][cellKey]) {
+                        merged[pk][cellKey] = JSON.parse(JSON.stringify(localPublished[pk][cellKey]));
+                    } else {
+                        delete merged[pk][cellKey];
+                    }
+                }
+            });
+        });
+        return merged;
+    }
+
     async function ladeDatenAusCloud(manuell) {
         if (istGeradeAmSpeichern) return;
         var ready = await warteAufFirestore(1200);
@@ -1942,25 +2141,30 @@
             var alterPlan = JSON.stringify(publishedPlaene);
             var alterMeta = JSON.stringify(dayMeta);
 
-            if (r.publishedPlaene) { publishedPlaene = r.publishedPlaene; localStorage.setItem('vpmobil24_published', JSON.stringify(publishedPlaene)); }
+            if (r.publishedPlaene) {
+                publishedPlaene = mergePublishedOhneLokalenMittwochEntwurf(r.publishedPlaene, publishedPlaene);
+                localStorage.setItem('vpmobil24_published', JSON.stringify(publishedPlaene));
+            }
             if (r.lastPublishedAt) { lastPublishedAt = r.lastPublishedAt; localStorage.setItem('vpmobil24_last_published_at', lastPublishedAt); }
             if (r.lastExportToken) { lastExportToken = r.lastExportToken; localStorage.setItem('vpmobil24_last_export_token', lastExportToken); pruefeUndStarteRotanzeigeBeiExport(); }
             if (r.dayMeta) { for (var k in r.dayMeta) { if (!dayMeta[k] || !dayMeta[k].dirty) dayMeta[k] = r.dayMeta[k]; } localStorage.setItem('vpmobil24_daymeta', JSON.stringify(dayMeta)); }
             if (r.klassenUnterricht) { klassenUnterricht = r.klassenUnterricht; localStorage.setItem('vpmobil24_unterricht', JSON.stringify(klassenUnterricht)); }
 
             if (r.lehrerMeta && typeof r.lehrerMeta === 'object') {
+                var neuMeta = {};
                 Object.keys(r.lehrerMeta).forEach(function(kr) {
                     var rm = r.lehrerMeta[kr] || {};
-                    lehrerMeta[kr] = { name: rm.name || kr, passwort: rm.passwort !== undefined ? String(rm.passwort) : "" };
+                    neuMeta[kr] = { name: rm.name || kr, passwort: rm.passwort !== undefined ? String(rm.passwort) : "" };
                 });
+                lehrerMeta = neuMeta;
             }
-            if (Array.isArray(r.datenKlassen)) { r.datenKlassen.forEach(function(kl) { if (datenKlassen.indexOf(kl) === -1) datenKlassen.push(kl); }); }
-            if (Array.isArray(r.datenRaeume)) { r.datenRaeume.forEach(function(rm) { if (datenRaeume.indexOf(rm) === -1) datenRaeume.push(rm); }); }
+            if (Array.isArray(r.datenKlassen)) datenKlassen = r.datenKlassen.slice();
+            if (Array.isArray(r.datenRaeume)) datenRaeume = r.datenRaeume.slice();
             if (r.klassenPasswoerter && typeof r.klassenPasswoerter === 'object') klassenPasswoerter = JSON.parse(JSON.stringify(r.klassenPasswoerter));
             if (r.raumPasswoerter && typeof r.raumPasswoerter === 'object') raumPasswoerter = JSON.parse(JSON.stringify(r.raumPasswoerter));
             sortiereListenUndSpeichereLokal();
 
-            if (document.getElementById('stammdatenScreen').classList.contains('active') && istStundenplanZugang) renderPasswortListen();
+            if (document.getElementById('stammdatenScreen').classList.contains('active') && (istStundenplanZugang || istAdmin)) renderPasswortListen();
             if (document.getElementById('auswahlScreen').classList.contains('active')) filterListe();
             if (document.getElementById('freieRaeumeScreen').classList.contains('active')) renderFreieRaeume();
             if (istAdmin) aktualisiereAdminStatusAnzeige();
@@ -1970,6 +2174,25 @@
         } catch (e) {
             console.error("Firebase Ladefehler:", e);
         }
+    }
+
+    function getCloudDraftsOhneLokalenMittwoch() {
+        var cloudDrafts = {};
+        var suffix = '_' + MITTWOCH_TAG_INDEX;
+        Object.keys(draftPlaene || {}).forEach(function(pk) {
+            var obj = draftPlaene[pk];
+            if (!obj || typeof obj !== 'object') return;
+            var filtered = {};
+            Object.keys(obj).forEach(function(cellKey) {
+                if (!cellKey.endsWith(suffix)) {
+                    filtered[cellKey] = obj[cellKey];
+                }
+            });
+            if (Object.keys(filtered).length > 0) {
+                cloudDrafts[pk] = filtered;
+            }
+        });
+        return cloudDrafts;
     }
 
     async function speichereDatenInCloud() {
@@ -1982,7 +2205,7 @@
         try {
             var payload = {
                 publishedPlaene: publishedPlaene,
-                draftPlaene: draftPlaene,
+                draftPlaene: getCloudDraftsOhneLokalenMittwoch(),
                 dayMeta: dayMeta,
                 klassenUnterricht: klassenUnterricht,
                 lastPublishedAt: lastPublishedAt,
