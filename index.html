@@ -2075,12 +2075,44 @@
     }
 
     // =========================================================================
-    // JSONBIN CLOUD-SYNC FUNKTIONEN
+    // JSONBIN CLOUD-SYNC FUNKTIONEN (NUR WOCHENFILTERUNG)
     // =========================================================================
     var JSONBIN_CONFIG = {
         binId: "6b1851b49ae09061bba0cb21",
         masterKey: "$2a$10$TSfwKVeJDFZLWKd5HLPKmecSex5otG4XUTXNkE/Ub6PVVg1rJM6bu"
     };
+
+    function getErlaubteWochenIdsFuerCloud() {
+        return [getIsoWochenId(0), getIsoWochenId(1)];
+    }
+
+    function filterePlaeneNachWochen(plaeneObj, erlaubteWochenIds) {
+        var ergebnis = {};
+        if (!plaeneObj || typeof plaeneObj !== 'object') return ergebnis;
+        Object.keys(plaeneObj).forEach(function(planKey) {
+            var passt = erlaubteWochenIds.some(function(wId) {
+                return planKey.endsWith('_' + wId);
+            });
+            if (passt) {
+                ergebnis[planKey] = JSON.parse(JSON.stringify(plaeneObj[planKey] || {}));
+            }
+        });
+        return ergebnis;
+    }
+
+    function filtereDayMetaNachWochen(metaObj, erlaubteWochenIds) {
+        var ergebnis = {};
+        if (!metaObj || typeof metaObj !== 'object') return ergebnis;
+        Object.keys(metaObj).forEach(function(metaKey) {
+            var passt = erlaubteWochenIds.some(function(wId) {
+                return metaKey.indexOf('global_w_' + wId + '_d') === 0;
+            });
+            if (passt) {
+                ergebnis[metaKey] = JSON.parse(JSON.stringify(metaObj[metaKey] || {}));
+            }
+        });
+        return ergebnis;
+    }
 
     function fuehrePlaeneZusammen(lokalObj, cloudObj) {
         var ergebnis = JSON.parse(JSON.stringify(lokalObj || {}));
@@ -2158,11 +2190,16 @@
         istGeradeAmSpeichern = true;
         lastCloudError = "";
         var ov = override || {};
+        var erlaubteWochenIds = getErlaubteWochenIdsFuerCloud();
         try {
+            var quellPublished = ov.publishedPlaene !== undefined ? ov.publishedPlaene : publishedPlaene;
+            var quellDraft = ov.draftPlaene !== undefined ? ov.draftPlaene : draftPlaene;
+            var quellDayMeta = ov.dayMeta !== undefined ? ov.dayMeta : dayMeta;
+
             var payload = {
-                publishedPlaene: ov.publishedPlaene !== undefined ? ov.publishedPlaene : publishedPlaene,
-                draftPlaene: ov.draftPlaene !== undefined ? ov.draftPlaene : draftPlaene,
-                dayMeta: ov.dayMeta !== undefined ? ov.dayMeta : dayMeta,
+                publishedPlaene: filterePlaeneNachWochen(quellPublished, erlaubteWochenIds),
+                draftPlaene: filterePlaeneNachWochen(quellDraft, erlaubteWochenIds),
+                dayMeta: filtereDayMetaNachWochen(quellDayMeta, erlaubteWochenIds),
                 klassenUnterricht: ov.klassenUnterricht !== undefined ? ov.klassenUnterricht : klassenUnterricht,
                 lastPublishedAt: ov.lastPublishedAt !== undefined ? ov.lastPublishedAt : lastPublishedAt,
                 lastExportToken: ov.lastExportToken !== undefined ? ov.lastExportToken : lastExportToken,
