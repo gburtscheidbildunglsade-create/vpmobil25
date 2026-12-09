@@ -724,6 +724,7 @@
     var tempUnterrichtSelection = [];
     var istGeradeAmSpeichern = false;
     var roterBannerTimeout = null;
+    var lastCloudError = "";
 
     var stundenZeiten = [
         { stunde: 1, start: "07:30", ende: "08:15" },
@@ -1844,7 +1845,7 @@
     function toggleUnterrichtItem(idx) { tempUnterrichtSelection[idx] = !tempUnterrichtSelection[idx]; renderUnterrichtKarten(); }
     function unterrichtAlleWaehlen(st) { tempUnterrichtSelection = (klassenUnterricht[aktuellesObjekt] || []).map(function() { return st; }); renderUnterrichtKarten(); }
 
-    function adminFuegeUnterrichtHinzu() {
+    async function adminFuegeUnterrichtHinzu() {
         if (!istAdmin) return;
         var fach = document.getElementById('uInputFach').value.trim(), kr = document.getElementById('uInputKuerzel').value.trim();
         if (!fach || !kr) return;
@@ -1853,14 +1854,14 @@
         if (!lehrerMeta[kr]) { lehrerMeta[kr] = { name: kr, passwort: "" }; sortiereListenUndSpeichereLokal(); }
         localStorage.setItem('vpmobil24_unterricht', JSON.stringify(klassenUnterricht));
         document.getElementById('uInputFach').value = ''; document.getElementById('uInputKuerzel').value = '';
-        renderUnterrichtKarten(); speichereDatenInCloud();
+        renderUnterrichtKarten(); await speichereDatenInCloud();
     }
 
-    function adminLoescheUnterricht(idx) {
+    async function adminLoescheUnterricht(idx) {
         if (!istAdmin) return;
         klassenUnterricht[aktuellesObjekt].splice(idx, 1); tempUnterrichtSelection.splice(idx, 1);
         localStorage.setItem('vpmobil24_unterricht', JSON.stringify(klassenUnterricht));
-        renderUnterrichtKarten(); speichereDatenInCloud();
+        renderUnterrichtKarten(); await speichereDatenInCloud();
     }
 
     function oeffneUnterrichtEdit(idx) {
@@ -1873,14 +1874,14 @@
         document.getElementById('editUKuerzel').value = kr; document.getElementById('editUName').value = m.name || kr; document.getElementById('editUPasswort').value = m.passwort || '';
     }
 
-    function speichereUnterrichtEdit() {
+    async function speichereUnterrichtEdit() {
         if (!istAdmin || aktuellerUEditIndex === null) return;
         var k = document.getElementById('editUKuerzel').value.trim(), nm = ohnePunktAmEnde(document.getElementById('editUName').value.trim()), pw = document.getElementById('editUPasswort').value.trim();
         if (k) {
             klassenUnterricht[aktuellesObjekt][aktuellerUEditIndex].kuerzel = k;
             lehrerMeta[k] = { name: nm || k, passwort: pw };
             sortiereListenUndSpeichereLokal(); localStorage.setItem('vpmobil24_unterricht', JSON.stringify(klassenUnterricht));
-            renderUnterrichtKarten(); speichereDatenInCloud();
+            renderUnterrichtKarten(); await speichereDatenInCloud();
         }
         closeModal();
     }
@@ -1907,14 +1908,14 @@
         } else if (meta.info) zeigeAppleInfoPopup(ohnePunktAmEnde(meta.info));
     }
 
-    function speichereTagInfo() {
+    async function speichereTagInfo() {
         if (!istAdmin || aktuellerTagIndex === null) return;
         var metaKey = getDayMetaKey(aktuellerTagIndex);
         if (!dayMeta[metaKey]) dayMeta[metaKey] = { exportTime: "", info: "", dirty: false };
         dayMeta[metaKey].info = ohnePunktAmEnde(document.getElementById('editTagInfo').value.trim());
         dayMeta[metaKey].exportTime = getAktuellenZeitstempel(); dayMeta[metaKey].dirty = false;
         localStorage.setItem('vpmobil24_daymeta', JSON.stringify(dayMeta));
-        speichereDatenInCloud(); closeModal(); zeigePlan();
+        await speichereDatenInCloud(); closeModal(); zeigePlan();
     }
 
     function klickeZelle(cellKey) {
@@ -1945,7 +1946,7 @@
         document.getElementById('editInfo').value = ohnePunktAmEnde(d.info || '');
     }
 
-    function speichereEntwurfBlock() {
+    async function speichereEntwurfBlock() {
         if (!istAdmin || !aktuellerCellKey) return;
         var planKey = getKlassenPlanKey(), tagIndex = parseInt(aktuellerCellKey.split('_')[1], 10);
         if (!draftPlaene[planKey]) draftPlaene[planKey] = JSON.parse(JSON.stringify(publishedPlaene[planKey] || {}));
@@ -1969,11 +1970,11 @@
         markiereTagAlsGeaendert(planKey, tagIndex);
         localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
         aktualisiereAdminStatusAnzeige();
-        speichereDatenInCloud();
+        await speichereDatenInCloud();
         closeModal(); zeigePlan();
     }
 
-    function loescheEntwurfBlock() {
+    async function loescheEntwurfBlock() {
         if (!istAdmin || !aktuellerCellKey) return;
         var planKey = getKlassenPlanKey(), tagIndex = parseInt(aktuellerCellKey.split('_')[1], 10);
         if (!draftPlaene[planKey]) draftPlaene[planKey] = JSON.parse(JSON.stringify(publishedPlaene[planKey] || {}));
@@ -1981,7 +1982,7 @@
         markiereTagAlsGeaendert(planKey, tagIndex);
         localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
         aktualisiereAdminStatusAnzeige();
-        speichereDatenInCloud();
+        await speichereDatenInCloud();
         closeModal(); zeigePlan();
     }
 
@@ -2016,41 +2017,53 @@
 
         var zeitstempel = getAktuellenZeitstempel();
         var jetztIso = new Date().toISOString();
-        lastPublishedAt = jetztIso;
-        localStorage.setItem('vpmobil24_last_published_at', lastPublishedAt);
-        sessionDownloadTime = formatAktualisierungsZeitAusIso(jetztIso);
-        sessionRotBis = Date.now() + 10000;
-        lastExportToken = lastPublishedAt + "_" + Math.random().toString(36).slice(2, 8);
-        localStorage.setItem('vpmobil24_last_export_token', lastExportToken);
-        geseheneExportTokens.push(lastExportToken);
-        localStorage.setItem('vpmobil24_seen_export_tokens', JSON.stringify(geseheneExportTokens));
-        aktualisiereStartStatusZeilen();
+        var neuerPublishedAt = jetztIso;
+        var neuerExportToken = jetztIso + "_" + Math.random().toString(36).slice(2, 8);
 
-        var backupPublished = JSON.parse(JSON.stringify(publishedPlaene));
-        var backupDayMeta = JSON.parse(JSON.stringify(dayMeta));
-        var backupDrafts = JSON.parse(JSON.stringify(draftPlaene));
+        var kandidatPublished = JSON.parse(JSON.stringify(publishedPlaene));
+        var kandidatDayMeta = JSON.parse(JSON.stringify(dayMeta));
 
+        var origPublished = publishedPlaene;
+        var origDayMeta = dayMeta;
+        publishedPlaene = kandidatPublished;
+        dayMeta = kandidatDayMeta;
         uebernehmeAlleEntwuerfeInVeroeffentlichtePlaene(zeitstempel);
-        localStorage.setItem('vpmobil24_published', JSON.stringify(publishedPlaene));
-        localStorage.setItem('vpmobil24_daymeta', JSON.stringify(dayMeta));
-        draftPlaene = {};
-        localStorage.removeItem('vpmobil24_drafts');
-        aktualisiereAdminStatusAnzeige();
-        if (document.getElementById('planScreen').classList.contains('active') && aktuellesObjekt) zeigePlan();
+        publishedPlaene = origPublished;
+        dayMeta = origDayMeta;
 
-        var ok = await speichereDatenInCloud();
+        var ok = await speichereDatenInCloud({
+            publishedPlaene: kandidatPublished,
+            draftPlaene: {},
+            dayMeta: kandidatDayMeta,
+            lastPublishedAt: neuerPublishedAt,
+            lastExportToken: neuerExportToken
+        });
+
         if (btn) { btn.disabled = false; btn.innerText = alterText; }
         if (!ok) {
-            publishedPlaene = backupPublished;
-            dayMeta = backupDayMeta;
-            draftPlaene = backupDrafts;
-            localStorage.setItem('vpmobil24_published', JSON.stringify(publishedPlaene));
-            localStorage.setItem('vpmobil24_daymeta', JSON.stringify(dayMeta));
-            localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
-            aktualisiereAdminStatusAnzeige();
-            alert("Fehler beim Hochladen zu JSONBin!");
+            alert("Fehler beim Hochladen zu JSONBin:\n" + (lastCloudError || "Unbekannter Fehler"));
             return;
         }
+
+        publishedPlaene = kandidatPublished;
+        dayMeta = kandidatDayMeta;
+        draftPlaene = {};
+        lastPublishedAt = neuerPublishedAt;
+        lastExportToken = neuerExportToken;
+        geseheneExportTokens.push(lastExportToken);
+        sessionDownloadTime = formatAktualisierungsZeitAusIso(jetztIso);
+        sessionRotBis = Date.now() + 10000;
+
+        localStorage.setItem('vpmobil24_published', JSON.stringify(publishedPlaene));
+        localStorage.setItem('vpmobil24_daymeta', JSON.stringify(dayMeta));
+        localStorage.removeItem('vpmobil24_drafts');
+        localStorage.setItem('vpmobil24_last_published_at', lastPublishedAt);
+        localStorage.setItem('vpmobil24_last_export_token', lastExportToken);
+        localStorage.setItem('vpmobil24_seen_export_tokens', JSON.stringify(geseheneExportTokens));
+
+        aktualisiereStartStatusZeilen();
+        aktualisiereAdminStatusAnzeige();
+        if (document.getElementById('planScreen').classList.contains('active') && aktuellesObjekt) zeigePlan();
         alert("Alle Pläne erfolgreich in JSONBin veröffentlicht (" + zeitstempel + ")");
     }
 
@@ -2087,10 +2100,15 @@
                 headers: { "X-Master-Key": JSONBIN_CONFIG.masterKey },
                 cache: "no-store"
             });
-            if (!res.ok) throw new Error("HTTP " + res.status);
+            var rawText = await res.text();
+            if (!res.ok) {
+                lastCloudError = "GET HTTP " + res.status + ": " + rawText;
+                throw new Error(lastCloudError);
+            }
 
-            var json = await res.json();
+            var json = JSON.parse(rawText);
             var r = (json && json.record && typeof json.record === "object") ? json.record : {};
+            lastCloudError = "";
             if (istGeradeAmSpeichern) return;
 
             var alterPlan = JSON.stringify(publishedPlaene);
@@ -2131,28 +2149,32 @@
 
             if ((alterPlan !== JSON.stringify(publishedPlaene) || alterMeta !== JSON.stringify(dayMeta) || manuell) && document.getElementById('planScreen').classList.contains('active') && aktuellesObjekt) zeigePlan();
         } catch (e) {
-            console.error("JSONBin Ladefehler:", e);
+            if (!lastCloudError) lastCloudError = e && e.message ? e.message : String(e);
+            console.error("JSONBin Ladefehler:", lastCloudError);
         }
     }
 
-    async function speichereDatenInCloud() {
+    async function speichereDatenInCloud(override) {
         istGeradeAmSpeichern = true;
+        lastCloudError = "";
+        var ov = override || {};
         try {
             var payload = {
-                publishedPlaene: publishedPlaene,
-                draftPlaene: draftPlaene,
-                dayMeta: dayMeta,
-                klassenUnterricht: klassenUnterricht,
-                lastPublishedAt: lastPublishedAt,
-                lastExportToken: lastExportToken,
-                lehrerMeta: lehrerMeta,
-                datenKlassen: datenKlassen,
-                datenRaeume: datenRaeume,
-                klassenPasswoerter: klassenPasswoerter,
-                raumPasswoerter: raumPasswoerter,
+                publishedPlaene: ov.publishedPlaene !== undefined ? ov.publishedPlaene : publishedPlaene,
+                draftPlaene: ov.draftPlaene !== undefined ? ov.draftPlaene : draftPlaene,
+                dayMeta: ov.dayMeta !== undefined ? ov.dayMeta : dayMeta,
+                klassenUnterricht: ov.klassenUnterricht !== undefined ? ov.klassenUnterricht : klassenUnterricht,
+                lastPublishedAt: ov.lastPublishedAt !== undefined ? ov.lastPublishedAt : lastPublishedAt,
+                lastExportToken: ov.lastExportToken !== undefined ? ov.lastExportToken : lastExportToken,
+                lehrerMeta: ov.lehrerMeta !== undefined ? ov.lehrerMeta : lehrerMeta,
+                datenKlassen: ov.datenKlassen !== undefined ? ov.datenKlassen : datenKlassen,
+                datenRaeume: ov.datenRaeume !== undefined ? ov.datenRaeume : datenRaeume,
+                klassenPasswoerter: ov.klassenPasswoerter !== undefined ? ov.klassenPasswoerter : klassenPasswoerter,
+                raumPasswoerter: ov.raumPasswoerter !== undefined ? ov.raumPasswoerter : raumPasswoerter,
                 updated_at: new Date().toISOString()
             };
 
+            var bodyStr = JSON.stringify(payload);
             var url = "https://api.jsonbin.io/v3/b/" + encodeURIComponent(JSONBIN_CONFIG.binId);
             var res = await fetch(url, {
                 method: "PUT",
@@ -2160,12 +2182,17 @@
                     "Content-Type": "application/json",
                     "X-Master-Key": JSONBIN_CONFIG.masterKey
                 },
-                body: JSON.stringify(payload)
+                body: bodyStr
             });
-            if (!res.ok) throw new Error("HTTP " + res.status);
+            var respText = await res.text();
+            if (!res.ok) {
+                lastCloudError = "PUT HTTP " + res.status + " (" + bodyStr.length + " Bytes): " + respText;
+                throw new Error(lastCloudError);
+            }
             return true;
         } catch (e) {
-            console.error("JSONBin Speicherfehler:", e);
+            if (!lastCloudError) lastCloudError = e && e.message ? e.message : String(e);
+            console.error("JSONBin Speicherfehler:", lastCloudError);
             return false;
         } finally {
             istGeradeAmSpeichern = false;
@@ -2177,7 +2204,7 @@
         if (ok) {
             zeigeAppleInfoPopup("Alle lokalen Pläne & Entwürfe wurden erfolgreich in JSONBin hochgeladen!");
         } else {
-            alert("Fehler beim Hochladen in JSONBin. Prüfe bitte Bin-ID, Master-Key und deine Internetverbindung.");
+            alert("Fehler beim Hochladen in JSONBin:\n" + (lastCloudError || "Unbekannter Fehler"));
         }
     }
 
