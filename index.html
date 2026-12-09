@@ -325,6 +325,19 @@
         <div id="adminUploadContainer" class="admin-upload-box" style="display: none;">
             <button type="button" id="uploadBtn" class="upload-btn" onclick="veroeffentlicheAllePlaene()">Alle Pläne veröffentlichen</button>
             <span id="entwurfStatusText" class="draft-badge">Alle Pläne sind aktuell veröffentlicht.</span>
+            <div id="adminEntwurfManager" style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #d1d5db;">
+                <div style="font-size: 13px; font-weight: 700; margin-bottom: 6px;">Entwurf auswählen &amp; verwalten</div>
+                <div style="display: grid; grid-template-columns: 1fr 1.2fr auto; gap: 6px; margin-bottom: 8px;">
+                    <select id="entwurfTypSelect" class="stamm-input" onchange="befuelleEntwurfObjektSelect()">
+                        <option value="lehrer">Lehrer</option>
+                        <option value="klassen">Klasse</option>
+                        <option value="raeume">Raum</option>
+                    </select>
+                    <select id="entwurfObjektSelect" class="stamm-input"></select>
+                    <button type="button" class="stamm-btn-sm" style="background: #3b73e8;" onclick="oeffneGewaehltenEntwurf()">Öffnen</button>
+                </div>
+                <div id="gespeicherteEntwuerfeListe" style="font-size: 12px;"></div>
+            </div>
         </div>
         <div id="stundenplanPasswortBox" class="stp-panel-box" style="display: none;">
             <button type="button" class="stp-btn" onclick="oeffnePasswortVerwaltung()">Kürzel, Klassen, Räume &amp; Passwörter</button>
@@ -909,6 +922,57 @@
         document.getElementById('infoModal').style.display = 'flex';
     }
 
+    function befuelleEntwurfObjektSelect(vorwahlName) {
+        var typSel = document.getElementById('entwurfTypSelect');
+        var objSel = document.getElementById('entwurfObjektSelect');
+        if (!typSel || !objSel) return;
+        var typ = typSel.value;
+        var liste = typ === 'lehrer' ? datenLehrer : (typ === 'raeume' ? datenRaeume : datenKlassen);
+        objSel.innerHTML = '';
+        liste.forEach(function(item) {
+            var opt = document.createElement('option');
+            opt.value = item;
+            opt.textContent = item;
+            if (vorwahlName && vorwahlName === item) opt.selected = true;
+            objSel.appendChild(opt);
+        });
+    }
+
+    function oeffneGewaehltenEntwurf() {
+        var typ = document.getElementById('entwurfTypSelect').value;
+        var name = document.getElementById('entwurfObjektSelect').value;
+        if (!name) return;
+        ladePlanAnsicht(name, typ, 0);
+    }
+
+    async function loescheEinzelnenEntwurfKey(planKey) {
+        if (!istAdmin || !draftPlaene[planKey]) return;
+        delete draftPlaene[planKey];
+        localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
+        aktualisiereAdminStatusAnzeige();
+        await speichereDatenInCloud();
+        if (document.getElementById('planScreen').classList.contains('active') && aktuellesObjekt) {
+            zeigePlan();
+        }
+    }
+
+    function renderGespeicherteEntwuerfeListe() {
+        var container = document.getElementById('gespeicherteEntwuerfeListe');
+        if (!container) return;
+        var keys = Object.keys(draftPlaene || {});
+        if (keys.length === 0) {
+            container.innerHTML = '<div style="color:#666;">Aktuell keine offenen Entwürfe gespeichert.</div>';
+            return;
+        }
+        container.innerHTML = keys.map(function(k) {
+            var safeKey = k.replace(/'/g, "\\'");
+            return '<div style="display:flex; justify-content:space-between; align-items:center; padding:4px 0; border-top:1px solid #e5e5ea; gap:6px;">' +
+                '<span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + k + '</span>' +
+                '<button type="button" class="stamm-btn-sm" style="background:#ff3b30;" onclick="loescheEinzelnenEntwurfKey(\'' + safeKey + '\')">Entwurf löschen</button>' +
+                '</div>';
+        }).join('');
+    }
+
     function aktualisiereAdminStatusAnzeige() {
         var box = document.getElementById('adminUploadContainer'), statusTxt = document.getElementById('entwurfStatusText'), stpBox = document.getElementById('stundenplanPasswortBox');
         if (stpBox) stpBox.style.display = (istStundenplanZugang || istAdmin) ? 'block' : 'none';
@@ -917,6 +981,9 @@
         var hatEntwurf = Object.keys(draftPlaene).length > 0;
         statusTxt.innerText = hatEntwurf ? "Unveröffentlichte Änderungen vorhanden – auf Veröffentlichen drücken!" : "Alle Pläne sind aktuell veröffentlicht.";
         statusTxt.style.color = hatEntwurf ? "#d35400" : "#27ae60";
+        var objSel = document.getElementById('entwurfObjektSelect');
+        befuelleEntwurfObjektSelect(objSel ? objSel.value : '');
+        renderGespeicherteEntwuerfeListe();
     }
 
     async function oeffnePasswortVerwaltung() {
