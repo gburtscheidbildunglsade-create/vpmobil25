@@ -670,7 +670,7 @@
         <div id="entwurfDatumArea" style="display:none;">
             <label style="font-size:12px; font-weight:700; color:#666;">Datum auswählen (Montag–Freitag):</label>
             <input type="date" id="entwurfDatumInput" class="modal-input" style="margin-top:6px;">
-            <div style="font-size:12px; color:#555; margin-top:8px; line-height:1.35;">Übernimmt für den gewählten Tag den Basis-Stundenplan (Mo–Fr) aller Klassen und synchronisiert Lehrer- und Raumpläne.</div>
+            <div style="font-size:12px; color:#555; margin-top:8px; line-height:1.35;">Übernimmt für den gewählten Tag den Basis-Stundenplan (Mo–Fr) der Klassen und synchronisiert Räume. Lehrerpläne bleiben von Automatik unberührt.</div>
             <button type="button" class="modal-btn" style="background:#ff9500; margin-top:12px;" onclick="generiereTagesEntwurfAusDatum()">Tages-Entwurf erstellen &amp; anzeigen</button>
         </div>
         <div id="adminTagArea" style="display:none;">
@@ -1225,7 +1225,7 @@
                     draftPlaene[zielPlanKey][cellKey] = basisZelle;
                 }
             }
-            synchronisiereAllePlaeneAusKlassenPlan(kl, wochenId, draftPlaene[zielPlanKey], draftPlaene);
+            synchronisiereRaumPlaeneAusKlassenPlan(kl, wochenId, draftPlaene[zielPlanKey], draftPlaene);
             markiereTagAlsGeaendert(zielPlanKey, tagIndex);
         });
 
@@ -1890,12 +1890,10 @@
         }
     }
 
-    function bereinigeAbhaengigeEintraegeAusKlassenPlan(klassenName, wochenId, cellKey, zielSpeicher) {
-        var suffix = '_' + wochenId;
-        Object.keys(zielSpeicher || {}).forEach(function(pk) {
-            if (!pk.endsWith(suffix)) return;
-            var zielObj = pk.slice(0, pk.length - suffix.length);
-            if (zielObj === klassenName || datenKlassen.indexOf(zielObj) !== -1) return;
+    // Bereinigt nur Raumpläne (keine Lehrerpläne automatisch verändern)
+    function bereinigeAbhaengigeRaumEintraegeAusKlassenPlan(klassenName, wochenId, cellKey, zielSpeicher) {
+        datenRaeume.forEach(function(rm) {
+            var pk = rm + '_' + wochenId;
             var zelle = zielSpeicher[pk] && zielSpeicher[pk][cellKey];
             if (!zelle) return;
             var d = normalisiereBlockDaten(zelle);
@@ -1912,7 +1910,7 @@
                 }
             }
             if (!geaendert) return;
-            var hatNochInhalt = hatPausenaufsicht(d) || !!d.info;
+            var hatNochInhalt = hatPausenaufsicht(d);
             for (var j = 1; j <= 3; j++) {
                 if ((d['fach' + j] || '').trim() || (d['lehrer' + j] || '').trim() || (d['raum' + j] || '').trim()) {
                     hatNochInhalt = true;
@@ -1936,7 +1934,7 @@
                 redR1: !!neuerEintrag.redR,
                 fach2: "", lehrer2: "", raum2: "", redF2: false, redL2: false, redR2: false,
                 fach3: "", lehrer3: "", raum3: "", redF3: false, redL3: false, redR3: false,
-                info: neuerEintrag.info || "",
+                info: "",
                 aufsichtOrt: "", aufsichtZeit: "", aufsichtUhrzeit: "", aufsichtInfo: "", redAufsicht: false
             };
             return;
@@ -1949,7 +1947,6 @@
                 bestehend['redF' + s] = !!neuerEintrag.redF;
                 bestehend['redL' + s] = !!neuerEintrag.redL;
                 bestehend['redR' + s] = !!neuerEintrag.redR;
-                if (neuerEintrag.info) bestehend.info = neuerEintrag.info;
                 zielSpeicher[zielPlanKey][cellKey] = bestehend;
                 return;
             }
@@ -1965,19 +1962,19 @@
                 bestehend['redF' + freeSlot] = !!neuerEintrag.redF;
                 bestehend['redL' + freeSlot] = !!neuerEintrag.redL;
                 bestehend['redR' + freeSlot] = !!neuerEintrag.redR;
-                if (neuerEintrag.info && !bestehend.info) bestehend.info = neuerEintrag.info;
                 zielSpeicher[zielPlanKey][cellKey] = bestehend;
                 return;
             }
         }
     }
 
-    function synchronisiereAllePlaeneAusKlassenPlan(klassenName, wochenId, planObj, zielSpeicher, geaenderterCellKey) {
+    // Synchronisiert ausschließlich Raumpläne aus Klassenplänen (Lehrerpläne werden nicht automatisch geändert)
+    function synchronisiereRaumPlaeneAusKlassenPlan(klassenName, wochenId, planObj, zielSpeicher, geaenderterCellKey) {
         if (!klassenName || !wochenId || datenKlassen.indexOf(klassenName) === -1) return;
 
         var zellenKeys = geaenderterCellKey ? [geaenderterCellKey] : Object.keys(planObj || {});
         zellenKeys.forEach(function(cellKey) {
-            bereinigeAbhaengigeEintraegeAusKlassenPlan(klassenName, wochenId, cellKey, zielSpeicher);
+            bereinigeAbhaengigeRaumEintraegeAusKlassenPlan(klassenName, wochenId, cellKey, zielSpeicher);
             var roh = planObj ? planObj[cellKey] : null;
             if (!roh) return;
             var d = normalisiereBlockDaten(roh);
@@ -1989,7 +1986,7 @@
                 var rm = (d['raum' + i] || '').trim();
                 if (!f && !l && !rm) continue;
 
-                if (rm) {
+                if (rm && datenRaeume.indexOf(rm) !== -1) {
                     var raumPlanKey = rm + '_' + wochenId;
                     fuegeEintragInZielPlanHinzu(raumPlanKey, cellKey, {
                         fach: f,
@@ -1999,19 +1996,6 @@
                         redL: !!d['redL' + i],
                         redR: !!d['redR' + i],
                         info: ""
-                    }, zielSpeicher);
-                }
-
-                if (l && l !== '?') {
-                    var lehrerPlanKey = l + '_' + wochenId;
-                    fuegeEintragInZielPlanHinzu(lehrerPlanKey, cellKey, {
-                        fach: f,
-                        lehrer: rm,
-                        raum: klassenName,
-                        redF: !!d['redF' + i],
-                        redL: !!d['redR' + i],
-                        redR: !!d['redL' + i],
-                        info: d.info || ""
                     }, zielSpeicher);
                 }
             }
@@ -2488,7 +2472,7 @@
         }
 
         if (aktuellerModus === 'klassen') {
-            synchronisiereAllePlaeneAusKlassenPlan(aktuellesObjekt, getIsoWochenId(schnelleWocheOffset), draftPlaene[planKey], draftPlaene, aktuellerCellKey);
+            synchronisiereRaumPlaeneAusKlassenPlan(aktuellesObjekt, getIsoWochenId(schnelleWocheOffset), draftPlaene[planKey], draftPlaene, aktuellerCellKey);
         }
         markiereTagAlsGeaendert(planKey, tagIndex);
         localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
@@ -2504,7 +2488,7 @@
         delete draftPlaene[planKey][aktuellerCellKey];
         setzeBlockPopupUnterdrueckt(planKey, aktuellerCellKey, false);
         if (aktuellerModus === 'klassen') {
-            bereinigeAbhaengigeEintraegeAusKlassenPlan(aktuellesObjekt, getIsoWochenId(schnelleWocheOffset), aktuellerCellKey, draftPlaene);
+            bereinigeAbhaengigeRaumEintraegeAusKlassenPlan(aktuellesObjekt, getIsoWochenId(schnelleWocheOffset), aktuellerCellKey, draftPlaene);
         }
         markiereTagAlsGeaendert(planKey, tagIndex);
         localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
@@ -2522,17 +2506,9 @@
                 var objName = parts[0];
                 if (datenKlassen.indexOf(objName) !== -1) {
                     var origCells = (publishedPlaene[k] && typeof publishedPlaene[k] === 'object') ? Object.keys(publishedPlaene[k]) : [];
-                    var suffix = '_' + wId;
-                    Object.keys(publishedPlaene).forEach(function(pk) {
-                        if (!pk.endsWith(suffix)) return;
-                        var zObj = pk.slice(0, pk.length - suffix.length);
-                        if (datenKlassen.indexOf(zObj) !== -1) return;
-                        Object.keys(publishedPlaene[pk] || {}).forEach(function(ck) {
-                            bereinigeAbhaengigeEintraegeAusKlassenPlan(objName, wId, ck, publishedPlaene);
-                        });
-                    });
                     origCells.forEach(function(ck) {
-                        synchronisiereAllePlaeneAusKlassenPlan(objName, wId, publishedPlaene[k], publishedPlaene, ck);
+                        bereinigeAbhaengigeRaumEintraegeAusKlassenPlan(objName, wId, ck, publishedPlaene);
+                        synchronisiereRaumPlaeneAusKlassenPlan(objName, wId, publishedPlaene[k], publishedPlaene, ck);
                     });
                 }
                 for (var tag = 0; tag < 5; tag++) {
