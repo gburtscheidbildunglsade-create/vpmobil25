@@ -668,7 +668,11 @@
     }
     if (!lehrerMeta["Brt"]) lehrerMeta["Brt"] = { name: "Herr Burtscheid", passwort: "Brt1." };
     if (!lehrerMeta["Kut"]) lehrerMeta["Kut"] = { name: "Frau Kunert", passwort: "Kut1." };
-    var datenLehrer = Object.keys(lehrerMeta);
+    var datenLehrer = JSON.parse(localStorage.getItem('vplan25_lehrer_list') || 'null') || Object.keys(lehrerMeta);
+    Object.keys(lehrerMeta).forEach(function(k) {
+        if (datenLehrer.indexOf(k) === -1) datenLehrer.push(k);
+    });
+    datenLehrer = datenLehrer.filter(function(k) { return !!lehrerMeta[k]; });
 
     var datenRaeume = JSON.parse(localStorage.getItem('vplan25_raeume_list') || 'null') || [
         "101", "102", "103", "104", "105", "107", "111a", "123", "124", "201", "203", "205",
@@ -755,9 +759,13 @@
 
     function sortiereListenUndSpeichereLokal() {
         datenKlassen = datenKlassen.slice().sort(sortiereAlphabetisch);
-        datenLehrer = Object.keys(lehrerMeta).sort(sortiereAlphabetisch);
+        Object.keys(lehrerMeta).forEach(function(k) {
+            if (datenLehrer.indexOf(k) === -1) datenLehrer.push(k);
+        });
+        datenLehrer = datenLehrer.filter(function(k) { return !!lehrerMeta[k]; });
         datenRaeume = datenRaeume.slice().sort(sortiereAlphabetisch);
         localStorage.setItem('vplan25_klassen_list', JSON.stringify(datenKlassen));
+        localStorage.setItem('vplan25_lehrer_list', JSON.stringify(datenLehrer));
         localStorage.setItem('vplan25_lehrer_meta', JSON.stringify(lehrerMeta));
         localStorage.setItem('vplan25_raeume_list', JSON.stringify(datenRaeume));
         localStorage.setItem('vplan25_klassen_pass', JSON.stringify(klassenPasswoerter));
@@ -921,7 +929,7 @@
 
         var lehrerContainer = document.getElementById('listeLehrerPasswoerter');
         lehrerContainer.innerHTML = '';
-        datenLehrer.forEach(function(kr) {
+        datenLehrer.forEach(function(kr, idx) {
             var pw = (lehrerMeta[kr] && lehrerMeta[kr].passwort) ? lehrerMeta[kr].passwort : '';
             var row = document.createElement('div');
             row.className = 'stamm-row';
@@ -933,6 +941,24 @@
 
             var actions = document.createElement('div');
             actions.className = 'stamm-actions';
+
+            var btnUp = document.createElement('button');
+            btnUp.type = 'button';
+            btnUp.className = 'stamm-btn-sm';
+            btnUp.style.background = '#8e8e93';
+            btnUp.textContent = '↑';
+            btnUp.disabled = idx === 0;
+            btnUp.style.opacity = idx === 0 ? '0.4' : '1';
+            btnUp.addEventListener('click', function() { verschiebeLehrerEintrag(idx, -1); });
+
+            var btnDown = document.createElement('button');
+            btnDown.type = 'button';
+            btnDown.className = 'stamm-btn-sm';
+            btnDown.style.background = '#8e8e93';
+            btnDown.textContent = '↓';
+            btnDown.disabled = idx === datenLehrer.length - 1;
+            btnDown.style.opacity = idx === datenLehrer.length - 1 ? '0.4' : '1';
+            btnDown.addEventListener('click', function() { verschiebeLehrerEintrag(idx, 1); });
 
             var btnEdit = document.createElement('button');
             btnEdit.type = 'button';
@@ -948,6 +974,8 @@
             btnDel.textContent = 'Löschen';
             btnDel.addEventListener('click', function() { loescheEintrag('lehrer', kr); });
 
+            actions.appendChild(btnUp);
+            actions.appendChild(btnDown);
             actions.appendChild(btnEdit);
             actions.appendChild(btnDel);
             row.appendChild(infoSpan);
@@ -1028,10 +1056,22 @@
         });
     }
 
+    async function verschiebeLehrerEintrag(idx, richtung) {
+        var zielIdx = idx + richtung;
+        if (zielIdx < 0 || zielIdx >= datenLehrer.length) return;
+        var tmp = datenLehrer[idx];
+        datenLehrer[idx] = datenLehrer[zielIdx];
+        datenLehrer[zielIdx] = tmp;
+        sortiereListenUndSpeichereLokal();
+        renderPasswortListen();
+        await speichereDatenInCloud();
+    }
+
     async function speichereLehrerPasswortNeu() {
         var kr = document.getElementById('neuLehrerPwKuerzel').value.trim(), pw = document.getElementById('neuLehrerPwWert').value.trim();
         if (!kr) return;
         if (!lehrerMeta[kr]) lehrerMeta[kr] = { name: kr, passwort: pw }; else lehrerMeta[kr].passwort = pw;
+        if (datenLehrer.indexOf(kr) === -1) datenLehrer.push(kr);
         document.getElementById('neuLehrerPwKuerzel').value = ''; document.getElementById('neuLehrerPwWert').value = '';
         sortiereListenUndSpeichereLokal(); renderPasswortListen(); await speichereDatenInCloud();
     }
@@ -1071,7 +1111,16 @@
 
         if (typ === 'lehrer') {
             var altMeta = lehrerMeta[alterName] || { name: alterName, passwort: "" };
-            if (neuName !== alterName) delete lehrerMeta[alterName];
+            var lIdx = datenLehrer.indexOf(alterName);
+            if (neuName !== alterName) {
+                delete lehrerMeta[alterName];
+                if (lIdx > -1) {
+                    if (datenLehrer.indexOf(neuName) === -1) datenLehrer[lIdx] = neuName;
+                    else datenLehrer.splice(lIdx, 1);
+                } else if (datenLehrer.indexOf(neuName) === -1) {
+                    datenLehrer.push(neuName);
+                }
+            }
             lehrerMeta[neuName] = {
                 name: (altMeta.name && altMeta.name !== alterName) ? altMeta.name : neuName,
                 passwort: neuPw
@@ -1107,6 +1156,7 @@
 
         if (typ === 'lehrer') {
             delete lehrerMeta[name];
+            datenLehrer = datenLehrer.filter(function(item) { return item !== name; });
         } else if (typ === 'klassen') {
             datenKlassen = datenKlassen.filter(function(item) { return item !== name; });
             delete klassenPasswoerter[name];
@@ -1329,10 +1379,11 @@
 
     function filterListe() {
         var term = document.getElementById('suchFeld').value.toLowerCase(), container = document.getElementById('auswahlListe'), aktiveModus = istSchueler ? 'klassen' : aktuellerModus;
-        var basisListe = aktiveModus === 'klassen' ? datenKlassen : (aktiveModus === 'lehrer' ? Object.keys(lehrerMeta) : datenRaeume);
-        var sortierteListe = basisListe.slice().sort(sortiereAlphabetisch);
+        var angezeigteListe = aktiveModus === 'klassen'
+            ? datenKlassen.slice().sort(sortiereAlphabetisch)
+            : (aktiveModus === 'lehrer' ? datenLehrer.slice() : datenRaeume.slice().sort(sortiereAlphabetisch));
         container.innerHTML = '';
-        sortierteListe.filter(function(i) { return i.toLowerCase().includes(term); }).forEach(function(item) {
+        angezeigteListe.filter(function(i) { return i.toLowerCase().includes(term); }).forEach(function(item) {
             var row = document.createElement('div');
             row.className = 'auswahl-list-item';
             row.innerHTML = '<span></span><span class="auswahl-chevron">&rsaquo;</span>';
@@ -1491,40 +1542,131 @@
         }
     }
 
-    function synchronisiereRaumPlaeneAusKlassenPlan(klassenName, wochenId, planObj, zielSpeicher) {
-        if (!klassenName || !wochenId || datenKlassen.indexOf(klassenName) === -1) return;
-        var raumEintraege = {};
-        Object.keys(planObj || {}).forEach(function(cellKey) {
-            var d = normalisiereBlockDaten(planObj[cellKey]);
-            if (!d) return;
+    function bereinigeAbhaengigeEintraegeAusKlassenPlan(klassenName, wochenId, cellKey, zielSpeicher) {
+        var suffix = '_' + wochenId;
+        Object.keys(zielSpeicher || {}).forEach(function(pk) {
+            if (!pk.endsWith(suffix)) return;
+            var zielObj = pk.slice(0, pk.length - suffix.length);
+            if (zielObj === klassenName || datenKlassen.indexOf(zielObj) !== -1) return;
+            var zelle = zielSpeicher[pk] && zielSpeicher[pk][cellKey];
+            if (!zelle) return;
+            var d = normalisiereBlockDaten(zelle);
+            var geaendert = false;
             for (var i = 1; i <= 3; i++) {
-                var rm = (d['raum' + i] || '').trim();
+                if ((d['raum' + i] || '').trim() === klassenName) {
+                    d['fach' + i] = "";
+                    d['lehrer' + i] = "";
+                    d['raum' + i] = "";
+                    d['redF' + i] = false;
+                    d['redL' + i] = false;
+                    d['redR' + i] = false;
+                    geaendert = true;
+                }
+            }
+            if (!geaendert) return;
+            var hatNochInhalt = hatPausenaufsicht(d) || !!d.info;
+            for (var j = 1; j <= 3; j++) {
+                if ((d['fach' + j] || '').trim() || (d['lehrer' + j] || '').trim() || (d['raum' + j] || '').trim()) {
+                    hatNochInhalt = true;
+                }
+            }
+            if (hatNochInhalt) zielSpeicher[pk][cellKey] = d;
+            else delete zielSpeicher[pk][cellKey];
+        });
+    }
+
+    function fuegeEintragInZielPlanHinzu(zielPlanKey, cellKey, neuerEintrag, zielSpeicher) {
+        if (!zielSpeicher[zielPlanKey]) zielSpeicher[zielPlanKey] = {};
+        var bestehend = normalisiereBlockDaten(zielSpeicher[zielPlanKey][cellKey] || null);
+        if (!bestehend) {
+            zielSpeicher[zielPlanKey][cellKey] = {
+                fach1: neuerEintrag.fach,
+                lehrer1: neuerEintrag.lehrer,
+                raum1: neuerEintrag.raum,
+                redF1: !!neuerEintrag.redF,
+                redL1: !!neuerEintrag.redL,
+                redR1: !!neuerEintrag.redR,
+                fach2: "", lehrer2: "", raum2: "", redF2: false, redL2: false, redR2: false,
+                fach3: "", lehrer3: "", raum3: "", redF3: false, redL3: false, redR3: false,
+                info: neuerEintrag.info || "",
+                aufsichtOrt: "", aufsichtZeit: "", aufsichtUhrzeit: "", aufsichtInfo: "", redAufsicht: false
+            };
+            return;
+        }
+        for (var s = 1; s <= 3; s++) {
+            var fAlt = (bestehend['fach' + s] || '').trim();
+            var lAlt = (bestehend['lehrer' + s] || '').trim();
+            var rAlt = (bestehend['raum' + s] || '').trim();
+            if (fAlt === neuerEintrag.fach && lAlt === neuerEintrag.lehrer && rAlt === neuerEintrag.raum) {
+                bestehend['redF' + s] = !!neuerEintrag.redF;
+                bestehend['redL' + s] = !!neuerEintrag.redL;
+                bestehend['redR' + s] = !!neuerEintrag.redR;
+                if (neuerEintrag.info) bestehend.info = neuerEintrag.info;
+                zielSpeicher[zielPlanKey][cellKey] = bestehend;
+                return;
+            }
+        }
+        for (var freeSlot = 1; freeSlot <= 3; freeSlot++) {
+            var istFrei = !(bestehend['fach' + freeSlot] || '').trim() &&
+                          !(bestehend['lehrer' + freeSlot] || '').trim() &&
+                          !(bestehend['raum' + freeSlot] || '').trim();
+            if (istFrei) {
+                bestehend['fach' + freeSlot] = neuerEintrag.fach;
+                bestehend['lehrer' + freeSlot] = neuerEintrag.lehrer;
+                bestehend['raum' + freeSlot] = neuerEintrag.raum;
+                bestehend['redF' + freeSlot] = !!neuerEintrag.redF;
+                bestehend['redL' + freeSlot] = !!neuerEintrag.redL;
+                bestehend['redR' + freeSlot] = !!neuerEintrag.redR;
+                if (neuerEintrag.info && !bestehend.info) bestehend.info = neuerEintrag.info;
+                zielSpeicher[zielPlanKey][cellKey] = bestehend;
+                return;
+            }
+        }
+    }
+
+    function synchronisiereAllePlaeneAusKlassenPlan(klassenName, wochenId, planObj, zielSpeicher, geaenderterCellKey) {
+        if (!klassenName || !wochenId || datenKlassen.indexOf(klassenName) === -1) return;
+
+        var zellenKeys = geaenderterCellKey ? [geaenderterCellKey] : Object.keys(planObj || {});
+        zellenKeys.forEach(function(cellKey) {
+            bereinigeAbhaengigeEintraegeAusKlassenPlan(klassenName, wochenId, cellKey, zielSpeicher);
+            var roh = planObj ? planObj[cellKey] : null;
+            if (!roh) return;
+            var d = normalisiereBlockDaten(roh);
+            if (!d) return;
+
+            for (var i = 1; i <= 3; i++) {
                 var f = (d['fach' + i] || '').trim();
                 var l = (d['lehrer' + i] || '').trim();
-                if (!rm || (!f && !l)) continue;
-                var raumPlanKey = rm + '_' + wochenId;
-                if (!raumEintraege[raumPlanKey]) raumEintraege[raumPlanKey] = {};
-                raumEintraege[raumPlanKey][cellKey] = {
-                    fach1: f,
-                    lehrer1: l,
-                    raum1: klassenName,
-                    redF1: !!d['redF' + i],
-                    redL1: !!d['redL' + i],
-                    redR1: !!d['redR' + i],
-                    fach2: "", lehrer2: "", raum2: "", redF2: false, redL2: false, redR2: false,
-                    fach3: "", lehrer3: "", raum3: "", redF3: false, redL3: false, redR3: false,
-                    info: d.info || "",
-                    aufsichtOrt: "", aufsichtZeit: "", aufsichtUhrzeit: "", aufsichtInfo: "", redAufsicht: false
-                };
-            }
-        });
-        Object.keys(raumEintraege).forEach(function(rk) {
-            if (!zielSpeicher[rk]) zielSpeicher[rk] = {};
-            Object.keys(raumEintraege[rk]).forEach(function(ck) {
-                if (!zielSpeicher[rk][ck]) {
-                    zielSpeicher[rk][ck] = raumEintraege[rk][ck];
+                var rm = (d['raum' + i] || '').trim();
+                if (!f && !l && !rm) continue;
+
+                if (rm) {
+                    var raumPlanKey = rm + '_' + wochenId;
+                    fuegeEintragInZielPlanHinzu(raumPlanKey, cellKey, {
+                        fach: f,
+                        lehrer: l,
+                        raum: klassenName,
+                        redF: !!d['redF' + i],
+                        redL: !!d['redL' + i],
+                        redR: !!d['redR' + i],
+                        info: d.info || ""
+                    }, zielSpeicher);
                 }
-            });
+
+                if (l && l !== '?') {
+                    var lehrerPlanKey = l + '_' + wochenId;
+                    fuegeEintragInZielPlanHinzu(lehrerPlanKey, cellKey, {
+                        fach: f,
+                        lehrer: rm,
+                        raum: klassenName,
+                        redF: !!d['redF' + i],
+                        redL: !!d['redR' + i],
+                        redR: !!d['redL' + i],
+                        info: d.info || ""
+                    }, zielSpeicher);
+                }
+            }
         });
     }
 
@@ -1851,7 +1993,11 @@
         if (!fach || !kr) return;
         if (!klassenUnterricht[aktuellesObjekt]) klassenUnterricht[aktuellesObjekt] = [];
         klassenUnterricht[aktuellesObjekt].push({ fach: fach, kuerzel: kr }); tempUnterrichtSelection.push(true);
-        if (!lehrerMeta[kr]) { lehrerMeta[kr] = { name: kr, passwort: "" }; sortiereListenUndSpeichereLokal(); }
+        if (!lehrerMeta[kr]) {
+            lehrerMeta[kr] = { name: kr, passwort: "" };
+            if (datenLehrer.indexOf(kr) === -1) datenLehrer.push(kr);
+            sortiereListenUndSpeichereLokal();
+        }
         localStorage.setItem('vpmobil24_unterricht', JSON.stringify(klassenUnterricht));
         document.getElementById('uInputFach').value = ''; document.getElementById('uInputKuerzel').value = '';
         renderUnterrichtKarten(); await speichereDatenInCloud();
@@ -1876,9 +2022,19 @@
 
     async function speichereUnterrichtEdit() {
         if (!istAdmin || aktuellerUEditIndex === null) return;
+        var alterKr = getItemKuerzel(klassenUnterricht[aktuellesObjekt][aktuellerUEditIndex]);
         var k = document.getElementById('editUKuerzel').value.trim(), nm = ohnePunktAmEnde(document.getElementById('editUName').value.trim()), pw = document.getElementById('editUPasswort').value.trim();
         if (k) {
             klassenUnterricht[aktuellesObjekt][aktuellerUEditIndex].kuerzel = k;
+            if (alterKr && alterKr !== k) {
+                delete lehrerMeta[alterKr];
+                var lIdx = datenLehrer.indexOf(alterKr);
+                if (lIdx > -1) {
+                    if (datenLehrer.indexOf(k) === -1) datenLehrer[lIdx] = k;
+                    else datenLehrer.splice(lIdx, 1);
+                }
+            }
+            if (datenLehrer.indexOf(k) === -1) datenLehrer.push(k);
             lehrerMeta[k] = { name: nm || k, passwort: pw };
             sortiereListenUndSpeichereLokal(); localStorage.setItem('vpmobil24_unterricht', JSON.stringify(klassenUnterricht));
             renderUnterrichtKarten(); await speichereDatenInCloud();
@@ -1965,7 +2121,7 @@
         }
         draftPlaene[planKey][aktuellerCellKey] = newData;
         if (aktuellerModus === 'klassen') {
-            synchronisiereRaumPlaeneAusKlassenPlan(aktuellesObjekt, getIsoWochenId(schnelleWocheOffset), draftPlaene[planKey], draftPlaene);
+            synchronisiereAllePlaeneAusKlassenPlan(aktuellesObjekt, getIsoWochenId(schnelleWocheOffset), draftPlaene[planKey], draftPlaene, aktuellerCellKey);
         }
         markiereTagAlsGeaendert(planKey, tagIndex);
         localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
@@ -1979,6 +2135,9 @@
         var planKey = getKlassenPlanKey(), tagIndex = parseInt(aktuellerCellKey.split('_')[1], 10);
         if (!draftPlaene[planKey]) draftPlaene[planKey] = JSON.parse(JSON.stringify(publishedPlaene[planKey] || {}));
         delete draftPlaene[planKey][aktuellerCellKey];
+        if (aktuellerModus === 'klassen') {
+            bereinigeAbhaengigeEintraegeAusKlassenPlan(aktuellesObjekt, getIsoWochenId(schnelleWocheOffset), aktuellerCellKey, draftPlaene);
+        }
         markiereTagAlsGeaendert(planKey, tagIndex);
         localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
         aktualisiereAdminStatusAnzeige();
@@ -1993,7 +2152,21 @@
             if (parts.length >= 2) {
                 var wId = parts.slice(1).join('_');
                 var objName = parts[0];
-                synchronisiereRaumPlaeneAusKlassenPlan(objName, wId, publishedPlaene[k], publishedPlaene);
+                if (datenKlassen.indexOf(objName) !== -1) {
+                    var origCells = (publishedPlaene[k] && typeof publishedPlaene[k] === 'object') ? Object.keys(publishedPlaene[k]) : [];
+                    var suffix = '_' + wId;
+                    Object.keys(publishedPlaene).forEach(function(pk) {
+                        if (!pk.endsWith(suffix)) return;
+                        var zObj = pk.slice(0, pk.length - suffix.length);
+                        if (datenKlassen.indexOf(zObj) !== -1) return;
+                        Object.keys(publishedPlaene[pk] || {}).forEach(function(ck) {
+                            bereinigeAbhaengigeEintraegeAusKlassenPlan(objName, wId, ck, publishedPlaene);
+                        });
+                    });
+                    origCells.forEach(function(ck) {
+                        synchronisiereAllePlaeneAusKlassenPlan(objName, wId, publishedPlaene[k], publishedPlaene, ck);
+                    });
+                }
                 for (var tag = 0; tag < 5; tag++) {
                     var metaKey = 'global_w_' + wId + '_d' + tag;
                     if (dayMeta[metaKey] && dayMeta[metaKey].dirty) {
@@ -2166,6 +2339,14 @@
                     neuMeta[kr] = { name: rm.name || kr, passwort: rm.passwort !== undefined ? String(rm.passwort) : "" };
                 });
                 lehrerMeta = neuMeta;
+                if (Array.isArray(r.datenLehrer)) {
+                    datenLehrer = r.datenLehrer.filter(function(k) { return !!neuMeta[k]; });
+                } else {
+                    datenLehrer = datenLehrer.filter(function(k) { return !!neuMeta[k]; });
+                }
+                Object.keys(neuMeta).forEach(function(k) {
+                    if (datenLehrer.indexOf(k) === -1) datenLehrer.push(k);
+                });
             }
             if (Array.isArray(r.datenKlassen)) datenKlassen = r.datenKlassen.slice();
             if (Array.isArray(r.datenRaeume)) datenRaeume = r.datenRaeume.slice();
@@ -2204,6 +2385,7 @@
                 lastPublishedAt: ov.lastPublishedAt !== undefined ? ov.lastPublishedAt : lastPublishedAt,
                 lastExportToken: ov.lastExportToken !== undefined ? ov.lastExportToken : lastExportToken,
                 lehrerMeta: ov.lehrerMeta !== undefined ? ov.lehrerMeta : lehrerMeta,
+                datenLehrer: ov.datenLehrer !== undefined ? ov.datenLehrer : datenLehrer,
                 datenKlassen: ov.datenKlassen !== undefined ? ov.datenKlassen : datenKlassen,
                 datenRaeume: ov.datenRaeume !== undefined ? ov.datenRaeume : datenRaeume,
                 klassenPasswoerter: ov.klassenPasswoerter !== undefined ? ov.klassenPasswoerter : klassenPasswoerter,
