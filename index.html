@@ -42,9 +42,11 @@
         .home-content { padding: 14px 12px 10px 12px; }
         .admin-upload-box { background-color: #f8f9fb; border: 1px solid #d1d5db; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
         .upload-btn { background-color: #34c759; color: #ffffff; border: none; padding: 10px 14px; border-radius: 6px; font-size: 14px; font-weight: 700; width: 100%; cursor: pointer; font-family: var(--ios-font); }
+        .entwurf-datum-btn { background-color: #ff9500; color: #ffffff; border: none; padding: 10px 14px; border-radius: 6px; font-size: 14px; font-weight: 700; width: 100%; cursor: pointer; margin-top: 8px; font-family: var(--ios-font); }
         .draft-badge { font-size: 12px; color: #d35400; font-weight: 700; margin-top: 6px; display: block; text-align: center; }
-        .stp-panel-box { background-color: #f4f7fc; border: 1px solid #c7d7f5; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
+        .stp-panel-box { background-color: #f4f7fc; border: 1px solid #c7d7f5; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; }
         .stp-btn { border: none; border-radius: 6px; padding: 9px 10px; font-size: 13px; font-weight: 700; cursor: pointer; color: #ffffff; width: 100%; background-color: #3b73e8; font-family: var(--ios-font); }
+        .stp-btn-server { background-color: #007aff; }
         .fav-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
         .fav-tile { background-color: #d4d5d8; color: #ffffff; border-radius: 5px; height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; cursor: pointer; text-align: center; padding: 8px; user-select: none; }
         .fav-tile.filled { background-color: #5b87e5; }
@@ -91,7 +93,7 @@
         .pw-input-field { width: 100%; border: none; outline: none; background: transparent; padding: 7px 38px 7px 8px; font-size: 16px; font-weight: 400; color: #000000; font-family: var(--ios-font); }
         .pw-eye-btn { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: none; border: none; padding: 4px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: #4a4a4e; }
 
-        #zugangsdatenScreen, #einstellungenScreen, #stammdatenScreen { background-color: #f2f2f7; min-height: 100vh; padding-bottom: 24px; }
+        #zugangsdatenScreen, #einstellungenScreen, #stammdatenScreen, #stundenplanServerScreen { background-color: #f2f2f7; min-height: 100vh; padding-bottom: 24px; }
         .zugang-top-nav { background-color: #ffffff; padding: 11px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #d8d8dc; }
         .zugang-action-link { color: #007aff; font-size: 14px; font-weight: 600; cursor: pointer; text-transform: uppercase; background: none; border: none; padding: 0; font-family: var(--ios-font); }
         .zugang-title { font-size: 16px; font-weight: 700; color: #000000; }
@@ -115,6 +117,15 @@
         .settings-item { padding: 14px 15px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; font-size: 15px; cursor: pointer; }
         .settings-item:last-child { border-bottom: none; }
         .settings-header-title { font-size: 12px; color: #666; margin-bottom: 6px; font-weight: 700; text-transform: uppercase; padding-left: 5px; }
+
+        /* STUNDENPLAN-SERVER (BASISPLAN MO-FR OHNE DATUM) */
+        .srv-bar { background-color: #eef3fb; border-bottom: 1px solid #cfdcf2; padding: 8px 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+        .srv-tabs { display: inline-flex; background: #dce4f2; border-radius: 6px; padding: 2px; gap: 2px; }
+        .srv-tab-btn { border: none; background: transparent; padding: 5px 10px; border-radius: 5px; font-size: 13px; font-weight: 600; color: #1e3a6e; cursor: pointer; font-family: var(--ios-font); }
+        .srv-tab-btn.active { background: #ffffff; color: #0066e6; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+        .srv-obj-select { border: 1px solid #b8c7e0; border-radius: 6px; padding: 6px 8px; font-size: 14px; font-weight: 600; background: #ffffff; color: #000000; font-family: var(--ios-font); min-width: 110px; }
+        .srv-wrapper { background-color: #9cb6d4; min-height: calc(100vh - 92px); padding: 8px 6px 36px 6px; overflow-x: auto; }
+        .srv-hint { font-size: 12px; color: #1b2e4b; background: rgba(255,255,255,0.75); border-radius: 6px; padding: 6px 10px; margin-bottom: 8px; }
 
         /* STUNDENPLAN SCREEN */
         #planScreen { background-color: #9cb6d4; min-height: 100vh; padding-bottom: 40px; font-family: var(--bits-sans); letter-spacing: -0.025em; }
@@ -324,9 +335,11 @@
     <div class="home-content">
         <div id="adminUploadContainer" class="admin-upload-box" style="display: none;">
             <button type="button" id="uploadBtn" class="upload-btn" onclick="veroeffentlicheAllePlaene()">Alle Pläne veröffentlichen</button>
+            <button type="button" id="entwurfDatumBtn" class="entwurf-datum-btn" onclick="oeffneEntwurfDatumModal()">Entwurf</button>
             <span id="entwurfStatusText" class="draft-badge">Alle Pläne sind aktuell veröffentlicht.</span>
         </div>
         <div id="stundenplanPasswortBox" class="stp-panel-box" style="display: none;">
+            <button type="button" class="stp-btn stp-btn-server" onclick="oeffneStundenplanServer()">Stundenplan-Server (Mo–Fr)</button>
             <button type="button" class="stp-btn" onclick="oeffnePasswortVerwaltung()">Kürzel, Klassen, Räume &amp; Passwörter</button>
         </div>
         <div class="fav-grid" id="favoritenRaster"></div>
@@ -357,6 +370,39 @@
             </button>
         </div>
         <div class="status-footer-lines" id="startStatusZeilen"></div>
+    </div>
+</div>
+
+<!-- STUNDENPLAN-SERVER (BASISPLAN MO-FR OHNE DATUM & OHNE POPUP-TEXTE) -->
+<div id="stundenplanServerScreen" class="screen">
+    <div class="ios-top-nav">
+        <button type="button" class="ios-link" onclick="zeigeScreen('hauptmenueScreen')"><span class="ios-chevron-back">&lsaquo;</span></button>
+        <span style="font-weight:700;">Stundenplan-Server (Mo–Fr)</span>
+        <span style="width:28px;"></span>
+    </div>
+    <div class="srv-bar">
+        <div class="srv-tabs">
+            <button type="button" class="srv-tab-btn active" id="srvTabKlassen" onclick="wechselServerModus('klassen')">Klassen</button>
+            <button type="button" class="srv-tab-btn" id="srvTabLehrer" onclick="wechselServerModus('lehrer')">Lehrer</button>
+            <button type="button" class="srv-tab-btn" id="srvTabRaeume" onclick="wechselServerModus('raeume')">Räume</button>
+        </div>
+        <select id="srvObjektSelect" class="srv-obj-select" onchange="waehleServerObjekt(this.value)"></select>
+    </div>
+    <div class="srv-wrapper">
+        <div class="srv-hint">Regulärer Basis-Stundenplan (Montag–Freitag) ohne Datum und ohne Zusatz-/Pop-up-Texte. Dient als Vorlage für den Entwurf-Button im Vertretungsplan.</div>
+        <table class="schedule-table" id="srvPlanTabelle">
+            <thead>
+                <tr>
+                    <th class="hour-col" style="background: transparent; box-shadow: none; height: auto; min-height: 0; max-height: none;"></th>
+                    <th class="day-header"><div class="day-box"><span class="day-name">Mo.</span></div></th>
+                    <th class="day-header"><div class="day-box"><span class="day-name">Di.</span></div></th>
+                    <th class="day-header"><div class="day-box"><span class="day-name">Mi.</span></div></th>
+                    <th class="day-header"><div class="day-box"><span class="day-name">Do.</span></div></th>
+                    <th class="day-header"><div class="day-box"><span class="day-name">Fr.</span></div></th>
+                </tr>
+            </thead>
+            <tbody id="srvRasterKoerper"></tbody>
+        </table>
     </div>
 </div>
 
@@ -614,12 +660,18 @@
             <div style="font-size:11px; margin-top:3px;">
                 <label><input type="checkbox" id="checkRedAufsicht"> Rot (Aufsicht)</label>
             </div>
-            <div style="margin-top:10px;">
-                <label style="font-size:12px; font-weight:700; color:#666;">Popup Text:</label>
-                <input type="text" id="editInfo" class="modal-input">
+            <div id="adminPopupTextWrap" style="margin-top:10px;">
+                <label style="font-size:12px; font-weight:700; color:#666;">Popup Text (frei bearbeitbar / löschbar):</label>
+                <input type="text" id="editInfo" class="modal-input" placeholder="Leer lassen = kein Popup-Text">
             </div>
             <button type="button" class="modal-btn" style="background:#34c759; margin-top:12px;" onclick="speichereEntwurfBlock()">Entwurf speichern</button>
             <button type="button" class="modal-btn" style="background:#ff3b30;" onclick="loescheEntwurfBlock()">Entwurf löschen</button>
+        </div>
+        <div id="entwurfDatumArea" style="display:none;">
+            <label style="font-size:12px; font-weight:700; color:#666;">Datum auswählen (Montag–Freitag):</label>
+            <input type="date" id="entwurfDatumInput" class="modal-input" style="margin-top:6px;">
+            <div style="font-size:12px; color:#555; margin-top:8px; line-height:1.35;">Übernimmt für den gewählten Tag den Basis-Stundenplan (Mo–Fr) aller Klassen und synchronisiert Lehrer- und Raumpläne.</div>
+            <button type="button" class="modal-btn" style="background:#ff9500; margin-top:12px;" onclick="generiereTagesEntwurfAusDatum()">Tages-Entwurf erstellen &amp; anzeigen</button>
         </div>
         <div id="adminTagArea" style="display:none;">
             <label style="font-size:12px; font-weight:700; color:#666;">Tages-Info:</label>
@@ -711,6 +763,15 @@
     var aktuellerCellKey = null;
     var aktuellerTagIndex = null;
     var aktuellerUEditIndex = null;
+
+    // Basis-Stundenplan-Server (Mo-Fr, ohne Datum & ohne Zusatz-/Popup-Texte)
+    var serverBasisPlaene = JSON.parse(localStorage.getItem('vpmobil24_server_basis') || '{}');
+    var srvModus = 'klassen';
+    var srvObjekt = '';
+    var srvEditCellKey = null;
+
+    // Manuell gelöschte oder bearbeitete Block-Popups für einzelne Stunden/Zellen (planKey -> { [cellKey]: true })
+    var blockPopupUnterdrueckt = JSON.parse(localStorage.getItem('vpmobil24_block_popup_off') || '{}');
 
     var publishedPlaene = JSON.parse(localStorage.getItem('vpmobil24_published') || '{}');
     var draftPlaene = JSON.parse(localStorage.getItem('vpmobil24_drafts') || '{}');
@@ -901,6 +962,7 @@
         document.getElementById('listenBlockPopupArea').style.display = 'none';
         document.getElementById('modalInfoBox').style.display = 'none';
         document.getElementById('adminBearbeitenArea').style.display = 'none';
+        document.getElementById('entwurfDatumArea').style.display = 'none';
         document.getElementById('adminTagArea').style.display = 'none';
         document.getElementById('adminUnterrichtEditArea').style.display = 'none';
         document.getElementById('modalCloseBtn').style.display = 'block';
@@ -915,6 +977,269 @@
         var hatEntwurf = Object.keys(draftPlaene).length > 0;
         statusTxt.innerText = hatEntwurf ? "Unveröffentlichte Änderungen vorhanden – auf Veröffentlichen drücken!" : "Alle Pläne sind aktuell veröffentlicht.";
         statusTxt.style.color = hatEntwurf ? "#d35400" : "#27ae60";
+    }
+
+    // =========================================================================
+    // STUNDENPLAN-SERVER (BASISPLAN MO-FR OHNE DATUM & OHNE POPUP-TEXTE)
+    // =========================================================================
+    function getServerPlanKey(modus, objektName) {
+        return 'basis_' + modus + '_' + objektName;
+    }
+
+    function oeffneStundenplanServer() {
+        if (!istStundenplanZugang && !istAdmin) return;
+        srvModus = 'klassen';
+        wechselServerModus('klassen');
+        zeigeScreen('stundenplanServerScreen');
+        ladeDatenAusCloud(false);
+    }
+
+    function wechselServerModus(neuerModus) {
+        srvModus = neuerModus || 'klassen';
+        ['srvTabKlassen', 'srvTabLehrer', 'srvTabRaeume'].forEach(function(id) {
+            var el = document.getElementById(id);
+            if (el) el.classList.remove('active');
+        });
+        if (srvModus === 'klassen') document.getElementById('srvTabKlassen').classList.add('active');
+        else if (srvModus === 'lehrer') document.getElementById('srvTabLehrer').classList.add('active');
+        else document.getElementById('srvTabRaeume').classList.add('active');
+
+        var liste = srvModus === 'klassen'
+            ? datenKlassen.slice().sort(sortiereAlphabetisch)
+            : (srvModus === 'lehrer' ? datenLehrer.slice() : datenRaeume.slice().sort(sortiereAlphabetisch));
+
+        var sel = document.getElementById('srvObjektSelect');
+        sel.innerHTML = '';
+        liste.forEach(function(name) {
+            var opt = document.createElement('option');
+            opt.value = name;
+            opt.textContent = name;
+            sel.appendChild(opt);
+        });
+        if (liste.indexOf(srvObjekt) === -1) {
+            srvObjekt = liste[0] || '';
+        }
+        sel.value = srvObjekt;
+        renderServerPlan();
+    }
+
+    function waehleServerObjekt(name) {
+        srvObjekt = name;
+        renderServerPlan();
+    }
+
+    function renderServerPlan() {
+        var tbody = document.getElementById('srvRasterKoerper');
+        if (!tbody) return;
+        if (!srvObjekt) {
+            tbody.innerHTML = '<tr><td colspan="6" style="padding:16px; color:#222;">Kein Eintrag vorhanden.</td></tr>';
+            return;
+        }
+        var planObj = serverBasisPlaene[getServerPlanKey(srvModus, srvObjekt)] || {};
+        tbody.innerHTML = stundenZeiten.map(function(s) {
+            var tds = '';
+            for (var tag = 0; tag < 5; tag++) {
+                var cellKey = s.stunde + '_' + tag;
+                var d = normalisiereBlockDaten(planObj[cellKey] || null);
+                if (d) {
+                    d.info = "";
+                    d.aufsichtInfo = "";
+                }
+                tds += '<td class="slot-cell">' + renderServerBlockHtml(d, cellKey) + '</td>';
+            }
+            return '<tr><td class="hour-col-td"><div class="hour-col"><span class="time-top">' + s.start + '</span><span class="hour-num">' + s.stunde + '</span><span class="time-bot">' + s.ende + '</span></div></td>' + tds + '</tr>';
+        }).join('');
+    }
+
+    function renderServerBlockHtml(d, cellKey) {
+        if (!d) return '<div class="lesson-box empty-slot" onclick="klickeServerZelle(\'' + cellKey + '\')"></div>';
+        var lessonBoxes = [];
+        for (var i = 1; i <= 3; i++) {
+            var f = (d['fach' + i] || '').trim(), l = (d['lehrer' + i] || '').trim(), r = (d['raum' + i] || '').trim();
+            if (!f && !l && !r) continue;
+            lessonBoxes.push('<div class="lesson-box" onclick="klickeServerZelle(\'' + cellKey + '\')">' +
+                '<div class="lesson-line-1 ' + (d['redF' + i] ? "red-text-thin" : "") + '">' + (f || '&nbsp;') + '</div>' +
+                '<div class="lesson-line-2 ' + (d['redL' + i] ? "red-text-bold" : "black-text-bold") + '">' + (l || '&nbsp;') + '</div>' +
+                '<div class="lesson-line-3 ' + (d['redR' + i] ? "red-text-thin" : "") + '">' + (r || '&nbsp;') + '</div></div>');
+        }
+        var aufsichtHtml = "";
+        if (d.aufsichtOrt || d.aufsichtZeit || d.aufsichtUhrzeit) {
+            var ortLabel = d.aufsichtOrt || "Aufsicht";
+            aufsichtHtml = '<div class="aufsicht-strip" onclick="klickeServerZelle(\'' + cellKey + '\')">' +
+                '<div class="aufsicht-strip-text ' + (d.redAufsicht ? "red-text-thin" : "") + '">' + ortLabel + '</div></div>';
+        }
+        if (lessonBoxes.length === 0 && !aufsichtHtml) {
+            return '<div class="lesson-box empty-slot" onclick="klickeServerZelle(\'' + cellKey + '\')"></div>';
+        }
+        if (lessonBoxes.length === 1) return lessonBoxes[0] + aufsichtHtml;
+        if (lessonBoxes.length > 1) return '<div class="slot-stack">' + lessonBoxes.join('') + '</div>' + aufsichtHtml;
+        return aufsichtHtml;
+    }
+
+    function klickeServerZelle(cellKey) {
+        if (!srvObjekt) return;
+        srvEditCellKey = cellKey;
+        var planObj = serverBasisPlaene[getServerPlanKey(srvModus, srvObjekt)] || {};
+        var d = normalisiereBlockDaten(planObj[cellKey] || null) || {
+            fach1: "", lehrer1: "", raum1: "", redF1: false, redL1: false, redR1: false,
+            fach2: "", lehrer2: "", raum2: "", redF2: false, redL2: false, redR2: false,
+            fach3: "", lehrer3: "", raum3: "", redF3: false, redL3: false, redR3: false,
+            aufsichtOrt: "", aufsichtZeit: "", aufsichtUhrzeit: "", redAufsicht: false
+        };
+        zeigeStandardModal();
+        document.getElementById('modalTitle').innerText = "Basis-Stunde (" + srvObjekt + ", Mo–Fr)";
+        document.getElementById('adminBearbeitenArea').style.display = 'block';
+        document.getElementById('adminPopupTextWrap').style.display = 'none';
+        for (var i = 1; i <= 3; i++) {
+            document.getElementById('editFach' + i).value = d['fach' + i] || '';
+            document.getElementById('editLehrer' + i).value = d['lehrer' + i] || '';
+            document.getElementById('editRaum' + i).value = d['raum' + i] || '';
+            document.getElementById('checkRedFach' + i).checked = !!d['redF' + i];
+            document.getElementById('checkRedLehrer' + i).checked = !!d['redL' + i];
+            document.getElementById('checkRedRaum' + i).checked = !!d['redR' + i];
+        }
+        document.getElementById('editAufsichtOrt').value = d.aufsichtOrt || '';
+        document.getElementById('editAufsichtZeit').value = d.aufsichtZeit || '';
+        document.getElementById('editAufsichtUhrzeit').value = d.aufsichtUhrzeit || '';
+        document.getElementById('editAufsichtInfo').value = '';
+        document.getElementById('checkRedAufsicht').checked = !!d.redAufsicht;
+        document.getElementById('editInfo').value = '';
+
+        var saveBtn = document.querySelector('#adminBearbeitenArea button[onclick="speichereEntwurfBlock()"]');
+        var delBtn = document.querySelector('#adminBearbeitenArea button[onclick="loescheEntwurfBlock()"]');
+        if (saveBtn) { saveBtn.innerText = "Basis-Stunde speichern"; saveBtn.setAttribute('onclick', 'speichereServerBasisBlock()'); }
+        if (delBtn) { delBtn.innerText = "Basis-Stunde löschen"; delBtn.setAttribute('onclick', 'loescheServerBasisBlock()'); }
+    }
+
+    function stelleAdminBearbeitenButtonsZurueck() {
+        document.getElementById('adminPopupTextWrap').style.display = 'block';
+        var saveBtn = document.querySelector('#adminBearbeitenArea button[onclick="speichereServerBasisBlock()"]');
+        var delBtn = document.querySelector('#adminBearbeitenArea button[onclick="loescheServerBasisBlock()"]');
+        if (saveBtn) { saveBtn.innerText = "Entwurf speichern"; saveBtn.setAttribute('onclick', 'speichereEntwurfBlock()'); }
+        if (delBtn) { delBtn.innerText = "Entwurf löschen"; delBtn.setAttribute('onclick', 'loescheEntwurfBlock()'); }
+    }
+
+    async function speichereServerBasisBlock() {
+        if (!srvObjekt || !srvEditCellKey) return;
+        var key = getServerPlanKey(srvModus, srvObjekt);
+        if (!serverBasisPlaene[key]) serverBasisPlaene[key] = {};
+        var newData = {
+            info: "",
+            aufsichtOrt: document.getElementById('editAufsichtOrt').value.trim(),
+            aufsichtZeit: document.getElementById('editAufsichtZeit').value.trim(),
+            aufsichtUhrzeit: document.getElementById('editAufsichtUhrzeit').value.trim(),
+            aufsichtInfo: "",
+            redAufsicht: document.getElementById('checkRedAufsicht').checked
+        };
+        for (var i = 1; i <= 3; i++) {
+            newData['fach' + i] = document.getElementById('editFach' + i).value.trim();
+            newData['lehrer' + i] = document.getElementById('editLehrer' + i).value.trim();
+            newData['raum' + i] = document.getElementById('editRaum' + i).value.trim();
+            newData['redF' + i] = document.getElementById('checkRedFach' + i).checked;
+            newData['redL' + i] = document.getElementById('checkRedLehrer' + i).checked;
+            newData['redR' + i] = document.getElementById('checkRedRaum' + i).checked;
+        }
+        serverBasisPlaene[key][srvEditCellKey] = newData;
+        localStorage.setItem('vpmobil24_server_basis', JSON.stringify(serverBasisPlaene));
+        await speichereDatenInCloud();
+        stelleAdminBearbeitenButtonsZurueck();
+        closeModal();
+        renderServerPlan();
+    }
+
+    async function loescheServerBasisBlock() {
+        if (!srvObjekt || !srvEditCellKey) return;
+        var key = getServerPlanKey(srvModus, srvObjekt);
+        if (serverBasisPlaene[key]) {
+            delete serverBasisPlaene[key][srvEditCellKey];
+        }
+        localStorage.setItem('vpmobil24_server_basis', JSON.stringify(serverBasisPlaene));
+        await speichereDatenInCloud();
+        stelleAdminBearbeitenButtonsZurueck();
+        closeModal();
+        renderServerPlan();
+    }
+
+    // =========================================================================
+    // ENTWURF-BUTTON MIT DATUMSAUSWAHL (GENERIERT TAGES-ENTWURF AUS BASISPLAN)
+    // =========================================================================
+    function oeffneEntwurfDatumModal() {
+        if (!istAdmin) return;
+        zeigeStandardModal();
+        document.getElementById('modalTitle').innerText = "Entwurf für Datum erstellen";
+        document.getElementById('entwurfDatumArea').style.display = 'block';
+        var inp = document.getElementById('entwurfDatumInput');
+        if (inp && !inp.value) {
+            var n = new Date();
+            var d = n.getDay();
+            if (d === 0) n.setDate(n.getDate() + 1);
+            else if (d === 6) n.setDate(n.getDate() + 2);
+            inp.value = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
+        }
+    }
+
+    function getWochenOffsetUndTagIndexFuerDatum(isoDatumStr) {
+        var parts = String(isoDatumStr || '').split('-');
+        if (parts.length !== 3) return null;
+        var zielDate = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+        if (isNaN(zielDate.getTime())) return null;
+        var wTag = zielDate.getDay();
+        if (wTag === 0 || wTag === 6) return null;
+        var tagIndex = wTag - 1;
+
+        var now = new Date();
+        var heute = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        var heuteDay = heute.getDay();
+        var aktuellerMontag = new Date(heute.getFullYear(), heute.getMonth(), heute.getDate() + ((heuteDay === 0 ? -6 : 1) - heuteDay));
+
+        var zielMontag = new Date(zielDate.getFullYear(), zielDate.getMonth(), zielDate.getDate() - tagIndex);
+        var diffTage = Math.round((zielMontag.getTime() - aktuellerMontag.getTime()) / (1000 * 60 * 60 * 24));
+        var wochenOffset = Math.round(diffTage / 7);
+        return { wochenOffset: wochenOffset, tagIndex: tagIndex };
+    }
+
+    async function generiereTagesEntwurfAusDatum() {
+        if (!istAdmin) return;
+        var isoDatum = document.getElementById('entwurfDatumInput').value;
+        var info = getWochenOffsetUndTagIndexFuerDatum(isoDatum);
+        if (!info) {
+            zeigeAppleInfoPopup("Bitte ein gültiges Datum von Montag bis Freitag auswählen.");
+            return;
+        }
+        var wochenId = getIsoWochenId(info.wochenOffset);
+        var tagIndex = info.tagIndex;
+
+        datenKlassen.forEach(function(kl) {
+            var basisKey = getServerPlanKey('klassen', kl);
+            var basisPlan = serverBasisPlaene[basisKey] || {};
+            var zielPlanKey = kl + '_' + wochenId;
+            if (!draftPlaene[zielPlanKey]) {
+                draftPlaene[zielPlanKey] = JSON.parse(JSON.stringify(publishedPlaene[zielPlanKey] || {}));
+            }
+            for (var st = 1; st <= 8; st++) {
+                var cellKey = st + '_' + tagIndex;
+                var basisZelle = normalisiereBlockDaten(basisPlan[cellKey] || null);
+                if (basisZelle) {
+                    basisZelle.info = "";
+                    basisZelle.aufsichtInfo = "";
+                    draftPlaene[zielPlanKey][cellKey] = basisZelle;
+                }
+            }
+            synchronisiereAllePlaeneAusKlassenPlan(kl, wochenId, draftPlaene[zielPlanKey], draftPlaene);
+            markiereTagAlsGeaendert(zielPlanKey, tagIndex);
+        });
+
+        localStorage.setItem('vpmobil24_drafts', JSON.stringify(draftPlaene));
+        aktualisiereAdminStatusAnzeige();
+        await speichereDatenInCloud();
+        closeModal();
+
+        schnelleWocheOffset = info.wochenOffset;
+        aktuellerModus = 'klassen';
+        if (!aktuellesObjekt || datenKlassen.indexOf(aktuellesObjekt) === -1) {
+            aktuellesObjekt = datenKlassen[0] || '06/1';
+        }
+        zeigePlan();
     }
 
     async function oeffnePasswortVerwaltung() {
@@ -1505,9 +1830,32 @@
         return !!(d.aufsichtOrt || d.aufsichtZeit || d.aufsichtUhrzeit || d.aufsichtInfo);
     }
 
-    function hatAufsichtPopupDetails(d) {
-        if (!d) return false;
+    function istBlockPopupUnterdrueckt(planKey, cellKey) {
+        return !!(blockPopupUnterdrueckt[planKey] && blockPopupUnterdrueckt[planKey][cellKey]);
+    }
+
+    function setzeBlockPopupUnterdrueckt(planKey, cellKey, unterdrueckt) {
+        if (!planKey || !cellKey) return;
+        if (unterdrueckt) {
+            if (!blockPopupUnterdrueckt[planKey]) blockPopupUnterdrueckt[planKey] = {};
+            blockPopupUnterdrueckt[planKey][cellKey] = true;
+        } else if (blockPopupUnterdrueckt[planKey]) {
+            delete blockPopupUnterdrueckt[planKey][cellKey];
+            if (Object.keys(blockPopupUnterdrueckt[planKey]).length === 0) delete blockPopupUnterdrueckt[planKey];
+        }
+        localStorage.setItem('vpmobil24_block_popup_off', JSON.stringify(blockPopupUnterdrueckt));
+    }
+
+    function hatAufsichtPopupDetails(d, planKey, cellKey) {
+        if (!d || aktuellerModus === 'raeume') return false;
+        if (planKey && cellKey && istBlockPopupUnterdrueckt(planKey, cellKey)) return false;
         return !!(d.aufsichtZeit || d.aufsichtUhrzeit || d.aufsichtInfo || d.info);
+    }
+
+    function hatBlockPopupInfo(d, planKey, cellKey) {
+        if (!d || aktuellerModus === 'raeume') return false;
+        if (planKey && cellKey && istBlockPopupUnterdrueckt(planKey, cellKey)) return false;
+        return !!d.info;
     }
 
     function formatAufsichtPopup(d) {
@@ -1650,7 +1998,7 @@
                         redF: !!d['redF' + i],
                         redL: !!d['redL' + i],
                         redR: !!d['redR' + i],
-                        info: d.info || ""
+                        info: ""
                     }, zielSpeicher);
                 }
 
@@ -1735,7 +2083,7 @@
                 var cellKey = s.stunde + '_' + tag, blockDaten = normalisiereBlockDaten(aktiverPlanDaten[cellKey] || null);
                 if (blockDaten && !hatPausenaufsicht(blockDaten) && !istBlockSichtbarFuerNutzer(blockDaten)) blockDaten = null;
                 var pubBlock = normalisiereBlockDaten((publishedPlaene[planKey] && publishedPlaene[planKey][cellKey]) || null);
-                tds += '<td class="slot-cell">' + renderBlockHtml(blockDaten, cellKey, istAdmin && (JSON.stringify(blockDaten) !== JSON.stringify(pubBlock))) + '</td>';
+                tds += '<td class="slot-cell">' + renderBlockHtml(blockDaten, cellKey, istAdmin && (JSON.stringify(blockDaten) !== JSON.stringify(pubBlock)), planKey) + '</td>';
             }
             return '<tr><td class="hour-col-td"><div class="hour-col"><span class="time-top">' + s.start + '</span><span class="hour-num">' + s.stunde + '</span><span class="time-bot">' + s.ende + '</span></div></td>' + tds + '</tr>';
         }).join('');
@@ -1760,14 +2108,14 @@
                         if (!f && !l && !r) continue;
                         if (!istBlockSichtbarFuerNutzer({ fach1: f, lehrer1: l })) continue;
                         items.push('<div class="compact-lesson-card' + (isDraft ? ' draft-slot' : '') + '" onclick="klickeKompaktBlock(\'' + cellKey + '\', ' + i + ')">' +
-                            renderInfoIconHtml(items.length === 0 && !!d.info) +
+                            renderInfoIconHtml(items.length === 0 && hatBlockPopupInfo(d, planKey, cellKey)) +
                             '<span class="' + (d['redF' + i] ? 'red-text-thin' : '') + '">' + (f || '') + '</span>' +
                             '<span class="' + (d['redL' + i] ? 'red-text-bold' : 'black-text-bold') + '">' + (l || '') + '</span>' +
                             '<span class="' + (d['redR' + i] ? 'red-text-thin' : '') + '">' + (r || '') + '</span></div>');
                     }
                     if (hatPausenaufsicht(d)) {
                         var ortText = d.aufsichtOrt || "Aufsicht";
-                        var showI = hatAufsichtPopupDetails(d);
+                        var showI = hatAufsichtPopupDetails(d, planKey, cellKey);
                         items.push('<div class="compact-aufsicht-strip' + (isDraft ? ' draft-slot' : '') + '" onclick="klickeKompaktBlock(\'' + cellKey + '\', \'aufsicht\')">' +
                             renderInfoIconHtml(showI) +
                             '<span class="' + (d.redAufsicht ? 'red-text-thin' : '') + '">' + ortText + '</span></div>');
@@ -1816,7 +2164,7 @@
                 '<div class="lesson-line-2 ' + (d.redAufsicht ? 'red-text-bold' : 'black-text-bold') + '" style="text-align:left;">' + (d.aufsichtOrt || 'Aufsicht') + '</div>' +
                 (d.aufsichtZeit ? '<div class="lesson-line-3" style="text-align:left;">Pausenzeit: ' + d.aufsichtZeit + '</div>' : '') +
                 (d.aufsichtUhrzeit ? '<div class="lesson-line-3" style="text-align:left;">Uhrzeit: ' + d.aufsichtUhrzeit + '</div>' : '') +
-                (d.aufsichtInfo ? '<div class="lesson-line-3" style="text-align:left;">Info: ' + d.aufsichtInfo + '</div>' : '') +
+                ((aktuellerModus !== 'raeume' && d.aufsichtInfo && !istBlockPopupUnterdrueckt(planKey, cellKey)) ? '<div class="lesson-line-3" style="text-align:left;">Info: ' + d.aufsichtInfo + '</div>' : '') +
                 '</div>';
         } else if (d && (blockSlot === 1 || blockSlot === 2 || blockSlot === 3)) {
             var f = (d['fach' + blockSlot] || '').trim();
@@ -1832,7 +2180,7 @@
         }
 
         var extraInfo = '';
-        if (d && d.info) extraInfo += '<div>Info: ' + ohnePunktAmEnde(d.info) + '</div>';
+        if (d && hatBlockPopupInfo(d, planKey, cellKey)) extraInfo += '<div>Info: ' + ohnePunktAmEnde(d.info) + '</div>';
         if (d && blockSlot !== 'aufsicht' && hatPausenaufsicht(d)) {
             extraInfo += '<div>Aufsicht: ' + (d.aufsichtOrt || 'Aufsicht') + (d.aufsichtUhrzeit ? ' (' + d.aufsichtUhrzeit + ')' : '') + '</div>';
         }
@@ -1858,7 +2206,7 @@
         if (savedKey) klickeZelle(savedKey);
     }
 
-    function renderBlockHtml(d, cellKey, istEntwurf) {
+    function renderBlockHtml(d, cellKey, istEntwurf, planKey) {
         var draftClass = istEntwurf ? " draft-slot" : "";
         if (!d) return '<div class="lesson-box empty-slot' + draftClass + '" onclick="klickeZelle(\'' + cellKey + '\')"></div>';
 
@@ -1868,7 +2216,7 @@
             if (!f && !l && !r) continue;
             if (!istBlockSichtbarFuerNutzer({ fach1: f, lehrer1: l })) continue;
             lessonBoxes.push('<div class="lesson-box' + draftClass + '" onclick="klickeZelle(\'' + cellKey + '\')">' +
-                renderInfoIconHtml(lessonBoxes.length === 0 && !!d.info) +
+                renderInfoIconHtml(lessonBoxes.length === 0 && hatBlockPopupInfo(d, planKey, cellKey)) +
                 '<div class="lesson-line-1 ' + (d['redF' + i] ? "red-text-thin" : "") + '">' + (f || '&nbsp;') + '</div>' +
                 '<div class="lesson-line-2 ' + (d['redL' + i] ? "red-text-bold" : "black-text-bold") + '">' + (l || '&nbsp;') + '</div>' +
                 '<div class="lesson-line-3 ' + (d['redR' + i] ? "red-text-thin" : "") + '">' + (r || '&nbsp;') + '</div></div>');
@@ -1877,7 +2225,7 @@
         var aufsichtHtml = "";
         if (hatPausenaufsicht(d)) {
             var ortLabel = d.aufsichtOrt || "Aufsicht";
-            var showInfoBadge = hatAufsichtPopupDetails(d);
+            var showInfoBadge = hatAufsichtPopupDetails(d, planKey, cellKey);
             aufsichtHtml = '<div class="aufsicht-strip' + draftClass + '" onclick="klickeZelle(\'' + cellKey + '\')">' +
                 renderInfoIconHtml(showInfoBadge) +
                 '<div class="aufsicht-strip-text ' + (d.redAufsicht ? "red-text-thin" : "") + '">' + ortLabel + '</div></div>';
@@ -2080,16 +2428,24 @@
         var d = normalisiereBlockDaten(aktiverPlan[cellKey] || null) || { fach1: "", lehrer1: "", raum1: "", info: "", aufsichtOrt: "", aufsichtZeit: "", aufsichtUhrzeit: "", aufsichtInfo: "", redAufsicht: false };
         if (!istAdmin) {
             var popupText = "";
-            if (hatAufsichtPopupDetails(d)) popupText = formatAufsichtPopup(d);
-            else if (d.info) popupText = ohnePunktAmEnde(d.info);
+            if (hatAufsichtPopupDetails(d, planKey, cellKey)) popupText = formatAufsichtPopup(d);
+            else if (hatBlockPopupInfo(d, planKey, cellKey)) popupText = ohnePunktAmEnde(d.info);
             if (popupText) zeigeAppleInfoPopup(popupText);
             return;
         }
+        stelleAdminBearbeitenButtonsZurueck();
         zeigeStandardModal();
-        document.getElementById('modalTitle').innerText = "Stunde bearbeiten (" + aktuellesObjekt + ")";
-        var previewInfo = hatAufsichtPopupDetails(d) ? formatAufsichtPopup(d) : (d.info ? ohnePunktAmEnde(d.info) : "");
+        var stundeNum = parseInt(String(cellKey).split('_')[0], 10);
+        var zusatzHinweis = stundeNum === 8 ? " · 8. Std. (Vertretung/Rot möglich)" : "";
+        document.getElementById('modalTitle').innerText = "Stunde bearbeiten (" + aktuellesObjekt + ")" + zusatzHinweis;
+
+        var previewInfo = hatAufsichtPopupDetails(d, planKey, cellKey)
+            ? formatAufsichtPopup(d)
+            : (hatBlockPopupInfo(d, planKey, cellKey) ? ohnePunktAmEnde(d.info) : "");
         if (previewInfo) { document.getElementById('modalInfoBox').style.display = 'block'; document.getElementById('modalInfoBox').innerText = previewInfo; }
+
         document.getElementById('adminBearbeitenArea').style.display = 'block';
+        document.getElementById('adminPopupTextWrap').style.display = aktuellerModus === 'raeume' ? 'none' : 'block';
         for (var i = 1; i <= 3; i++) {
             document.getElementById('editFach' + i).value = d['fach' + i] || ''; document.getElementById('editLehrer' + i).value = d['lehrer' + i] || ''; document.getElementById('editRaum' + i).value = d['raum' + i] || '';
             document.getElementById('checkRedFach' + i).checked = !!d['redF' + i]; document.getElementById('checkRedLehrer' + i).checked = !!d['redL' + i]; document.getElementById('checkRedRaum' + i).checked = !!d['redR' + i];
@@ -2097,21 +2453,25 @@
         document.getElementById('editAufsichtOrt').value = d.aufsichtOrt || '';
         document.getElementById('editAufsichtZeit').value = d.aufsichtZeit || '';
         document.getElementById('editAufsichtUhrzeit').value = d.aufsichtUhrzeit || '';
-        document.getElementById('editAufsichtInfo').value = d.aufsichtInfo || '';
+        document.getElementById('editAufsichtInfo').value = istBlockPopupUnterdrueckt(planKey, cellKey) ? '' : (d.aufsichtInfo || '');
         document.getElementById('checkRedAufsicht').checked = !!d.redAufsicht;
-        document.getElementById('editInfo').value = ohnePunktAmEnde(d.info || '');
+        document.getElementById('editInfo').value = istBlockPopupUnterdrueckt(planKey, cellKey) ? '' : ohnePunktAmEnde(d.info || '');
     }
 
     async function speichereEntwurfBlock() {
         if (!istAdmin || !aktuellerCellKey) return;
         var planKey = getKlassenPlanKey(), tagIndex = parseInt(aktuellerCellKey.split('_')[1], 10);
         if (!draftPlaene[planKey]) draftPlaene[planKey] = JSON.parse(JSON.stringify(publishedPlaene[planKey] || {}));
+
+        var infoEingabe = aktuellerModus === 'raeume' ? "" : ohnePunktAmEnde(document.getElementById('editInfo').value.trim());
+        var aufsichtInfoEingabe = aktuellerModus === 'raeume' ? "" : document.getElementById('editAufsichtInfo').value.trim();
+
         var newData = {
-            info: ohnePunktAmEnde(document.getElementById('editInfo').value.trim()),
+            info: infoEingabe,
             aufsichtOrt: document.getElementById('editAufsichtOrt').value.trim(),
             aufsichtZeit: document.getElementById('editAufsichtZeit').value.trim(),
             aufsichtUhrzeit: document.getElementById('editAufsichtUhrzeit').value.trim(),
-            aufsichtInfo: document.getElementById('editAufsichtInfo').value.trim(),
+            aufsichtInfo: aufsichtInfoEingabe,
             redAufsicht: document.getElementById('checkRedAufsicht').checked
         };
         for (var i = 1; i <= 3; i++) {
@@ -2120,6 +2480,13 @@
             newData['redF' + i] = document.getElementById('checkRedFach' + i).checked; newData['redL' + i] = document.getElementById('checkRedLehrer' + i).checked; newData['redR' + i] = document.getElementById('checkRedRaum' + i).checked;
         }
         draftPlaene[planKey][aktuellerCellKey] = newData;
+
+        if (!infoEingabe && !aufsichtInfoEingabe) {
+            setzeBlockPopupUnterdrueckt(planKey, aktuellerCellKey, true);
+        } else {
+            setzeBlockPopupUnterdrueckt(planKey, aktuellerCellKey, false);
+        }
+
         if (aktuellerModus === 'klassen') {
             synchronisiereAllePlaeneAusKlassenPlan(aktuellesObjekt, getIsoWochenId(schnelleWocheOffset), draftPlaene[planKey], draftPlaene, aktuellerCellKey);
         }
@@ -2135,6 +2502,7 @@
         var planKey = getKlassenPlanKey(), tagIndex = parseInt(aktuellerCellKey.split('_')[1], 10);
         if (!draftPlaene[planKey]) draftPlaene[planKey] = JSON.parse(JSON.stringify(publishedPlaene[planKey] || {}));
         delete draftPlaene[planKey][aktuellerCellKey];
+        setzeBlockPopupUnterdrueckt(planKey, aktuellerCellKey, false);
         if (aktuellerModus === 'klassen') {
             bereinigeAbhaengigeEintraegeAusKlassenPlan(aktuellesObjekt, getIsoWochenId(schnelleWocheOffset), aktuellerCellKey, draftPlaene);
         }
@@ -2241,6 +2609,7 @@
     }
 
     function closeModal() {
+        stelleAdminBearbeitenButtonsZurueck();
         document.getElementById('infoModal').style.display = 'none';
         document.getElementById('appleAlertContainer').style.display = 'none';
         document.getElementById('modalBoxContainer').style.display = 'block';
@@ -2319,6 +2688,10 @@
             var alterPlan = JSON.stringify(publishedPlaene);
             var alterMeta = JSON.stringify(dayMeta);
 
+            if (r.serverBasisPlaene && typeof r.serverBasisPlaene === 'object') {
+                serverBasisPlaene = fuehrePlaeneZusammen(serverBasisPlaene, r.serverBasisPlaene);
+                localStorage.setItem('vpmobil24_server_basis', JSON.stringify(serverBasisPlaene));
+            }
             if (r.publishedPlaene && typeof r.publishedPlaene === 'object') {
                 publishedPlaene = fuehrePlaeneZusammen(publishedPlaene, r.publishedPlaene);
                 localStorage.setItem('vpmobil24_published', JSON.stringify(publishedPlaene));
@@ -2355,6 +2728,7 @@
             sortiereListenUndSpeichereLokal();
 
             if (document.getElementById('stammdatenScreen').classList.contains('active') && (istStundenplanZugang || istAdmin)) renderPasswortListen();
+            if (document.getElementById('stundenplanServerScreen').classList.contains('active') && (istStundenplanZugang || istAdmin)) renderServerPlan();
             if (document.getElementById('auswahlScreen').classList.contains('active')) filterListe();
             if (document.getElementById('freieRaeumeScreen').classList.contains('active')) renderFreieRaeume();
             if (istAdmin) aktualisiereAdminStatusAnzeige();
@@ -2378,6 +2752,7 @@
             var quellDayMeta = ov.dayMeta !== undefined ? ov.dayMeta : dayMeta;
 
             var payload = {
+                serverBasisPlaene: ov.serverBasisPlaene !== undefined ? ov.serverBasisPlaene : serverBasisPlaene,
                 publishedPlaene: filterePlaeneNachWochen(quellPublished, erlaubteWochenIds),
                 draftPlaene: filterePlaeneNachWochen(quellDraft, erlaubteWochenIds),
                 dayMeta: filtereDayMetaNachWochen(quellDayMeta, erlaubteWochenIds),
