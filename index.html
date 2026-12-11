@@ -11,14 +11,8 @@
     <title>Vplan25</title>
     <style>
         :root {
-            --ios-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
-            --plan-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
-            --plan-bg: #a3bddf;
-            --peach-block: #fce1ba;
-            --sub-bar-blue: #6e9be8;
-            --plan-red: #e03c31;
-            --plus-ring: rgba(206, 224, 252, 0.92);
-            --plus-stroke: rgba(218, 232, 253, 0.98);
+            --ios-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --bits-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Roboto, "Helvetica Neue", Arial, sans-serif;
         }
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         body { font-family: var(--ios-font); background-color: #ffffff; margin: 0; padding: 0; color: #000000; -webkit-font-smoothing: antialiased; }
@@ -27,41 +21,14 @@
         .ios-top-nav { background-color: #ffffff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #d8d8dc; font-size: 16px; }
         .ios-link { color: #007aff; text-decoration: none; cursor: pointer; font-weight: 400; display: inline-flex; align-items: center; gap: 6px; background: none; border: none; padding: 0; font-family: var(--ios-font); font-size: 16px; }
         .ios-chevron-back { font-size: 28px; line-height: 1; font-weight: 300; color: #007aff; }
-        .ios-week-title { font-weight: 700; font-size: 15px; color: #000000; text-align: center; font-family: var(--plan-font); }
-        .blue-sub-bar { background-color: var(--sub-bar-blue); padding: 7px 14px; display: flex; justify-content: space-between; align-items: center; color: #000000; font-weight: 700; font-size: 16px; border-bottom: 1px solid #5982cb; font-family: var(--plan-font); }
-        .sub-bar-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-        .sub-icon-btn { background: none; border: none; padding: 0; margin: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: #2f4f85; }
+        .ios-week-title { font-weight: 600; font-size: 15px; color: #000000; text-align: center; }
+        .blue-sub-bar { background-color: #6e9be8; padding: 7px 14px; display: flex; justify-content: space-between; align-items: center; color: #000000; font-weight: 700; font-size: 15px; border-bottom: 1px solid #5982cb; }
+        .sub-bar-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+        .sub-icon-btn { background: none; border: none; padding: 0; margin: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: #2f4f85; font-family: var(--ios-font); }
         .sub-icon-btn.active-mode-btn { background-color: rgba(255, 255, 255, 0.45); border-radius: 5px; padding: 2px 5px; box-shadow: 0 0 0 1px rgba(255,255,255,0.65); }
-
-        .selfmade-icon-svg { display: block; flex-shrink: 0; }
-
-        .apple-person-btn {
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            border: 1.5px solid #2b66e8;
-            background-color: rgba(255, 255, 255, 0.22);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            color: #2b66e8;
-            cursor: pointer;
-            padding: 0;
-        }
-        .apple-plus-btn {
-            width: 24px;
-            height: 24px;
-            background-color: rgba(255, 255, 255, 0.22);
-            border: 1.5px solid #2b66e8;
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            padding: 0;
-            color: #2b66e8;
-        }
-        .free-rooms-loupe-btn { background: none; border: none; padding: 2px 4px; margin: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: #2f66e8; }
+        .user-filter-icon { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #486ca8; background-color: rgba(255, 255, 255, 0.25); display: inline-flex; align-items: center; justify-content: center; color: #3f639e; cursor: pointer; padding: 0; font-family: var(--ios-font); }
+        .free-rooms-loupe-btn { background: none; border: none; padding: 2px 4px; margin: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-family: var(--ios-font); }
+        .status-dot { width: 22px; height: 22px; background-color: transparent; border: 1.8px solid #34c759; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; color: #34c759; font-family: var(--ios-font); }
         .refresh-btn-icon { cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: #2f66e8; background: none; border: none; padding: 0; }
 
         /* STARTSEITE */
@@ -69,7 +36,7 @@
         .home-top-header { background-color: #ffffff; height: 46px; display: flex; align-items: center; justify-content: center; position: relative; border-bottom: 1px solid #e5e5ea; }
         .home-app-title { font-size: 17px; font-weight: 700; color: #000000; display: inline-flex; align-items: center; gap: 7px; }
         .home-title-logo { width: 22px; height: 22px; border-radius: 5px; display: inline-block; vertical-align: middle; }
-        .home-burger { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); cursor: pointer; padding: 6px; display: inline-flex; align-items: center; justify-content: center; background: none; border: none; color: #3b73e8; }
+        .home-burger { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); cursor: pointer; padding: 6px; display: inline-flex; align-items: center; justify-content: center; background: none; border: none; }
         .home-blue-banner { background-color: #3b73e8; color: #ffffff; text-align: center; padding: 10px 12px; line-height: 1.25; }
         .home-school-title { font-size: 16px; font-weight: 700; color: #ffffff; }
         .home-content { padding: 14px 12px 10px 12px; }
@@ -85,7 +52,7 @@
         .fav-remove-x { position: absolute; top: 6px; right: 8px; font-size: 16px; line-height: 1; color: #ffffff; opacity: 0.9; cursor: pointer; padding: 2px 4px; }
         .fav-star { font-size: 32px; line-height: 1; color: #ffffff; margin-bottom: 6px; }
         .fav-label { font-size: 13.5px; font-weight: 400; color: #ffffff; line-height: 1.2; }
-        .fav-search-icon { margin-bottom: 6px; display: inline-flex; align-items: center; justify-content: center; color: #ffffff; }
+        .fav-search-icon { margin-bottom: 6px; display: inline-flex; align-items: center; justify-content: center; }
         .schools-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
         .school-btn { border: none; border-radius: 5px; height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #ffffff; font-size: 14px; font-weight: 500; cursor: pointer; padding: 6px; font-family: var(--ios-font); }
         .school-btn-1 { background-color: #3b73e8; }
@@ -93,7 +60,7 @@
         .school-btn-3 { background-color: #d65b5b; }
         .school-btn.active-school { outline: 2px solid #000000; outline-offset: -2px; }
         .status-footer-lines { margin-top: 10px; font-size: 12.5px; line-height: 1.45; color: #111111; text-align: left; }
-        .status-line-red { color: var(--plan-red); font-weight: 500; }
+        .status-line-red { color: #d92b2b; font-weight: 500; }
 
         /* AUSWAHL SCREEN */
         #auswahlScreen { background-color: #ffffff; min-height: 100vh; font-family: var(--ios-font); }
@@ -149,50 +116,47 @@
         .settings-item:last-child { border-bottom: none; }
         .settings-header-title { font-size: 12px; color: #666; margin-bottom: 6px; font-weight: 700; text-transform: uppercase; padding-left: 5px; }
 
-        /* STUNDENPLAN SCREEN - BILD 2 KOPIE (BLOCKGRÖSSE + SCHRIFT + BREITE) */
-        #planScreen { background-color: var(--plan-bg); min-height: 100vh; padding-bottom: 40px; font-family: var(--plan-font); }
+        /* STUNDENPLAN SCREEN */
+        #planScreen { background-color: #9cb6d4; min-height: 100vh; padding-bottom: 40px; font-family: var(--bits-sans); letter-spacing: -0.025em; }
         .plan-wrapper { padding: 8px 6px; overflow-x: auto; }
-        .schedule-table { width: auto; border-collapse: separate; border-spacing: 3px; table-layout: fixed; font-family: var(--plan-font); }
-
-        .hour-col-td { width: 42px; min-width: 42px; max-width: 42px; padding: 0; vertical-align: top; }
-        .hour-col { background-color: var(--peach-block); width: 42px; min-width: 42px; max-width: 42px; height: 64px; min-height: 64px; max-height: 64px; border-radius: 4px; padding: 2px 1px; text-align: center; display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; box-shadow: 0 1px 1px rgba(0,0,0,0.06); font-family: var(--plan-font); }
-        .time-top, .time-bot { font-size: 8.5px; color: #000000; display: block; line-height: 1.05; font-weight: 400; font-family: var(--plan-font); }
-        .hour-num { font-size: 12.5px; font-weight: 700; color: #000000; display: block; line-height: 1.05; font-family: var(--plan-font); }
-
-        .day-header { width: 56px; min-width: 56px; max-width: 56px; height: 64px; min-height: 64px; max-height: 64px; padding: 0; background: transparent; box-shadow: none; vertical-align: middle; position: relative; cursor: pointer; }
-        .day-box { background-color: var(--peach-block); width: 56px; height: 64px; border-radius: 4px; padding: 2px 1px; display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; text-align: center; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,0.06); overflow: visible; font-family: var(--plan-font); }
-        .day-name { font-size: 11.5px; font-weight: 700; color: #000000; display: block; line-height: 1.1; font-family: var(--plan-font); }
-        .day-date { font-size: 11.5px; font-weight: 700; color: #000000; display: block; line-height: 1.1; font-family: var(--plan-font); }
-        .day-export-time { font-size: 7px; color: #000000; display: block; line-height: 1.05; white-space: nowrap; font-weight: 400; font-family: var(--plan-font); }
-
-        .schedule-table td.slot-cell { padding: 0; width: 56px; min-width: 56px; max-width: 56px; vertical-align: top; text-align: center; }
-        .slot-stack { display: flex; flex-direction: column; gap: 3px; width: 56px; margin-bottom: 3px; }
-        .lesson-box { background-color: #ffffff; border-radius: 4px; padding: 3px 2px; width: 56px; height: 64px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.06); overflow: visible; font-family: var(--plan-font); }
+        .schedule-table { width: auto; border-collapse: separate; border-spacing: 3px; table-layout: fixed; font-family: var(--bits-sans); }
+        .hour-col-td { width: 44px; min-width: 44px; max-width: 44px; padding: 0; vertical-align: top; }
+        .hour-col { background-color: #f9d8a7; width: 44px; min-width: 44px; max-width: 44px; height: 60px; min-height: 60px; max-height: 60px; border-radius: 5px; padding: 2px 1px; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-family: var(--bits-sans); }
+        .time-top, .time-bot { font-size: 10px; color: #111111; display: block; line-height: 1.12; font-weight: 400; font-family: var(--bits-sans); letter-spacing: -0.025em; }
+        .hour-num { font-size: 13px; font-weight: 700; color: #000000; display: block; margin: 1.5px 0; line-height: 1.12; font-family: var(--bits-sans); letter-spacing: -0.025em; }
+        .day-header { width: 64px; min-width: 64px; max-width: 64px; height: 60px; min-height: 60px; max-height: 60px; padding: 0; background: transparent; box-shadow: none; vertical-align: middle; position: relative; cursor: pointer; }
+        .day-box { background-color: #f9d8a7; width: 64px; height: 60px; border-radius: 5px; padding: 2px 2px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: var(--bits-sans); }
+        .day-name { font-size: 11px; font-weight: 700; color: #000; display: block; line-height: 1.15; font-family: var(--bits-sans); letter-spacing: -0.025em; }
+        .day-date { font-size: 11px; font-weight: 700; color: #000; display: block; line-height: 1.15; font-family: var(--bits-sans); letter-spacing: -0.025em; }
+        .day-export-time { font-size: 8px; color: #222; display: block; margin-top: 2px; line-height: 1.05; letter-spacing: -0.025em; white-space: nowrap; font-weight: 400; font-family: var(--bits-sans); }
+        .schedule-table td.slot-cell { padding: 0; width: 64px; min-width: 64px; max-width: 64px; vertical-align: top; text-align: center; }
+        .slot-stack { display: flex; flex-direction: column; gap: 3px; width: 64px; margin-bottom: 4px; }
+        .lesson-box { background-color: #ffffff; border-radius: 5px; padding: 2px 2px; width: 64px; height: 60px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: var(--bits-sans); }
         .lesson-box.empty-slot { background-color: transparent; box-shadow: none; }
         .lesson-box.draft-slot { border: 1.5px dashed #e67e22; background-color: #fffaf0; }
 
-        .aufsicht-strip { background-color: #b4b6bc; color: #000000; border-radius: 3px; width: 56px; height: 22px; padding: 0 3px; margin-top: 3px; display: flex; align-items: center; justify-content: flex-start; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.06); overflow: visible; font-family: var(--plan-font); }
-        .aufsicht-strip-text { font-size: 11px; line-height: 1; font-weight: 400; color: #000000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; text-align: left; font-family: var(--plan-font); }
+        .aufsicht-strip { background-color: #b4b6bc; color: #111111; border-radius: 4px; width: 64px; height: 22px; padding: 0 4px; margin-top: 3px; display: flex; align-items: center; justify-content: flex-start; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: var(--bits-sans); }
+        .aufsicht-strip-text { font-size: 11px; line-height: 1; font-weight: 400; color: #111111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; text-align: left; font-family: var(--bits-sans); letter-spacing: -0.025em; }
 
-        .red-text-thin { color: var(--plan-red) !important; font-weight: 400 !important; }
-        .red-text-bold { color: var(--plan-red) !important; font-weight: 700 !important; }
+        .red-text-thin { color: #b80000 !important; font-weight: 400 !important; }
+        .red-text-bold { color: #b80000 !important; font-weight: 700 !important; }
         .black-text-bold { color: #000000 !important; font-weight: 700 !important; }
-        .lesson-line-1 { font-size: 12px; color: #000000; font-weight: 400; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.12; font-family: var(--plan-font); }
-        .lesson-line-2 { font-size: 12.5px; color: #000000; font-weight: 700; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.12; font-family: var(--plan-font); }
-        .lesson-line-3 { font-size: 11.5px; color: #000000; font-weight: 400; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.12; font-family: var(--plan-font); }
+        .lesson-line-1 { font-size: 12.5px; color: #000000; font-weight: 400; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.18; font-family: var(--bits-sans); letter-spacing: -0.025em; }
+        .lesson-line-2 { font-size: 13px; color: #000000; font-weight: 700; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.18; font-family: var(--bits-sans); letter-spacing: -0.025em; }
+        .lesson-line-3 { font-size: 12px; color: #000000; font-weight: 400; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.18; font-family: var(--bits-sans); letter-spacing: -0.025em; }
 
         .info-icon {
             position: absolute;
-            top: -5px;
-            right: -5px;
-            width: 15px;
-            height: 15px;
+            top: -6px;
+            right: -6px;
+            width: 19px;
+            height: 19px;
             border-radius: 50%;
             background: radial-gradient(circle at 50% 85%, #0042bd 0%, #1474ff 62%, #52a6ff 100%);
             border: 1px solid #0b4399;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+            box-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.65);
             color: #ffffff;
-            font-size: 10px;
+            font-size: 12.5px;
             font-family: Georgia, "Times New Roman", Times, serif;
             font-style: normal;
             font-weight: 700;
@@ -208,28 +172,28 @@
             content: "";
             position: absolute;
             top: 0.5px;
-            left: 1.5px;
-            right: 1.5px;
-            height: 5px;
+            left: 2px;
+            right: 2px;
+            height: 7.5px;
             border-radius: 999px;
             background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.14) 100%);
             pointer-events: none;
         }
 
         /* KOMPAKTE LISTENANSICHT */
-        .compact-day-block { margin-bottom: 10px; font-family: var(--plan-font); }
-        .compact-day-header { background-color: var(--peach-block); border-radius: 5px; padding: 5px 8px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 400; color: #000000; margin-bottom: 3px; cursor: pointer; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: var(--plan-font); }
-        .compact-row { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 3px; margin-bottom: 3px; align-items: stretch; }
-        .compact-hour-cell { background-color: #ffffff; border-radius: 4px; padding: 3px 2px; text-align: center; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-family: var(--plan-font); }
-        .compact-hour-num { font-size: 12.5px; font-weight: 400; color: #000000; line-height: 1.1; font-family: var(--plan-font); }
-        .compact-hour-time { font-size: 8.5px; font-weight: 400; color: #333333; line-height: 1.1; font-family: var(--plan-font); }
+        .compact-day-block { margin-bottom: 10px; font-family: var(--bits-sans); letter-spacing: -0.025em; }
+        .compact-day-header { background-color: #f9d8a7; border-radius: 5px; padding: 5px 8px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 400; color: #000000; margin-bottom: 3px; cursor: pointer; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: var(--bits-sans); letter-spacing: -0.025em; }
+        .compact-row { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px; margin-bottom: 3px; align-items: stretch; }
+        .compact-hour-cell { background-color: #ffffff; border-radius: 5px; padding: 3px 2px; text-align: center; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-family: var(--bits-sans); }
+        .compact-hour-num { font-size: 13px; font-weight: 400; color: #000000; line-height: 1.1; font-family: var(--bits-sans); letter-spacing: -0.025em; }
+        .compact-hour-time { font-size: 9px; font-weight: 400; color: #333333; line-height: 1.1; font-family: var(--bits-sans); letter-spacing: -0.025em; }
         .compact-items-col { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-        .compact-lesson-card { background-color: #ffffff; border-radius: 4px; padding: 5px 8px; display: flex; align-items: center; gap: 10px; min-height: 32px; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-size: 12.5px; font-weight: 400; overflow: visible; font-family: var(--plan-font); }
-        .compact-aufsicht-strip { background-color: #b4b6bc; border-radius: 3px; padding: 3px 8px; min-height: 24px; display: flex; align-items: center; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-size: 11px; font-weight: 400; color: #000000; overflow: visible; font-family: var(--plan-font); }
+        .compact-lesson-card { background-color: #ffffff; border-radius: 5px; padding: 4px 8px; display: flex; align-items: center; gap: 10px; min-height: 30px; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-size: 12.5px; font-weight: 400; overflow: visible; font-family: var(--bits-sans); letter-spacing: -0.025em; }
+        .compact-aufsicht-strip { background-color: #b4b6bc; border-radius: 4px; padding: 3px 8px; min-height: 22px; display: flex; align-items: center; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-size: 11.5px; font-weight: 400; color: #111111; overflow: visible; font-family: var(--bits-sans); letter-spacing: -0.025em; }
 
         .block-preview-card { background: #f2f4f8; border: 1px solid #d0d7e2; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
-        .block-preview-box { background: #ffffff; border-radius: 8px; padding: 10px 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); display: flex; flex-direction: column; gap: 4px; font-family: var(--plan-font); }
-        .block-preview-meta { font-size: 12px; font-weight: 400; color: #444444; margin-top: 8px; line-height: 1.4; }
+        .block-preview-box { background: #ffffff; border-radius: 8px; padding: 10px 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); display: flex; flex-direction: column; gap: 4px; font-family: var(--bits-sans); letter-spacing: -0.025em; }
+        .block-preview-meta { font-size: 12.5px; font-weight: 400; color: #444444; margin-top: 8px; line-height: 1.4; }
 
         /* UNVERPLANTE RÄUME SCREEN */
         #freieRaeumeScreen { background-color: #ffffff; min-height: 100vh; font-family: var(--ios-font); padding-bottom: 24px; }
@@ -334,7 +298,10 @@
         <div class="pw-input-wrap">
             <input type="password" id="objektPasswortInput" class="pw-input-field" autocomplete="off">
             <button type="button" class="pw-eye-btn" onclick="toggleObjektPasswortSichtbar()" title="Passwort anzeigen/verbergen">
-                <svg class="selfmade-icon-svg" width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 7C3.2 3.8 5.9 2.2 9 2.2C12.1 2.2 14.8 3.8 16.5 7C14.8 10.2 12.1 11.8 9 11.8C5.9 11.8 3.2 10.2 1.5 7Z"/><circle cx="9" cy="7" r="2.2"/></svg>
+                <svg id="pwEyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4a4a4e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
             </button>
         </div>
     </div>
@@ -348,7 +315,9 @@
             <span>Vplan25</span>
         </span>
         <button type="button" class="home-burger" onclick="zeigeScreen('einstellungenScreen')" title="Menü">
-            <svg class="selfmade-icon-svg" width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="2" y1="2.5" x2="16" y2="2.5"/><line x1="2" y1="7" x2="16" y2="7"/><line x1="2" y1="11.5" x2="16" y2="11.5"/></svg>
+            <svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="#3b73e8" stroke-width="1.8" stroke-linecap="round">
+                <line x1="2" y1="3" x2="20" y2="3"></line><line x1="2" y1="8" x2="20" y2="8"></line><line x1="2" y1="13" x2="20" y2="13"></line>
+            </svg>
         </button>
     </div>
     <div class="home-blue-banner"><div class="home-school-title" id="schulBannerText">Schule 1</div></div>
@@ -376,15 +345,27 @@
         <div class="fav-grid" id="favoritenRaster"></div>
         <div class="schools-row">
             <button type="button" id="schoolBtn1" class="school-btn school-btn-1" onclick="waehleSchule(1)">
-                <svg class="selfmade-icon-svg" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5L10 3L17.5 8.5"/><path d="M5 7.5V16.5H15V7.5"/><rect x="8.5" y="11.5" width="3" height="5"/></svg>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10l9-6 9 6"></path>
+                    <path d="M5 10v10h14V10"></path>
+                    <path d="M10 20v-5h4v5"></path>
+                </svg>
                 <span>Schule 1</span>
             </button>
             <button type="button" id="schoolBtn2" class="school-btn school-btn-2" onclick="waehleSchule(2)">
-                <svg class="selfmade-icon-svg" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5L10 3L17.5 8.5"/><path d="M5 7.5V16.5H15V7.5"/><rect x="8.5" y="11.5" width="3" height="5"/></svg>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10l9-6 9 6"></path>
+                    <path d="M5 10v10h14V10"></path>
+                    <path d="M10 20v-5h4v5"></path>
+                </svg>
                 <span>Schule 2</span>
             </button>
             <button type="button" id="schoolBtn3" class="school-btn school-btn-3" onclick="waehleSchule(3)">
-                <svg class="selfmade-icon-svg" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5L10 3L17.5 8.5"/><path d="M5 7.5V16.5H15V7.5"/><rect x="8.5" y="11.5" width="3" height="5"/></svg>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10l9-6 9 6"></path>
+                    <path d="M5 10v10h14V10"></path>
+                    <path d="M10 20v-5h4v5"></path>
+                </svg>
                 <span>Schule 3</span>
             </button>
         </div>
@@ -442,7 +423,10 @@
     </div>
     <div class="auswahl-search-wrap">
         <div class="auswahl-search-box">
-            <svg class="selfmade-icon-svg" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#9e9ea4" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><line x1="10.4" y1="10.4" x2="14" y2="14"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9e9ea4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="10.5" cy="10.5" r="7"></circle>
+                <line x1="15.8" y1="15.8" x2="21" y2="21"></line>
+            </svg>
             <input type="text" id="suchFeld" class="auswahl-search-input" placeholder="" oninput="filterListe()">
         </div>
     </div>
@@ -462,7 +446,7 @@
                 <span>Zugangsdaten für Schule <span id="einstAktiveSchuleNr">1</span> bearbeiten</span><span>&rsaquo;</span>
             </div>
             <div class="settings-item" onclick="abmeldenAktiveSchule()">
-                <span style="color:var(--plan-red); font-weight:700;">Zugang dieser Schule löschen</span><span>&rsaquo;</span>
+                <span style="color:#ff3b30; font-weight:700;">Zugang dieser Schule löschen</span><span>&rsaquo;</span>
             </div>
         </div>
         <div class="settings-header-title">JSONBin Cloud-Datenbank</div>
@@ -479,27 +463,41 @@
     <div class="ios-top-nav">
         <div style="display:flex; align-items:center; gap:14px;">
             <button type="button" class="ios-link" onclick="zeigeScreen('hauptmenueScreen')">Start</button>
-            <button type="button" class="ios-link" onclick="zeigeAuswahl(aktuellerModus, false)" title="Auswahl suchen" style="color:#2f66e8;">
-                <svg class="selfmade-icon-svg" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><line x1="10.4" y1="10.4" x2="14" y2="14"/></svg>
+            <button type="button" class="ios-link" onclick="zeigeAuswahl(aktuellerModus, false)" title="Auswahl suchen">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2f66e8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="10.5" cy="10.5" r="7"></circle>
+                    <line x1="15.8" y1="15.8" x2="21" y2="21"></line>
+                </svg>
             </button>
             <button type="button" class="ios-link" onclick="wocheWechseln(-1)" style="font-size:22px;">&lsaquo;</button>
         </div>
-        <div class="ios-week-title" id="planWocheTitel">7. Dez. - 11. Dez. 2026 (A)</div>
+        <div class="ios-week-title" id="planWocheTitel">5. Dez. - 11. Dez. 2026 (A)</div>
         <div><button type="button" class="ios-link" onclick="wocheWechseln(1)" style="font-size:22px;">&rsaquo;</button></div>
     </div>
     <div class="blue-sub-bar">
         <div class="sub-bar-left">
             <button type="button" id="barGridIconBtn" class="sub-icon-btn" onclick="deaktiviereListenAnsicht()" title="Blockansicht">
-                <svg class="selfmade-icon-svg" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="1.5" y="1.5" width="3.5" height="3.5" rx="0.6"/><rect x="6.25" y="1.5" width="3.5" height="3.5" rx="0.6"/><rect x="11" y="1.5" width="3.5" height="3.5" rx="0.6"/><rect x="1.5" y="6.25" width="3.5" height="3.5" rx="0.6"/><rect x="6.25" y="6.25" width="3.5" height="3.5" rx="0.6"/><rect x="11" y="6.25" width="3.5" height="3.5" rx="0.6"/><rect x="1.5" y="11" width="3.5" height="3.5" rx="0.6"/><rect x="6.25" y="11" width="3.5" height="3.5" rx="0.6"/><rect x="11" y="11" width="3.5" height="3.5" rx="0.6"/></svg>
+                <svg width="18" height="14" viewBox="0 0 18 14" fill="#3a5f9e">
+                    <rect x="0" y="0" width="4.5" height="3.2"></rect><rect x="6.5" y="0" width="4.5" height="3.2"></rect><rect x="13" y="0" width="4.5" height="3.2"></rect>
+                    <rect x="0" y="5.4" width="4.5" height="3.2"></rect><rect x="6.5" y="5.4" width="4.5" height="3.2"></rect><rect x="13" y="5.4" width="4.5" height="3.2"></rect>
+                    <rect x="0" y="10.8" width="4.5" height="3.2"></rect><rect x="6.5" y="10.8" width="4.5" height="3.2"></rect><rect x="13" y="10.8" width="4.5" height="3.2"></rect>
+                </svg>
             </button>
             <button type="button" id="barListIconBtn" class="sub-icon-btn" onclick="toggleKompaktListenAnsicht()" title="Listenansicht umschalten">
-                <svg class="selfmade-icon-svg" width="17" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="1.5" y="2.2" width="2.2" height="2.2" rx="0.4"/><rect x="4.8" y="2.2" width="9.7" height="2.2" rx="0.4"/><rect x="1.5" y="6.9" width="2.2" height="2.2" rx="0.4"/><rect x="4.8" y="6.9" width="9.7" height="2.2" rx="0.4"/><rect x="1.5" y="11.6" width="2.2" height="2.2" rx="0.4"/><rect x="4.8" y="11.6" width="9.7" height="2.2" rx="0.4"/></svg>
+                <svg width="18" height="14" viewBox="0 0 18 14" fill="#3a5f9e">
+                    <rect x="0" y="0" width="4.5" height="3.2"></rect><rect x="6.5" y="0" width="11" height="3.2"></rect>
+                    <rect x="0" y="5.4" width="4.5" height="3.2"></rect><rect x="6.5" y="5.4" width="11" height="3.2"></rect>
+                    <rect x="0" y="10.8" width="4.5" height="3.2"></rect><rect x="6.5" y="10.8" width="11" height="3.2"></rect>
+                </svg>
             </button>
-            <span id="planObjektTitel">06/2</span>
-            <span id="planActionIconsSlot" style="display:inline-flex; align-items:center; gap:9px;"></span>
+            <span id="planObjektTitel">06/1</span>
+            <span id="planActionIconsSlot" style="display:inline-flex; align-items:center; gap:8px;"></span>
         </div>
         <button type="button" class="refresh-btn-icon" onclick="ladeDatenAusCloud(true)" title="Aktualisieren">
-            <svg class="selfmade-icon-svg" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.8A6 6 0 1 0 15 11"/><polyline points="15 3.8 15 7.2 11.6 7.2"/></svg>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2f66e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+                <polyline points="21 3 21 9 15 9"></polyline>
+            </svg>
         </button>
     </div>
     <div class="plan-wrapper" id="planContentWrapper">
@@ -634,7 +632,7 @@
                 <input type="text" id="editInfo" class="modal-input" placeholder="Leer lassen = kein Popup-Text">
             </div>
             <button type="button" class="modal-btn" style="background:#34c759; margin-top:12px;" onclick="speichereEntwurfBlock()">Entwurf speichern</button>
-            <button type="button" class="modal-btn" style="background:var(--plan-red);" onclick="loescheEntwurfBlock()">Entwurf löschen</button>
+            <button type="button" class="modal-btn" style="background:#ff3b30;" onclick="loescheEntwurfBlock()">Entwurf löschen</button>
         </div>
         <div id="adminTagArea" style="display:none;">
             <label style="font-size:12px; font-weight:700; color:#666;">Tages-Info:</label>
@@ -969,7 +967,7 @@
             var safeKey = k.replace(/'/g, "\\'");
             return '<div style="display:flex; justify-content:space-between; align-items:center; padding:4px 0; border-top:1px solid #e5e5ea; gap:6px;">' +
                 '<span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + k + '</span>' +
-                '<button type="button" class="stamm-btn-sm" style="background:var(--plan-red);" onclick="loescheEinzelnenEntwurfKey(\'' + safeKey + '\')">Entwurf löschen</button>' +
+                '<button type="button" class="stamm-btn-sm" style="background:#ff3b30;" onclick="loescheEinzelnenEntwurfKey(\'' + safeKey + '\')">Entwurf löschen</button>' +
                 '</div>';
         }).join('');
     }
@@ -1040,7 +1038,7 @@
             var btnDel = document.createElement('button');
             btnDel.type = 'button';
             btnDel.className = 'stamm-btn-sm';
-            btnDel.style.background = 'var(--plan-red)';
+            btnDel.style.background = '#ff3b30';
             btnDel.textContent = 'Löschen';
             btnDel.addEventListener('click', function() { loescheEintrag('lehrer', kr); });
 
@@ -1078,7 +1076,7 @@
             var btnDel = document.createElement('button');
             btnDel.type = 'button';
             btnDel.className = 'stamm-btn-sm';
-            btnDel.style.background = 'var(--plan-red)';
+            btnDel.style.background = '#ff3b30';
             btnDel.textContent = 'Löschen';
             btnDel.addEventListener('click', function() { loescheEintrag('klassen', kl); });
 
@@ -1114,7 +1112,7 @@
             var btnDel = document.createElement('button');
             btnDel.type = 'button';
             btnDel.className = 'stamm-btn-sm';
-            btnDel.style.background = 'var(--plan-red)';
+            btnDel.style.background = '#ff3b30';
             btnDel.textContent = 'Löschen';
             btnDel.addEventListener('click', function() { loescheEintrag('raeume', rm); });
 
@@ -1302,7 +1300,7 @@
         var k = pendingObjektCallback.modus + ":" + pendingObjektCallback.name + ":" + richtig;
         if (freigeschalteteObjekte.indexOf(k) === -1) {
             freigeschalteteObjekte.push(k);
-            localStorage.setItem('vpmobil24_unlocked_objs', JSON.stringify(freigeschalteteObjekte));
+            localStorage.setItem('vplan25_unlocked_objs', JSON.stringify(freigeschalteteObjekte));
         }
         var cb = pendingObjektCallback.fn;
         pendingObjektCallback = null;
@@ -1403,7 +1401,7 @@
         var searchTile = document.createElement('div');
         searchTile.className = 'fav-tile search-tile';
         searchTile.innerHTML =
-            '<span class="fav-search-icon"><svg class="selfmade-icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg></span>' +
+            '<span class="fav-search-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"></circle><line x1="15.8" y1="15.8" x2="21" y2="21"></line></svg></span>' +
             '<span class="fav-label">Plan anzeigen</span>';
         searchTile.addEventListener('click', function() {
             zeigeAuswahl(istSchueler ? 'klassen' : aktuellerModus, false);
@@ -1521,17 +1519,17 @@
         if (!slot) return;
         if (aktuellerModus === 'klassen') {
             slot.innerHTML =
-                '<button type="button" class="apple-person-btn" onclick="oeffneUnterrichtAuswahl()" title="Unterricht filtern">' +
-                '<svg class="selfmade-icon-svg" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="6.2" r="2.7"/><path d="M3.8 14.8C4.4 12.1 6.4 10.6 9 10.6C11.6 10.6 13.6 12.1 14.2 14.8"/></svg>' +
-                '</button>' +
-                '<button type="button" class="apple-plus-btn" onclick="oeffneUnterrichtAuswahl()" title="Unterricht hinzufügen">' +
-                '<svg class="selfmade-icon-svg" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="8" y1="3.2" x2="8" y2="12.8"/><line x1="3.2" y1="8" x2="12.8" y2="8"/></svg>' +
-                '</button>';
+                '<button type="button" class="user-filter-icon" onclick="oeffneUnterrichtAuswahl()" title="Unterricht filtern">' +
+                '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3a5f9e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' +
+                '<circle cx="12" cy="8" r="4"></circle><path d="M5 20c1.5-3.5 12.5-3.5 14 0"></path></svg></button>' +
+                '<button type="button" class="status-dot" onclick="oeffneUnterrichtAuswahl()" title="Unterricht hinzufügen">' +
+                '<svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="#34c759" stroke-width="2.2" stroke-linecap="round">' +
+                '<line x1="7" y1="2.5" x2="7" y2="11.5"></line><line x1="2.5" y1="7" x2="11.5" y2="7"></line></svg></button>';
         } else {
             slot.innerHTML =
                 '<button type="button" class="free-rooms-loupe-btn" onclick="oeffneFreieRaeume()" title="Unverplante Räume">' +
-                '<svg class="selfmade-icon-svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><line x1="10.4" y1="10.4" x2="14" y2="14"/></svg>' +
-                '</button>';
+                '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3b73e8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">' +
+                '<circle cx="10.5" cy="10.5" r="7"></circle><line x1="15.8" y1="15.8" x2="21" y2="21"></line></svg></button>';
         }
     }
 
@@ -1944,7 +1942,7 @@
         if (liste.length === 0) { container.innerHTML = '<div style="grid-column: 1/-1; text-align:center; color:#666; padding:30px;">Noch keine Fächer hinterlegt.</div>'; return; }
         container.innerHTML = liste.map(function(item, idx) {
             var checked = tempUnterrichtSelection[idx], kr = getItemKuerzel(item), zebra = (Math.floor(idx / 2) % 2 === 1) ? ' zebra-alt' : '';
-            var tools = istAdmin ? '<span class="u-admin-icon" onclick="event.stopPropagation(); oeffneUnterrichtEdit(' + idx + ')">Edit</span><span class="u-admin-icon" style="color:var(--plan-red);" onclick="event.stopPropagation(); adminLoescheUnterricht(' + idx + ')">&times;</span>' : '';
+            var tools = istAdmin ? '<span class="u-admin-icon" onclick="event.stopPropagation(); oeffneUnterrichtEdit(' + idx + ')">Edit</span><span class="u-admin-icon" style="color:#ff3b30;" onclick="event.stopPropagation(); adminLoescheUnterricht(' + idx + ')">&times;</span>' : '';
             return '<div class="u-card' + zebra + '" onclick="toggleUnterrichtItem(' + idx + ')"><div class="u-card-left"><span class="u-check-badge ' + (checked ? '' : 'unchecked') + '">' + (checked ? '&#10003;' : '') + '</span><span class="u-card-label">' + item.fach + ' (' + kr + ')</span></div><div class="u-card-actions">' + tools + '</div></div>';
         }).join('');
     }
