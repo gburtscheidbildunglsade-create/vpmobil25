@@ -11,24 +11,24 @@
     <title>Vplan25</title>
     <style>
         :root {
-            --ios-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Roboto, "Helvetica Neue", Arial, sans-serif;
-            --bits-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --ios-font: "Arial", sans-serif;
+            --bits-sans: "Arial", sans-serif;
         }
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        body { font-family: var(--ios-font); background-color: #ffffff; margin: 0; padding: 0; color: #000000; -webkit-font-smoothing: antialiased; }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: "Arial", sans-serif; }
+        body { font-family: "Arial", sans-serif; background-color: #ffffff; margin: 0; padding: 0; color: #000000; -webkit-font-smoothing: antialiased; }
         .screen { display: none; }
         .screen.active { display: block; }
         .ios-top-nav { background-color: #ffffff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #d8d8dc; font-size: 16px; }
-        .ios-link { color: #007aff; text-decoration: none; cursor: pointer; font-weight: 400; display: inline-flex; align-items: center; gap: 6px; background: none; border: none; padding: 0; font-family: var(--ios-font); font-size: 16px; }
+        .ios-link { color: #007aff; text-decoration: none; cursor: pointer; font-weight: 400; display: inline-flex; align-items: center; gap: 6px; background: none; border: none; padding: 0; font-family: "Arial", sans-serif; font-size: 16px; }
         .ios-chevron-back { font-size: 28px; line-height: 1; font-weight: 300; color: #007aff; }
         .ios-week-title { font-weight: 600; font-size: 15px; color: #000000; text-align: center; }
         .blue-sub-bar { background-color: #6e9be8; padding: 7px 14px; display: flex; justify-content: space-between; align-items: center; color: #000000; font-weight: 700; font-size: 15px; border-bottom: 1px solid #5982cb; }
         .sub-bar-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-        .sub-icon-btn { background: none; border: none; padding: 0; margin: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: #2f4f85; font-family: var(--ios-font); }
+        .sub-icon-btn { background: none; border: none; padding: 0; margin: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: #2f4f85; font-family: "Arial", sans-serif; }
         .sub-icon-btn.active-mode-btn { background-color: rgba(255, 255, 255, 0.45); border-radius: 5px; padding: 2px 5px; box-shadow: 0 0 0 1px rgba(255,255,255,0.65); }
-        .user-filter-icon { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #486ca8; background-color: rgba(255, 255, 255, 0.25); display: inline-flex; align-items: center; justify-content: center; color: #3f639e; cursor: pointer; padding: 0; font-family: var(--ios-font); }
-        .free-rooms-loupe-btn { background: none; border: none; padding: 2px 4px; margin: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-family: var(--ios-font); }
-        .status-dot { width: 22px; height: 22px; background-color: transparent; border: 1.8px solid #34c759; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; color: #34c759; font-family: var(--ios-font); }
+        .user-filter-icon { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #486ca8; background-color: rgba(255, 255, 255, 0.25); display: inline-flex; align-items: center; justify-content: center; color: #3f639e; cursor: pointer; padding: 0; font-family: "Arial", sans-serif; }
+        .free-rooms-loupe-btn { background: none; border: none; padding: 2px 4px; margin: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-family: "Arial", sans-serif; }
+        .status-dot { width: 22px; height: 22px; background-color: transparent; border: 1.8px solid #34c759; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; color: #34c759; font-family: "Arial", sans-serif; }
         .refresh-btn-icon { cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: #2f66e8; background: none; border: none; padding: 0; }
 
         /* STARTSEITE */
@@ -41,10 +41,10 @@
         .home-school-title { font-size: 16px; font-weight: 700; color: #ffffff; }
         .home-content { padding: 14px 12px 10px 12px; }
         .admin-upload-box { background-color: #f8f9fb; border: 1px solid #d1d5db; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
-        .upload-btn { background-color: #34c759; color: #ffffff; border: none; padding: 10px 14px; border-radius: 6px; font-size: 14px; font-weight: 700; width: 100%; cursor: pointer; font-family: var(--ios-font); }
+        .upload-btn { background-color: #34c759; color: #ffffff; border: none; padding: 10px 14px; border-radius: 6px; font-size: 14px; font-weight: 700; width: 100%; cursor: pointer; font-family: "Arial", sans-serif; }
         .draft-badge { font-size: 12px; color: #d35400; font-weight: 700; margin-top: 6px; display: block; text-align: center; }
         .stp-panel-box { background-color: #f4f7fc; border: 1px solid #c7d7f5; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; }
-        .stp-btn { border: none; border-radius: 6px; padding: 9px 10px; font-size: 13px; font-weight: 700; cursor: pointer; color: #ffffff; width: 100%; background-color: #3b73e8; font-family: var(--ios-font); }
+        .stp-btn { border: none; border-radius: 6px; padding: 9px 10px; font-size: 13px; font-weight: 700; cursor: pointer; color: #ffffff; width: 100%; background-color: #3b73e8; font-family: "Arial", sans-serif; }
         .fav-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
         .fav-tile { background-color: #d4d5d8; color: #ffffff; border-radius: 5px; height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; cursor: pointer; text-align: center; padding: 8px; user-select: none; }
         .fav-tile.filled { background-color: #5b87e5; }
@@ -54,7 +54,7 @@
         .fav-label { font-size: 13.5px; font-weight: 400; color: #ffffff; line-height: 1.2; }
         .fav-search-icon { margin-bottom: 6px; display: inline-flex; align-items: center; justify-content: center; }
         .schools-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
-        .school-btn { border: none; border-radius: 5px; height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #ffffff; font-size: 14px; font-weight: 500; cursor: pointer; padding: 6px; font-family: var(--ios-font); }
+        .school-btn { border: none; border-radius: 5px; height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #ffffff; font-size: 14px; font-weight: 500; cursor: pointer; padding: 6px; font-family: "Arial", sans-serif; }
         .school-btn-1 { background-color: #3b73e8; }
         .school-btn-2 { background-color: #78828c; }
         .school-btn-3 { background-color: #d65b5b; }
@@ -63,9 +63,9 @@
         .status-line-red { color: #d92b2b; font-weight: 500; }
 
         /* AUSWAHL SCREEN */
-        #auswahlScreen { background-color: #ffffff; min-height: 100vh; font-family: var(--ios-font); }
+        #auswahlScreen { background-color: #ffffff; min-height: 100vh; font-family: "Arial", sans-serif; }
         .auswahl-top-header { background-color: #ffffff; height: 46px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; position: relative; }
-        .auswahl-back-btn { background: none; border: none; color: #007aff; font-size: 30px; font-weight: 300; line-height: 1; padding: 4px 8px 4px 2px; cursor: pointer; z-index: 2; font-family: var(--ios-font); }
+        .auswahl-back-btn { background: none; border: none; color: #007aff; font-size: 30px; font-weight: 300; line-height: 1; padding: 4px 8px 4px 2px; cursor: pointer; z-index: 2; font-family: "Arial", sans-serif; }
         .auswahl-title { position: absolute; left: 0; right: 0; text-align: center; font-size: 17px; font-weight: 600; color: #000000; pointer-events: none; letter-spacing: -0.2px; }
         .segmented-tabs-bar { background-color: #e6e6e9; padding: 2px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid #d2d2d6; border-bottom: 1px solid #d2d2d6; }
         .seg-tab { background-color: #e6e6e9; color: #000000; text-align: center; padding: 7px 6px; font-size: 14px; font-weight: 400; cursor: pointer; border-radius: 3px; position: relative; user-select: none; letter-spacing: -0.1px; }
@@ -75,25 +75,25 @@
         .seg-tab.disabled { color: #9a9aa0; cursor: not-allowed; }
         .auswahl-search-wrap { background-color: #ffffff; padding: 6px 10px; border-bottom: 1px solid #dcdce0; }
         .auswahl-search-box { display: flex; align-items: center; gap: 8px; background-color: #ffffff; border: 1px solid #e5e5ea; border-radius: 6px; padding: 5px 8px; }
-        .auswahl-search-input { width: 100%; border: none; outline: none; font-size: 15px; font-weight: 400; color: #000000; background: transparent; font-family: var(--ios-font); }
+        .auswahl-search-input { width: 100%; border: none; outline: none; font-size: 15px; font-weight: 400; color: #000000; background: transparent; font-family: "Arial", sans-serif; }
         .auswahl-list-item { background-color: #ffffff; padding: 12px 16px; border-bottom: 0.5px solid #dcdce0; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: 17px; font-weight: 400; color: #000000; line-height: 1.25; letter-spacing: -0.2px; }
         .auswahl-list-item:active { background-color: #f2f2f7; }
         .auswahl-chevron { color: #c7c7cc; font-size: 20px; font-weight: 300; line-height: 1; }
 
         /* PASSWORT-ABFRAGE SCREEN */
-        #objektPasswortScreen { background-color: #9ec5f8; min-height: 100vh; font-family: var(--ios-font); }
+        #objektPasswortScreen { background-color: #9ec5f8; min-height: 100vh; font-family: "Arial", sans-serif; }
         .pw-top-bar { background-color: #ffffff; height: 46px; padding: 0 18px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #c8c8cc; }
-        .pw-action-btn { background: none; border: none; color: #007aff; font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; cursor: pointer; padding: 6px 4px; font-family: var(--ios-font); }
+        .pw-action-btn { background: none; border: none; color: #007aff; font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; cursor: pointer; padding: 6px 4px; font-family: "Arial", sans-serif; }
         .pw-sub-header { background-color: #ffffff; padding: 8px 16px 10px 16px; text-align: center; font-size: 16px; font-weight: 700; color: #000000; border-bottom: 1px solid #c8c8cc; }
         .pw-blue-area { padding: 14px 12px; }
         .pw-field-label { font-size: 15px; font-weight: 400; color: #000000; margin-bottom: 8px; }
         .pw-input-wrap { position: relative; display: flex; align-items: center; background-color: #ffffff; border: 1px solid #8eaed8; }
-        .pw-input-field { width: 100%; border: none; outline: none; background: transparent; padding: 7px 38px 7px 8px; font-size: 16px; font-weight: 400; color: #000000; font-family: var(--ios-font); }
+        .pw-input-field { width: 100%; border: none; outline: none; background: transparent; padding: 7px 38px 7px 8px; font-size: 16px; font-weight: 400; color: #000000; font-family: "Arial", sans-serif; }
         .pw-eye-btn { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: none; border: none; padding: 4px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: #4a4a4e; }
 
         #zugangsdatenScreen, #einstellungenScreen, #stammdatenScreen { background-color: #f2f2f7; min-height: 100vh; padding-bottom: 24px; }
         .zugang-top-nav { background-color: #ffffff; padding: 11px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #d8d8dc; }
-        .zugang-action-link { color: #007aff; font-size: 14px; font-weight: 600; cursor: pointer; text-transform: uppercase; background: none; border: none; padding: 0; font-family: var(--ios-font); }
+        .zugang-action-link { color: #007aff; font-size: 14px; font-weight: 600; cursor: pointer; text-transform: uppercase; background: none; border: none; padding: 0; font-family: "Arial", sans-serif; }
         .zugang-title { font-size: 16px; font-weight: 700; color: #000000; }
         .zugang-body { padding: 16px 14px; }
         .zugang-section-label { font-size: 12.5px; color: #6e6e73; text-transform: uppercase; margin-bottom: 6px; padding-left: 4px; font-weight: 500; }
@@ -102,14 +102,14 @@
         .zugang-row:last-child { border-bottom: none; }
         .zugang-row-label { width: 125px; flex-shrink: 0; font-size: 14.5px; color: #000000; line-height: 1.2; }
         .zugang-row-sub { display: block; font-size: 12.5px; color: #6e6e73; margin-top: 2px; }
-        .zugang-input { flex: 1; border: none; outline: none; font-size: 15px; color: #000000; background: transparent; font-family: var(--ios-font); }
+        .zugang-input { flex: 1; border: none; outline: none; font-size: 15px; color: #000000; background: transparent; font-family: "Arial", sans-serif; }
         .zugang-hint { text-align: center; font-size: 12px; color: #6e6e73; margin-top: 12px; }
         .stamm-box { background: #ffffff; margin: 12px; border-radius: 10px; padding: 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
         .stamm-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 4px; border-bottom: 1px solid #ececef; gap: 8px; font-size: 13.5px; flex-wrap: wrap; }
         .stamm-row:last-child { border-bottom: none; }
         .stamm-actions { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-        .stamm-input { border: 1px solid #cbd5e1; border-radius: 6px; padding: 7px 8px; font-size: 13px; background: #ffffff; color: #000000; width: 100%; font-family: var(--ios-font); }
-        .stamm-btn-sm { border: none; border-radius: 5px; padding: 5px 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; color: #ffffff; white-space: nowrap; font-family: var(--ios-font); }
+        .stamm-input { border: 1px solid #cbd5e1; border-radius: 6px; padding: 7px 8px; font-size: 13px; background: #ffffff; color: #000000; width: 100%; font-family: "Arial", sans-serif; }
+        .stamm-btn-sm { border: none; border-radius: 5px; padding: 5px 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; color: #ffffff; white-space: nowrap; font-family: "Arial", sans-serif; }
         .settings-container { padding: 15px; }
         .settings-group { background: white; border-radius: 10px; margin-bottom: 15px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
         .settings-item { padding: 14px 15px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; font-size: 15px; cursor: pointer; }
@@ -117,33 +117,33 @@
         .settings-header-title { font-size: 12px; color: #666; margin-bottom: 6px; font-weight: 700; text-transform: uppercase; padding-left: 5px; }
 
         /* STUNDENPLAN SCREEN */
-        #planScreen { background-color: #9cb6d4; min-height: 100vh; padding-bottom: 40px; font-family: var(--bits-sans); letter-spacing: -0.025em; }
+        #planScreen { background-color: #9cb6d4; min-height: 100vh; padding-bottom: 40px; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
         .plan-wrapper { padding: 8px 6px; overflow-x: auto; }
-        .schedule-table { width: auto; border-collapse: separate; border-spacing: 3px; table-layout: fixed; font-family: var(--bits-sans); }
+        .schedule-table { width: auto; border-collapse: separate; border-spacing: 3px; table-layout: fixed; font-family: "Arial", sans-serif; }
         .hour-col-td { width: 44px; min-width: 44px; max-width: 44px; padding: 0; vertical-align: top; }
-        .hour-col { background-color: #f9d8a7; width: 44px; min-width: 44px; max-width: 44px; height: 60px; min-height: 60px; max-height: 60px; border-radius: 5px; padding: 2px 1px; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-family: var(--bits-sans); }
-        .time-top, .time-bot { font-size: 10px; color: #111111; display: block; line-height: 1.12; font-weight: 400; font-family: var(--bits-sans); letter-spacing: -0.025em; }
-        .hour-num { font-size: 13px; font-weight: 700; color: #000000; display: block; margin: 1.5px 0; line-height: 1.12; font-family: var(--bits-sans); letter-spacing: -0.025em; }
+        .hour-col { background-color: #f9d8a7; width: 44px; min-width: 44px; max-width: 44px; height: 60px; min-height: 60px; max-height: 60px; border-radius: 5px; padding: 2px 1px; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-family: "Arial", sans-serif; }
+        .time-top, .time-bot { font-size: 10px; color: #111111; display: block; line-height: 1.12; font-weight: 400; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
+        .hour-num { font-size: 13px; font-weight: 700; color: #000000; display: block; margin: 1.5px 0; line-height: 1.12; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
         .day-header { width: 64px; min-width: 64px; max-width: 64px; height: 60px; min-height: 60px; max-height: 60px; padding: 0; background: transparent; box-shadow: none; vertical-align: middle; position: relative; cursor: pointer; }
-        .day-box { background-color: #f9d8a7; width: 64px; height: 60px; border-radius: 5px; padding: 2px 2px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: var(--bits-sans); }
-        .day-name { font-size: 11px; font-weight: 700; color: #000; display: block; line-height: 1.15; font-family: var(--bits-sans); letter-spacing: -0.025em; }
-        .day-date { font-size: 11px; font-weight: 700; color: #000; display: block; line-height: 1.15; font-family: var(--bits-sans); letter-spacing: -0.025em; }
-        .day-export-time { font-size: 8px; color: #222; display: block; margin-top: 2px; line-height: 1.05; letter-spacing: -0.025em; white-space: nowrap; font-weight: 400; font-family: var(--bits-sans); }
+        .day-box { background-color: #f9d8a7; width: 64px; height: 60px; border-radius: 5px; padding: 2px 2px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: "Arial", sans-serif; }
+        .day-name { font-size: 11px; font-weight: 700; color: #000; display: block; line-height: 1.15; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
+        .day-date { font-size: 11px; font-weight: 700; color: #000; display: block; line-height: 1.15; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
+        .day-export-time { font-size: 8px; color: #222; display: block; margin-top: 2px; line-height: 1.05; letter-spacing: -0.025em; white-space: nowrap; font-weight: 400; font-family: "Arial", sans-serif; }
         .schedule-table td.slot-cell { padding: 0; width: 64px; min-width: 64px; max-width: 64px; vertical-align: top; text-align: center; }
         .slot-stack { display: flex; flex-direction: column; gap: 3px; width: 64px; margin-bottom: 4px; }
-        .lesson-box { background-color: #ffffff; border-radius: 5px; padding: 2px 2px; width: 64px; height: 60px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: var(--bits-sans); }
+        .lesson-box { background-color: #ffffff; border-radius: 5px; padding: 2px 2px; width: 64px; height: 60px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: "Arial", sans-serif; }
         .lesson-box.empty-slot { background-color: transparent; box-shadow: none; }
         .lesson-box.draft-slot { border: 1.5px dashed #e67e22; background-color: #fffaf0; }
 
-        .aufsicht-strip { background-color: #b4b6bc; color: #111111; border-radius: 4px; width: 64px; height: 22px; padding: 0 4px; margin-top: 3px; display: flex; align-items: center; justify-content: flex-start; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: var(--bits-sans); }
-        .aufsicht-strip-text { font-size: 11px; line-height: 1; font-weight: 400; color: #111111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; text-align: left; font-family: var(--bits-sans); letter-spacing: -0.025em; }
+        .aufsicht-strip { background-color: #b4b6bc; color: #111111; border-radius: 4px; width: 64px; height: 22px; padding: 0 4px; margin-top: 3px; display: flex; align-items: center; justify-content: flex-start; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: "Arial", sans-serif; }
+        .aufsicht-strip-text { font-size: 11px; line-height: 1; font-weight: 400; color: #111111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; text-align: left; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
 
         .red-text-thin { color: #b80000 !important; font-weight: 400 !important; }
         .red-text-bold { color: #b80000 !important; font-weight: 700 !important; }
         .black-text-bold { color: #000000 !important; font-weight: 700 !important; }
-        .lesson-line-1 { font-size: 12.5px; color: #000000; font-weight: 400; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.18; font-family: var(--bits-sans); letter-spacing: -0.025em; }
-        .lesson-line-2 { font-size: 13px; color: #000000; font-weight: 700; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.18; font-family: var(--bits-sans); letter-spacing: -0.025em; }
-        .lesson-line-3 { font-size: 12px; color: #000000; font-weight: 400; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.18; font-family: var(--bits-sans); letter-spacing: -0.025em; }
+        .lesson-line-1 { font-size: 12.5px; color: #000000; font-weight: 400; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.18; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
+        .lesson-line-2 { font-size: 13px; color: #000000; font-weight: 700; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.18; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
+        .lesson-line-3 { font-size: 12px; color: #000000; font-weight: 400; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.18; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
 
         .info-icon {
             position: absolute;
@@ -157,7 +157,7 @@
             box-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.65);
             color: #ffffff;
             font-size: 12.5px;
-            font-family: Georgia, "Times New Roman", Times, serif;
+            font-family: "Arial", sans-serif;
             font-style: normal;
             font-weight: 700;
             line-height: 1;
@@ -181,31 +181,31 @@
         }
 
         /* KOMPAKTE LISTENANSICHT */
-        .compact-day-block { margin-bottom: 10px; font-family: var(--bits-sans); letter-spacing: -0.025em; }
-        .compact-day-header { background-color: #f9d8a7; border-radius: 5px; padding: 5px 8px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 400; color: #000000; margin-bottom: 3px; cursor: pointer; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: var(--bits-sans); letter-spacing: -0.025em; }
+        .compact-day-block { margin-bottom: 10px; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
+        .compact-day-header { background-color: #f9d8a7; border-radius: 5px; padding: 5px 8px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 400; color: #000000; margin-bottom: 3px; cursor: pointer; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
         .compact-row { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px; margin-bottom: 3px; align-items: stretch; }
-        .compact-hour-cell { background-color: #ffffff; border-radius: 5px; padding: 3px 2px; text-align: center; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-family: var(--bits-sans); }
-        .compact-hour-num { font-size: 13px; font-weight: 400; color: #000000; line-height: 1.1; font-family: var(--bits-sans); letter-spacing: -0.025em; }
-        .compact-hour-time { font-size: 9px; font-weight: 400; color: #333333; line-height: 1.1; font-family: var(--bits-sans); letter-spacing: -0.025em; }
+        .compact-hour-cell { background-color: #ffffff; border-radius: 5px; padding: 3px 2px; text-align: center; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-family: "Arial", sans-serif; }
+        .compact-hour-num { font-size: 13px; font-weight: 400; color: #000000; line-height: 1.1; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
+        .compact-hour-time { font-size: 9px; font-weight: 400; color: #333333; line-height: 1.1; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
         .compact-items-col { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-        .compact-lesson-card { background-color: #ffffff; border-radius: 5px; padding: 4px 8px; display: flex; align-items: center; gap: 10px; min-height: 30px; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-size: 12.5px; font-weight: 400; overflow: visible; font-family: var(--bits-sans); letter-spacing: -0.025em; }
-        .compact-aufsicht-strip { background-color: #b4b6bc; border-radius: 4px; padding: 3px 8px; min-height: 22px; display: flex; align-items: center; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-size: 11.5px; font-weight: 400; color: #111111; overflow: visible; font-family: var(--bits-sans); letter-spacing: -0.025em; }
+        .compact-lesson-card { background-color: #ffffff; border-radius: 5px; padding: 4px 8px; display: flex; align-items: center; gap: 10px; min-height: 30px; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-size: 12.5px; font-weight: 400; overflow: visible; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
+        .compact-aufsicht-strip { background-color: #b4b6bc; border-radius: 4px; padding: 3px 8px; min-height: 22px; display: flex; align-items: center; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-size: 11.5px; font-weight: 400; color: #111111; overflow: visible; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
 
         .block-preview-card { background: #f2f4f8; border: 1px solid #d0d7e2; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
-        .block-preview-box { background: #ffffff; border-radius: 8px; padding: 10px 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); display: flex; flex-direction: column; gap: 4px; font-family: var(--bits-sans); letter-spacing: -0.025em; }
+        .block-preview-box { background: #ffffff; border-radius: 8px; padding: 10px 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); display: flex; flex-direction: column; gap: 4px; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
         .block-preview-meta { font-size: 12.5px; font-weight: 400; color: #444444; margin-top: 8px; line-height: 1.4; }
 
         /* UNVERPLANTE RÄUME SCREEN */
-        #freieRaeumeScreen { background-color: #ffffff; min-height: 100vh; font-family: var(--ios-font); padding-bottom: 24px; }
+        #freieRaeumeScreen { background-color: #ffffff; min-height: 100vh; font-family: "Arial", sans-serif; padding-bottom: 24px; }
         .fr-top-bar { height: 46px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; position: relative; border-bottom: 1px solid #e5e5ea; }
-        .fr-back-btn { background: none; border: none; color: #007aff; font-size: 30px; font-weight: 300; line-height: 1; padding: 4px 8px 4px 2px; cursor: pointer; font-family: var(--ios-font); z-index: 2; }
+        .fr-back-btn { background: none; border: none; color: #007aff; font-size: 30px; font-weight: 300; line-height: 1; padding: 4px 8px 4px 2px; cursor: pointer; font-family: "Arial", sans-serif; z-index: 2; }
         .fr-title { position: absolute; left: 0; right: 0; text-align: center; font-size: 17px; font-weight: 600; color: #000000; pointer-events: none; }
         .fr-controls-card { background-color: #ffffff; border-bottom: 1px solid #e5e5ea; }
         .fr-control-row { display: flex; align-items: center; justify-content: space-between; padding: 11px 16px; border-bottom: 0.5px solid #e5e5ea; font-size: 15px; }
         .fr-control-row:last-child { border-bottom: none; }
-        .fr-day-select { border: none; background: transparent; font-size: 15px; color: #000000; font-family: var(--ios-font); outline: none; text-align: right; cursor: pointer; }
+        .fr-day-select { border: none; background: transparent; font-size: 15px; color: #000000; font-family: "Arial", sans-serif; outline: none; text-align: right; cursor: pointer; }
         .fr-hour-stepper { display: inline-flex; align-items: center; gap: 14px; font-size: 15px; color: #000000; }
-        .fr-step-btn { background: none; border: none; color: #3b73e8; font-size: 20px; line-height: 1; padding: 0 4px; cursor: pointer; font-family: var(--ios-font); }
+        .fr-step-btn { background: none; border: none; color: #3b73e8; font-size: 20px; line-height: 1; padding: 0 4px; cursor: pointer; font-family: "Arial", sans-serif; }
         .fr-toggle { position: relative; display: inline-block; width: 46px; height: 26px; }
         .fr-toggle input { opacity: 0; width: 0; height: 0; }
         .fr-slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #e5e5ea; transition: 0.2s; border-radius: 26px; }
@@ -218,7 +218,7 @@
         .fr-room-cell:active { background-color: #f2f2f7; }
         .fr-room-cell.occupied-room { color: #8e8e93; }
 
-        #unterrichtScreen { background-color: #ffffff; min-height: 100vh; display: none; flex-direction: column; justify-content: space-between; font-family: var(--ios-font); width: 100%; overflow-x: hidden; }
+        #unterrichtScreen { background-color: #ffffff; min-height: 100vh; display: none; flex-direction: column; justify-content: space-between; font-family: "Arial", sans-serif; width: 100%; overflow-x: hidden; }
         #unterrichtScreen.active { display: flex; }
         .u-top-bar { background-color: #ffffff; padding: 12px 14px 8px 14px; display: flex; justify-content: space-between; align-items: center; }
         .u-btn-text { color: #0066e6; font-size: 13px; font-weight: 600; cursor: pointer; text-transform: uppercase; letter-spacing: 0.2px; }
@@ -226,7 +226,7 @@
         .u-title { font-size: 14.5px; font-weight: 700; color: #000000; }
         .u-body { padding: 6px 8px 16px 8px; flex: 1; width: 100%; background-color: #ffffff; }
         .u-admin-add-row { display: flex; gap: 6px; margin: 8px 0 12px 0; align-items: stretch; }
-        .u-input { flex: 1; min-width: 0; background: #ffffff; border: 1px solid #c7c7cc; border-radius: 6px; padding: 8px 8px; font-size: 13.5px; outline: none; font-family: var(--ios-font); }
+        .u-input { flex: 1; min-width: 0; background: #ffffff; border: 1px solid #c7c7cc; border-radius: 6px; padding: 8px 8px; font-size: 13.5px; outline: none; font-family: "Arial", sans-serif; }
         .u-add-btn { background-color: #2ecc71; color: white; border: none; border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; min-width: 42px; }
         .u-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; row-gap: 0; width: 100%; }
         .u-card { background-color: #ffffff; padding: 7px 6px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; min-height: 34px; min-width: 0; }
@@ -243,12 +243,12 @@
         .modal-content { background:white; padding:18px; border-radius:12px; width:100%; max-width:390px; text-align:left; box-shadow: 0 8px 25px rgba(0,0,0,0.3); max-height: 90vh; overflow-y: auto; }
         .modal-content.apple-alert { background-color: rgba(242, 243, 247, 0.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 13px; padding: 0; width: 310px; max-width: 88vw; text-align: center; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25); overflow: hidden; }
         .apple-alert-body { padding: 24px 18px 22px 18px; font-size: 16px; font-weight: 400; color: #000000; line-height: 1.35; white-space: pre-wrap; word-break: break-word; }
-        .apple-alert-ok { display: block; width: 100%; background: transparent; border: none; border-top: 0.75px solid rgba(60, 60, 67, 0.28); color: #007aff; font-size: 17px; font-weight: 600; padding: 12px 16px; cursor: pointer; font-family: var(--ios-font); }
+        .apple-alert-ok { display: block; width: 100%; background: transparent; border: none; border-top: 0.75px solid rgba(60, 60, 67, 0.28); color: #007aff; font-size: 17px; font-weight: 600; padding: 12px 16px; cursor: pointer; font-family: "Arial", sans-serif; }
         .apple-alert-ok:active { background-color: rgba(0, 0, 0, 0.06); }
         .modal-title { font-weight: 700; font-size: 16px; margin: 0 0 8px 0; color: #000; }
         .modal-info-text { font-size: 14px; color: #333; background: #f2f2f7; padding: 10px; border-radius: 6px; margin-bottom: 10px; white-space: pre-wrap; }
-        .modal-btn { background:#0066e6; color:white; border:none; padding:10px 14px; margin-top:8px; border-radius:8px; cursor:pointer; font-weight:700; width: 100%; text-align: center; font-size: 15px; font-family: var(--ios-font); }
-        .modal-input { width: 100%; border: 1px solid #ccc; border-radius: 6px; padding: 8px; font-size: 14px; margin-top: 3px; font-family: var(--ios-font); }
+        .modal-btn { background:#0066e6; color:white; border:none; padding:10px 14px; margin-top:8px; border-radius:8px; cursor:pointer; font-weight:700; width: 100%; text-align: center; font-size: 15px; font-family: "Arial", sans-serif; }
+        .modal-input { width: 100%; border: 1px solid #ccc; border-radius: 6px; padding: 8px; font-size: 14px; margin-top: 3px; font-family: "Arial", sans-serif; }
         .sub-section-title { font-size: 12px; font-weight: 700; color: #666; margin-top: 10px; margin-bottom: 2px; text-transform: uppercase; }
     </style>
 </head>
@@ -757,7 +757,7 @@
     ];
 
     function logoSvgZuDataUrl() {
-        var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="512" height="512"><rect width="200" height="200" fill="#ffffff"/><text x="22" y="122" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="88" fill="#5aa2e6">L</text><text x="72" y="122" font-family="Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="88" fill="#1838e8">M</text><line x1="22" y1="184" x2="188" y2="18" stroke="#c8cdd4" stroke-width="5" stroke-linecap="round"/><text x="56" y="168" font-family="Helvetica Neue, Arial, sans-serif" font-style="italic" font-weight="700" font-size="34" fill="#0d0d0d">25</text><text x="92" y="168" font-family="Helvetica Neue, Arial, sans-serif" font-style="italic" font-weight="700" font-size="68" fill="#0d0d0d">Vp</text></svg>';
+        var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="512" height="512"><rect width="200" height="200" fill="#ffffff"/><text x="22" y="122" font-family="Arial, sans-serif" font-weight="800" font-size="88" fill="#5aa2e6">L</text><text x="72" y="122" font-family="Arial, sans-serif" font-weight="800" font-size="88" fill="#1838e8">M</text><line x1="22" y1="184" x2="188" y2="18" stroke="#c8cdd4" stroke-width="5" stroke-linecap="round"/><text x="56" y="168" font-family="Arial, sans-serif" font-style="italic" font-weight="700" font-size="34" fill="#0d0d0d">25</text><text x="92" y="168" font-family="Arial, sans-serif" font-style="italic" font-weight="700" font-size="68" fill="#0d0d0d">Vp</text></svg>';
         return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     }
 
