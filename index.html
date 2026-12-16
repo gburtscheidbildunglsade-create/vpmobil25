@@ -116,7 +116,7 @@
         .settings-item:last-child { border-bottom: none; }
         .settings-header-title { font-size: 12px; color: #666; margin-bottom: 6px; font-weight: 700; text-transform: uppercase; padding-left: 5px; }
 
-        /* STUNDENPLAN SCREEN (BILD 2 OPTIK + GROESSSERE SCHRIFT) */
+        /* STUNDENPLAN SCREEN (NUR BLOCKBREITE/-GROESSE & SCHRIFTGROESSE IM BLOCK ANGEPASST) */
         #planScreen { background-color: #9cb6d4; min-height: 100vh; padding-bottom: 40px; font-family: "Arial", sans-serif; letter-spacing: -0.02em; }
         .plan-wrapper { padding: 8px 8px; overflow-x: auto; }
         .schedule-table { width: auto; border-collapse: separate; border-spacing: 3px 3px; table-layout: fixed; font-family: "Arial", sans-serif; }
@@ -124,26 +124,26 @@
         .hour-col { background-color: #f9d8a7; width: 42px; min-width: 42px; max-width: 42px; height: 64px; min-height: 64px; max-height: 64px; border-radius: 3px; padding: 2px 1px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; align-items: center; box-shadow: none; font-family: "Arial", sans-serif; }
         .time-top, .time-bot { font-size: 10px; color: #111111; display: block; line-height: 1.05; font-weight: 400; font-family: "Arial", sans-serif; letter-spacing: -0.02em; }
         .hour-num { font-size: 14px; font-weight: 700; color: #000000; display: block; margin: 0; line-height: 1.05; font-family: "Arial", sans-serif; letter-spacing: -0.02em; }
-        .day-header { width: 58px; min-width: 58px; max-width: 58px; height: 64px; min-height: 64px; max-height: 64px; padding: 0; background: transparent; box-shadow: none; vertical-align: middle; position: relative; cursor: pointer; }
-        .day-box { background-color: #f9d8a7; width: 58px; height: 64px; border-radius: 3px; padding: 3px 2px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; box-shadow: none; overflow: visible; font-family: "Arial", sans-serif; }
+        .day-header { width: 64px; min-width: 64px; max-width: 64px; height: 64px; min-height: 64px; max-height: 64px; padding: 0; background: transparent; box-shadow: none; vertical-align: middle; position: relative; cursor: pointer; }
+        .day-box { background-color: #f9d8a7; width: 64px; height: 64px; border-radius: 3px; padding: 3px 2px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; box-shadow: none; overflow: visible; font-family: "Arial", sans-serif; }
         .day-name { font-size: 11px; font-weight: 700; color: #000; display: block; line-height: 1.12; font-family: "Arial", sans-serif; letter-spacing: -0.02em; }
         .day-date { font-size: 11px; font-weight: 700; color: #000; display: block; line-height: 1.12; font-family: "Arial", sans-serif; letter-spacing: -0.02em; }
         .day-export-time { font-size: 7.5px; color: #222; display: block; margin-top: 2px; line-height: 1.05; letter-spacing: -0.02em; white-space: nowrap; font-weight: 400; font-family: "Arial", sans-serif; }
-        .schedule-table td.slot-cell { padding: 0; width: 58px; min-width: 58px; max-width: 58px; vertical-align: top; text-align: center; }
-        .slot-stack { display: flex; flex-direction: column; gap: 3px; width: 58px; margin-bottom: 3px; }
-        .lesson-box { background-color: #ffffff; border-radius: 3px; padding: 3px 2px; width: 58px; height: 64px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px; position: relative; cursor: pointer; box-shadow: none; overflow: visible; font-family: "Arial", sans-serif; }
+        .schedule-table td.slot-cell { padding: 0; width: 64px; min-width: 64px; max-width: 64px; vertical-align: top; text-align: center; }
+        .slot-stack { display: flex; flex-direction: column; gap: 3px; width: 64px; margin-bottom: 3px; }
+        .lesson-box { background-color: #ffffff; border-radius: 3px; padding: 3px 2px; width: 64px; height: 64px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px; position: relative; cursor: pointer; box-shadow: none; overflow: visible; font-family: "Arial", sans-serif; }
         .lesson-box.empty-slot { background-color: transparent; box-shadow: none; }
         .lesson-box.draft-slot { border: 1.5px dashed #e67e22; background-color: #fffaf0; }
 
-        .aufsicht-strip { background-color: #b4b6bc; color: #111111; border-radius: 3px; width: 58px; height: 22px; padding: 0 4px; margin-top: 3px; display: flex; align-items: center; justify-content: flex-start; position: relative; cursor: pointer; box-shadow: none; overflow: visible; font-family: "Arial", sans-serif; }
+        .aufsicht-strip { background-color: #b4b6bc; color: #111111; border-radius: 3px; width: 64px; height: 22px; padding: 0 4px; margin-top: 3px; display: flex; align-items: center; justify-content: flex-start; position: relative; cursor: pointer; box-shadow: none; overflow: visible; font-family: "Arial", sans-serif; }
         .aufsicht-strip-text { font-size: 12px; line-height: 1; font-weight: 400; color: #111111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; text-align: left; font-family: "Arial", sans-serif; letter-spacing: -0.02em; }
 
         .red-text-thin { color: #b80000 !important; font-weight: 400 !important; }
         .red-text-bold { color: #b80000 !important; font-weight: 700 !important; }
         .black-text-bold { color: #000000 !important; font-weight: 700 !important; }
-        .lesson-line-1 { font-size: 14.5px; color: #000000; font-weight: 400; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.15; font-family: "Arial", sans-serif; letter-spacing: -0.02em; }
-        .lesson-line-2 { font-size: 15px; color: #000000; font-weight: 700; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.15; font-family: "Arial", sans-serif; letter-spacing: -0.02em; }
-        .lesson-line-3 { font-size: 14px; color: #000000; font-weight: 400; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.15; font-family: "Arial", sans-serif; letter-spacing: -0.02em; }
+        .lesson-line-1 { font-size: 14px; color: #000000; font-weight: 400; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.15; font-family: "Arial", sans-serif; letter-spacing: -0.02em; }
+        .lesson-line-2 { font-size: 14.5px; color: #000000; font-weight: 700; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.15; font-family: "Arial", sans-serif; letter-spacing: -0.02em; }
+        .lesson-line-3 { font-size: 13.5px; color: #000000; font-weight: 400; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.15; font-family: "Arial", sans-serif; letter-spacing: -0.02em; }
 
         .info-icon {
             position: absolute;
