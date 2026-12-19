@@ -15,32 +15,28 @@
             --bits-sans: "Arial", sans-serif;
             --block-bg: #fdf7ea;
             --exact-red: #d92323;
+            --plan-bg: #9cb6d4;
+            --plan-subbar: #6e9be8;
+            --plan-subbar-border: #5982cb;
+            --plan-tile: #f9d8a7;
             --school-accent: #4b7ec4;
             --school-tile: #4b7ec4;
             --school-empty: #d4d5d8;
-            --school-subbar: #6e9be8;
-            --school-subbar-border: #5982cb;
         }
         body.school-theme-1 {
             --school-accent: #4b7ec4;
             --school-tile: #4b7ec4;
             --school-empty: #d4d5d8;
-            --school-subbar: #6e9be8;
-            --school-subbar-border: #5982cb;
         }
         body.school-theme-2 {
             --school-accent: #78828c;
             --school-tile: #78828c;
             --school-empty: #d4d5d8;
-            --school-subbar: #8c96a0;
-            --school-subbar-border: #6f7882;
         }
         body.school-theme-3 {
             --school-accent: #cc5c5c;
             --school-tile: #cc5c5c;
             --school-empty: #d4d5d8;
-            --school-subbar: #d87474;
-            --school-subbar-border: #b85b5b;
         }
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: "Arial", sans-serif; }
         body { font-family: "Arial", sans-serif; background-color: #ffffff; margin: 0; padding: 0; color: #000000; -webkit-font-smoothing: antialiased; }
@@ -50,7 +46,7 @@
         .ios-link { color: #007aff; text-decoration: none; cursor: pointer; font-weight: 400; display: inline-flex; align-items: center; gap: 6px; background: none; border: none; padding: 0; font-family: "Arial", sans-serif; font-size: 16px; }
         .ios-chevron-back { font-size: 28px; line-height: 1; font-weight: 300; color: #007aff; }
         .ios-week-title { font-weight: 600; font-size: 15px; color: #000000; text-align: center; }
-        .blue-sub-bar { background-color: var(--school-subbar); padding: 7px 14px; display: flex; justify-content: space-between; align-items: center; color: #000000; font-weight: 700; font-size: 15px; border-bottom: 1px solid var(--school-subbar-border); gap: 8px; }
+        .blue-sub-bar { background-color: var(--plan-subbar); padding: 7px 14px; display: flex; justify-content: space-between; align-items: center; color: #000000; font-weight: 700; font-size: 15px; border-bottom: 1px solid var(--plan-subbar-border); gap: 8px; }
         .sub-bar-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
         .sub-bar-right { display: inline-flex; align-items: center; gap: 8px; }
         .sub-icon-btn { background: none; border: none; padding: 0; margin: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: #2f4f85; font-family: "Arial", sans-serif; }
@@ -147,16 +143,16 @@
         .settings-item:last-child { border-bottom: none; }
         .settings-header-title { font-size: 12px; color: #666; margin-bottom: 6px; font-weight: 700; text-transform: uppercase; padding-left: 5px; }
 
-        /* STUNDENPLAN SCREEN */
-        #planScreen { background-color: #9cb6d4; min-height: 100vh; padding-bottom: 40px; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
+        /* STUNDENPLAN SCREEN (IMMER IDENTISCH FUER ALLE SCHULEN) */
+        #planScreen { background-color: var(--plan-bg); min-height: 100vh; padding-bottom: 40px; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
         .plan-wrapper { padding: 8px 6px; overflow: auto; -webkit-overflow-scrolling: touch; max-height: calc(100vh - 96px); }
         .schedule-table { width: auto; border-collapse: separate; border-spacing: 3px; table-layout: fixed; font-family: "Arial", sans-serif; }
         .hour-col-td { width: 44px; min-width: 44px; max-width: 44px; padding: 0; vertical-align: top; }
-        .hour-col { background-color: #f9d8a7; width: 44px; min-width: 44px; max-width: 44px; height: 60px; min-height: 60px; max-height: 60px; border-radius: 5px; padding: 2px 1px; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-family: "Arial", sans-serif; }
+        .hour-col { background-color: var(--plan-tile); width: 44px; min-width: 44px; max-width: 44px; height: 60px; min-height: 60px; max-height: 60px; border-radius: 5px; padding: 2px 1px; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-family: "Arial", sans-serif; }
         .time-top, .time-bot { font-size: 10px; color: #111111; display: block; line-height: 1.12; font-weight: 400; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
         .hour-num { font-size: 13px; font-weight: 700; color: #000000; display: block; margin: 1.5px 0; line-height: 1.12; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
         .day-header { width: 64px; min-width: 64px; max-width: 64px; height: 60px; min-height: 60px; max-height: 60px; padding: 0; background: transparent; box-shadow: none; vertical-align: middle; position: relative; cursor: pointer; }
-        .day-box { background-color: #f9d8a7; width: 64px; height: 60px; border-radius: 5px; padding: 2px 2px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: "Arial", sans-serif; }
+        .day-box { background-color: var(--plan-tile); width: 64px; height: 60px; border-radius: 5px; padding: 2px 2px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: "Arial", sans-serif; }
         .day-name { font-size: 11px; font-weight: 700; color: #000; display: block; line-height: 1.15; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
         .day-date { font-size: 11px; font-weight: 700; color: #000; display: block; line-height: 1.15; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
         .day-export-time { font-size: 8px; color: #222; display: block; margin-top: 2px; line-height: 1.05; letter-spacing: -0.025em; white-space: nowrap; font-weight: 400; font-family: "Arial", sans-serif; }
@@ -213,7 +209,7 @@
 
         /* KOMPAKTE LISTENANSICHT */
         .compact-day-block { margin-bottom: 10px; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
-        .compact-day-header { background-color: #f9d8a7; border-radius: 5px; padding: 5px 8px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 400; color: #000000; margin-bottom: 3px; cursor: pointer; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
+        .compact-day-header { background-color: var(--plan-tile); border-radius: 5px; padding: 5px 8px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 400; color: #000000; margin-bottom: 3px; cursor: pointer; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
         .compact-row { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px; margin-bottom: 3px; align-items: stretch; }
         .compact-hour-cell { background-color: var(--block-bg); border-radius: 5px; padding: 3px 2px; text-align: center; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-family: "Arial", sans-serif; }
         .compact-hour-num { font-size: 13px; font-weight: 400; color: #000000; line-height: 1.1; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
@@ -226,7 +222,7 @@
         .block-preview-box { background: var(--block-bg); border-radius: 8px; padding: 10px 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); display: flex; flex-direction: column; gap: 4px; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
         .block-preview-meta { font-size: 12.5px; font-weight: 400; color: #444444; margin-top: 8px; line-height: 1.4; }
 
-        /* UNVERPLANTE RÄUME SCREEN */
+        /* UNVERPLANTE RAEUME SCREEN */
         #freieRaeumeScreen { background-color: #ffffff; min-height: 100vh; font-family: "Arial", sans-serif; padding-bottom: 24px; }
         .fr-top-bar { height: 46px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; position: relative; border-bottom: 1px solid #e5e5ea; }
         .fr-back-btn { background: none; border: none; color: #007aff; font-size: 30px; font-weight: 300; line-height: 1; padding: 4px 8px 4px 2px; cursor: pointer; font-family: "Arial", sans-serif; z-index: 2; }
@@ -236,7 +232,7 @@
         .fr-control-row:last-child { border-bottom: none; }
         .fr-day-select { border: none; background: transparent; font-size: 15px; color: #000000; font-family: "Arial", sans-serif; outline: none; text-align: right; cursor: pointer; }
         .fr-hour-stepper { display: inline-flex; align-items: center; gap: 14px; font-size: 15px; color: #000000; }
-        .fr-step-btn { background: none; border: none; color: var(--school-accent); font-size: 20px; line-height: 1; padding: 0 4px; cursor: pointer; font-family: "Arial", sans-serif; }
+        .fr-step-btn { background: none; border: none; color: #4b7ec4; font-size: 20px; line-height: 1; padding: 0 4px; cursor: pointer; font-family: "Arial", sans-serif; }
         .fr-toggle { position: relative; display: inline-block; width: 46px; height: 26px; }
         .fr-toggle input { opacity: 0; width: 0; height: 0; }
         .fr-slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #e5e5ea; transition: 0.2s; border-radius: 26px; }
@@ -249,7 +245,7 @@
         .fr-room-cell:active { background-color: #f2f2f7; }
         .fr-room-cell.occupied-room { color: #8e8e93; }
 
-        /* FILTERMENÜ (ZWEISPALTIG, IPHONE-ZEILENTAUGLICH) */
+        /* FILTERMENUE */
         #unterrichtScreen { background-color: #ffffff; min-height: 100vh; display: none; flex-direction: column; justify-content: space-between; font-family: "Arial", sans-serif; width: 100%; overflow-x: hidden; }
         #unterrichtScreen.active { display: flex; }
         .u-top-bar { background-color: #ffffff; padding: 12px 14px 8px 14px; display: flex; justify-content: space-between; align-items: center; }
@@ -329,7 +325,7 @@
     </div>
     <div class="pw-sub-header">Passwort eintragen</div>
     <div class="pw-blue-area">
-        <div class="pw-field-label" id="objektPasswortLabel">Passwort für Kut:</div>
+        <div class="pw-field-label" id="objektPasswortLabel">Passwort fuer Kut:</div>
         <div class="pw-input-wrap">
             <input type="password" id="objektPasswortInput" class="pw-input-field" autocomplete="off">
             <button type="button" class="pw-eye-btn" onclick="toggleObjektPasswortSichtbar()" title="Passwort anzeigen/verbergen">
@@ -342,14 +338,14 @@
     </div>
 </div>
 
-<!-- HAUPTMENÜ / STARTSEITE -->
+<!-- HAUPTMENUE / STARTSEITE -->
 <div id="hauptmenueScreen" class="screen">
     <div class="home-top-header">
         <span class="home-app-title">
             <img id="headerLogoImg" class="home-title-logo" alt="Vplan25 Logo">
             <span>VpMobil24</span>
         </span>
-        <button type="button" class="home-burger" onclick="zeigeScreen('einstellungenScreen')" title="Menü">
+        <button type="button" class="home-burger" onclick="zeigeScreen('einstellungenScreen')" title="Menue">
             <svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="#4b7ec4" stroke-width="1.8" stroke-linecap="round">
                 <line x1="2" y1="3" x2="20" y2="3"></line><line x1="2" y1="8" x2="20" y2="8"></line><line x1="2" y1="13" x2="20" y2="13"></line>
             </svg>
@@ -361,10 +357,10 @@
     </div>
     <div class="home-content">
         <div id="adminUploadContainer" class="admin-upload-box" style="display: none;">
-            <button type="button" id="uploadBtn" class="upload-btn" onclick="veroeffentlicheAllePlaene()">Alle Pläne veröffentlichen</button>
-            <span id="entwurfStatusText" class="draft-badge">Alle Pläne sind aktuell veröffentlicht.</span>
+            <button type="button" id="uploadBtn" class="upload-btn" onclick="veroeffentlicheAllePlaene()">Alle Plaene veroeffentlichen</button>
+            <span id="entwurfStatusText" class="draft-badge">Alle Plaene sind aktuell veroeffentlicht.</span>
             <div id="adminEntwurfManager" style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #d1d5db;">
-                <div style="font-size: 13px; font-weight: 700; margin-bottom: 6px;">Entwurf auswählen &amp; verwalten</div>
+                <div style="font-size: 13px; font-weight: 700; margin-bottom: 6px;">Entwurf auswaehlen &amp; verwalten</div>
                 <div style="display: grid; grid-template-columns: 1fr 1.2fr auto; gap: 6px; margin-bottom: 8px;">
                     <select id="entwurfTypSelect" class="stamm-input" onchange="befuelleEntwurfObjektSelect()">
                         <option value="lehrer">Lehrer</option>
@@ -372,13 +368,13 @@
                         <option value="raeume">Raum</option>
                     </select>
                     <select id="entwurfObjektSelect" class="stamm-input"></select>
-                    <button type="button" class="stamm-btn-sm" style="background: #3b73e8;" onclick="oeffneGewaehltenEntwurf()">Öffnen</button>
+                    <button type="button" class="stamm-btn-sm" style="background: #3b73e8;" onclick="oeffneGewaehltenEntwurf()">Oeffnen</button>
                 </div>
                 <div id="gespeicherteEntwuerfeListe" style="font-size: 12px;"></div>
             </div>
         </div>
         <div id="stundenplanPasswortBox" class="stp-panel-box" style="display: none;">
-            <button type="button" class="stp-btn" onclick="oeffnePasswortVerwaltung()">Kürzel, Klassen, Räume &amp; Passwörter</button>
+            <button type="button" class="stp-btn" onclick="oeffnePasswortVerwaltung()">Kuerzel, Klassen, Raeume &amp; Passwoerter</button>
         </div>
         <div class="fav-grid" id="favoritenRaster"></div>
         <div class="schools-row">
@@ -415,20 +411,20 @@
 <div id="stammdatenScreen" class="screen">
     <div class="ios-top-nav">
         <button type="button" class="ios-link" onclick="zeigeScreen('hauptmenueScreen')"><span class="ios-chevron-back">&lsaquo;</span></button>
-        <span style="font-weight:700;">Kürzel, Klassen &amp; Räume</span>
+        <span style="font-weight:700;">Kuerzel, Klassen &amp; Raeume</span>
         <span style="width:28px;"></span>
     </div>
     <div class="stamm-box">
-        <div class="modal-title">Lehrer-Kürzel &amp; Passwörter</div>
+        <div class="modal-title">Lehrer-Kuerzel &amp; Passwoerter</div>
         <div style="display:grid; grid-template-columns: 1fr 1.2fr auto; gap:6px; margin-bottom:8px;">
-            <input type="text" id="neuLehrerPwKuerzel" class="stamm-input" placeholder="Kürzel (z.B. Brt)">
+            <input type="text" id="neuLehrerPwKuerzel" class="stamm-input" placeholder="Kuerzel (z.B. Brt)">
             <input type="text" id="neuLehrerPwWert" class="stamm-input" placeholder="Passwort">
             <button type="button" class="stamm-btn-sm" style="background:#2ecc71;" onclick="speichereLehrerPasswortNeu()">Speichern</button>
         </div>
         <div id="listeLehrerPasswoerter"></div>
     </div>
     <div class="stamm-box">
-        <div class="modal-title">Klassen &amp; Passwörter</div>
+        <div class="modal-title">Klassen &amp; Passwoerter</div>
         <div style="display:grid; grid-template-columns: 1fr 1.2fr auto; gap:6px; margin-bottom:8px;">
             <input type="text" id="neuKlassePwName" class="stamm-input" placeholder="Klasse (z.B. 06/1)">
             <input type="text" id="neuKlassePwWert" class="stamm-input" placeholder="Passwort">
@@ -437,7 +433,7 @@
         <div id="listeKlassePasswoerter"></div>
     </div>
     <div class="stamm-box">
-        <div class="modal-title">Räume &amp; Passwörter</div>
+        <div class="modal-title">Raeume &amp; Passwoerter</div>
         <div style="display:grid; grid-template-columns: 1fr 1.2fr auto; gap:6px; margin-bottom:8px;">
             <input type="text" id="neuRaumPwName" class="stamm-input" placeholder="Raum (z.B. 123)">
             <input type="text" id="neuRaumPwWert" class="stamm-input" placeholder="Passwort">
@@ -450,14 +446,14 @@
 <!-- AUSWAHL SCREEN -->
 <div id="auswahlScreen" class="screen">
     <div class="auswahl-top-header">
-        <button type="button" class="auswahl-back-btn" onclick="schliesseAuswahlScreen()" title="Zurück">&lsaquo;</button>
+        <button type="button" class="auswahl-back-btn" onclick="schliesseAuswahlScreen()" title="Zurueck">&lsaquo;</button>
         <span class="auswahl-title" id="auswahlScreenTitle">Auswahl</span>
         <span style="width: 28px;"></span>
     </div>
     <div class="segmented-tabs-bar" id="auswahlTabsBar">
         <div class="seg-tab" id="tabLehrerHead" onclick="wechselTab('lehrer')">Lehrer</div>
         <div class="seg-tab" id="tabKlassenHead" onclick="wechselTab('klassen')">Klassen</div>
-        <div class="seg-tab" id="tabRaeumeHead" onclick="wechselTab('raeume')">Räume</div>
+        <div class="seg-tab" id="tabRaeumeHead" onclick="wechselTab('raeume')">Raeume</div>
     </div>
     <div class="auswahl-search-wrap">
         <div class="auswahl-search-box">
@@ -481,16 +477,16 @@
         <div class="settings-header-title">Zugang &amp; Schule</div>
         <div class="settings-group">
             <div class="settings-item" onclick="oeffneZugangFuerSchule(aktiveSchuleId)">
-                <span>Zugangsdaten für Schule <span id="einstAktiveSchuleNr">1</span> bearbeiten</span><span>&rsaquo;</span>
+                <span>Zugangsdaten fuer Schule <span id="einstAktiveSchuleNr">1</span> bearbeiten</span><span>&rsaquo;</span>
             </div>
             <div class="settings-item" onclick="abmeldenAktiveSchule()">
-                <span style="color:#ff3b30; font-weight:700;">Zugang dieser Schule löschen</span><span>&rsaquo;</span>
+                <span style="color:#ff3b30; font-weight:700;">Zugang dieser Schule loeschen</span><span>&rsaquo;</span>
             </div>
         </div>
         <div class="settings-header-title">JSONBin Cloud-Datenbank</div>
         <div class="settings-group">
             <div class="settings-item" onclick="migriereLokaleDatenNachCloud()">
-                <span style="color:#007aff; font-weight:600;">Lokale Pläne &amp; Entwürfe in JSONBin hochladen</span><span>&rsaquo;</span>
+                <span style="color:#007aff; font-weight:600;">Lokale Plaene &amp; Entwuerfe in JSONBin hochladen</span><span>&rsaquo;</span>
             </div>
         </div>
     </div>
@@ -509,7 +505,7 @@
             </button>
             <button type="button" class="ios-link" onclick="wocheWechseln(-1)" style="font-size:22px;">&lsaquo;</button>
         </div>
-        <div class="ios-week-title" id="planWocheTitel">5. Dez. - 11. Dez. 2026 (A)</div>
+        <div class="ios-week-title" id="planWocheTitel">14. Dez. - 18. Dez. 2026 (A)</div>
         <div><button type="button" class="ios-link" onclick="wocheWechseln(1)" style="font-size:22px;">&rsaquo;</button></div>
     </div>
     <div class="blue-sub-bar">
@@ -528,7 +524,7 @@
                     <rect x="0" y="10.8" width="4.5" height="3.2"></rect><rect x="6.5" y="10.8" width="11" height="3.2"></rect>
                 </svg>
             </button>
-            <span id="planObjektTitel">06/1</span>
+            <span id="planObjektTitel">02/1</span>
             <span id="planActionIconsSlot" style="display:inline-flex; align-items:center; gap:8px;"></span>
         </div>
         <div class="sub-bar-right">
@@ -558,11 +554,11 @@
     </div>
 </div>
 
-<!-- UNVERPLANTE RÄUME SCREEN -->
+<!-- UNVERPLANTE RAEUME SCREEN -->
 <div id="freieRaeumeScreen" class="screen">
     <div class="fr-top-bar">
-        <button type="button" class="fr-back-btn" onclick="zeigePlan()" title="Zurück">&lsaquo;</button>
-        <span class="fr-title">unverplante Räume</span>
+        <button type="button" class="fr-back-btn" onclick="zeigePlan()" title="Zurueck">&lsaquo;</button>
+        <span class="fr-title">unverplante Raeume</span>
         <span style="width:28px;"></span>
     </div>
     <div class="fr-controls-card">
@@ -585,14 +581,14 @@
             </div>
         </div>
         <div class="fr-control-row">
-            <span>auch belegte Räume anzeigen</span>
+            <span>auch belegte Raeume anzeigen</span>
             <label class="fr-toggle">
                 <input type="checkbox" id="frAuchBelegteCheck" onchange="renderFreieRaeume()">
                 <span class="fr-slider"></span>
             </label>
         </div>
     </div>
-    <div class="fr-sub-heading" id="frKontextTitel">Mo., 30. Nov. 2026 (A) - 1. Stunde</div>
+    <div class="fr-sub-heading" id="frKontextTitel">Mo., 14. Dez. 2026 (A) - 1. Stunde</div>
     <div class="fr-rooms-grid" id="frRaeumeGrid"></div>
 </div>
 
@@ -602,11 +598,11 @@
             <span class="u-btn-text" onclick="schliesseUnterrichtAuswahl(false)">ABBRUCH</span>
             <span class="u-btn-text" onclick="schliesseUnterrichtAuswahl(true)">SPEICHERN</span>
         </div>
-        <div class="u-title-wrap"><span class="u-title" id="unterrichtScreenTitel">Unterricht auswählen</span></div>
+        <div class="u-title-wrap"><span class="u-title" id="unterrichtScreenTitel">Unterricht auswaehlen</span></div>
         <div class="u-body">
             <div id="uAdminAddBar" class="u-admin-add-row" style="display: none;">
                 <input type="text" id="uInputFach" class="u-input" placeholder="Fach (z.B. Bio)">
-                <input type="text" id="uInputKuerzel" class="u-input" placeholder="Kürzel (z.B. Kle)">
+                <input type="text" id="uInputKuerzel" class="u-input" placeholder="Kuerzel (z.B. Kle)">
                 <button type="button" class="u-add-btn" onclick="adminFuegeUnterrichtHinzu()"><span>+</span><span>Neu</span></button>
             </div>
             <div id="uKartenRaster" class="u-grid"></div>
@@ -630,12 +626,12 @@
             </div>
             <div style="display:flex; gap:6px;">
                 <input type="text" id="editFach1" class="modal-input" placeholder="Fach">
-                <input type="text" id="editLehrer1" class="modal-input" placeholder="Kürzel">
+                <input type="text" id="editLehrer1" class="modal-input" placeholder="Kuerzel">
                 <input type="text" id="editRaum1" class="modal-input" placeholder="Raum">
             </div>
             <div style="font-size:11px; margin-top:3px;">
                 <label><input type="checkbox" id="checkRedFach1"> Rot (Fach)</label>
-                <label style="margin-left:8px;"><input type="checkbox" id="checkRedLehrer1"> Rot (Kürzel)</label>
+                <label style="margin-left:8px;"><input type="checkbox" id="checkRedLehrer1"> Rot (Kuerzel)</label>
                 <label style="margin-left:8px;"><input type="checkbox" id="checkRedRaum1"> Rot (Raum)</label>
             </div>
             <div class="sub-section-header">
@@ -644,12 +640,12 @@
             </div>
             <div style="display:flex; gap:6px;">
                 <input type="text" id="editFach2" class="modal-input" placeholder="Fach">
-                <input type="text" id="editLehrer2" class="modal-input" placeholder="Kürzel">
+                <input type="text" id="editLehrer2" class="modal-input" placeholder="Kuerzel">
                 <input type="text" id="editRaum2" class="modal-input" placeholder="Raum">
             </div>
             <div style="font-size:11px; margin-top:3px;">
                 <label><input type="checkbox" id="checkRedFach2"> Rot (Fach)</label>
-                <label style="margin-left:8px;"><input type="checkbox" id="checkRedLehrer2"> Rot (Kürzel)</label>
+                <label style="margin-left:8px;"><input type="checkbox" id="checkRedLehrer2"> Rot (Kuerzel)</label>
                 <label style="margin-left:8px;"><input type="checkbox" id="checkRedRaum2"> Rot (Raum)</label>
             </div>
             <div class="sub-section-header">
@@ -658,12 +654,12 @@
             </div>
             <div style="display:flex; gap:6px;">
                 <input type="text" id="editFach3" class="modal-input" placeholder="Fach">
-                <input type="text" id="editLehrer3" class="modal-input" placeholder="Kürzel">
+                <input type="text" id="editLehrer3" class="modal-input" placeholder="Kuerzel">
                 <input type="text" id="editRaum3" class="modal-input" placeholder="Raum">
             </div>
             <div style="font-size:11px; margin-top:3px;">
                 <label><input type="checkbox" id="checkRedFach3"> Rot (Fach)</label>
-                <label style="margin-left:8px;"><input type="checkbox" id="checkRedLehrer3"> Rot (Kürzel)</label>
+                <label style="margin-left:8px;"><input type="checkbox" id="checkRedLehrer3"> Rot (Kuerzel)</label>
                 <label style="margin-left:8px;"><input type="checkbox" id="checkRedRaum3"> Rot (Raum)</label>
             </div>
             <div class="sub-section-title">Pausenaufsicht (graue Leiste)</div>
@@ -671,17 +667,17 @@
                 <input type="text" id="editAufsichtOrt" class="modal-input" placeholder="Pausenort (z.B. Innenhof)">
                 <input type="text" id="editAufsichtZeit" class="modal-input" placeholder="Pausenzeit (z.B. 2. HP)">
                 <input type="text" id="editAufsichtUhrzeit" class="modal-input" placeholder="Uhrzeit (z.B. 11:10 Uhr)">
-                <input type="text" id="editAufsichtInfo" class="modal-input" placeholder="Info (z.B. für Lbe)">
+                <input type="text" id="editAufsichtInfo" class="modal-input" placeholder="Info (z.B. fuer Lbe)">
             </div>
             <div style="font-size:11px; margin-top:3px;">
                 <label><input type="checkbox" id="checkRedAufsicht"> Rot (Aufsicht)</label>
             </div>
             <div style="margin-top:10px;">
-                <label style="font-size:12px; font-weight:700; color:#666;">Popup Text (frei bearbeitbar / löschbar):</label>
+                <label style="font-size:12px; font-weight:700; color:#666;">Popup Text (frei bearbeitbar / loeschbar):</label>
                 <input type="text" id="editInfo" class="modal-input" placeholder="Leer lassen = kein Popup-Text">
             </div>
             <button type="button" class="modal-btn" style="background:#34c759; margin-top:12px;" onclick="speichereEntwurfBlock()">Entwurf speichern</button>
-            <button type="button" class="modal-btn" style="background:#ff3b30;" onclick="loescheEntwurfBlock()">Entwurf löschen</button>
+            <button type="button" class="modal-btn" style="background:#ff3b30;" onclick="loescheEntwurfBlock()">Entwurf loeschen</button>
         </div>
         <div id="adminTagArea" style="display:none;">
             <label style="font-size:12px; font-weight:700; color:#666;">Tages-Info:</label>
@@ -689,7 +685,7 @@
             <button type="button" class="modal-btn" style="background:#34c759; margin-top:8px;" onclick="speichereTagInfo()">Tages-Info speichern</button>
         </div>
         <div id="adminUnterrichtEditArea" style="display:none;">
-            <label style="font-size:12px; font-weight:700; color:#666;">Kürzel:</label>
+            <label style="font-size:12px; font-weight:700; color:#666;">Kuerzel:</label>
             <input type="text" id="editUKuerzel" class="modal-input">
             <label style="font-size:12px; font-weight:700; color:#666; margin-top:8px; display:block;">Name:</label>
             <input type="text" id="editUName" class="modal-input">
@@ -697,7 +693,7 @@
             <input type="password" id="editUPasswort" class="modal-input">
             <button type="button" class="modal-btn" style="background:#34c759;" onclick="speichereUnterrichtEdit()">Speichern</button>
         </div>
-        <button type="button" class="modal-btn" id="modalCloseBtn" style="background:#8e8e93; margin-top:10px;" onclick="closeModal()">Schließen</button>
+        <button type="button" class="modal-btn" id="modalCloseBtn" style="background:#8e8e93; margin-top:10px;" onclick="closeModal()">Schliessen</button>
     </div>
     <div class="modal-content apple-alert" id="appleAlertContainer" style="display:none;">
         <div class="apple-alert-body" id="appleAlertMessage"></div>
@@ -714,11 +710,11 @@
     ];
 
     var defaultLehrerKuerzel = [
-        "?", "Aam", "Aai", "Bau", "Brn", "Brs", "Brt", "Bor", "Czo", "Cyr", "Dif", "Doe", "Fil", "Föl", "Fra", "Gen", "Ger",
-        "Ghd", "Gig", "Gla", "Gos", "Gro", "Gut", "Hlb", "Hön", "Hzg", "Jae", "Kan", "Kas",
+        "?", "Aam", "Aai", "Bau", "Brn", "Brs", "Brt", "Bor", "Czo", "Cyr", "Dif", "Doe", "Fil", "Foel", "Fra", "Gen", "Ger",
+        "Ghd", "Gig", "Gla", "Gos", "Gro", "Gut", "Hlb", "Hoen", "Hzg", "Jae", "Kan", "Kas",
         "Kem", "Kiw", "Kle", "Kls", "Kut", "Lbe", "Ldm", "Leh", "Lkb", "Lie", "Lin", "Lip", "Lis",
-        "Lüb", "Mai", "Mcl", "Mes", "Mik", "Mco", "Mun", "Nai", "Neu", "Nik", "Ott", "Pab",
-        "Pap", "Pat", "Pre", "Pwl", "Red", "Reg", "Rei", "Rie", "Rml", "Rös", "Sbg", "Shi", "Snd",
+        "Lueb", "Mai", "Mcl", "Mes", "Mik", "Mco", "Mun", "Nai", "Neu", "Nik", "Ott", "Pab",
+        "Pap", "Pat", "Pre", "Pwl", "Red", "Reg", "Rei", "Rie", "Rml", "Roes", "Sbg", "Shi", "Snd",
         "Son", "Sta", "Sub", "Tep", "Wai", "Win", "Wld", "Zan", "Zch"
     ];
 
@@ -908,7 +904,7 @@
         if (rolle === 'admin') return 'Admin';
         if (rolle === 'sekretariat') return 'Sekretariat';
         if (rolle === 'stundenplan') return 'Stundenplan';
-        if (rolle === 'schueler') return 'Schüler';
+        if (rolle === 'schueler') return 'Schueler';
         return 'Lehrer';
     }
 
@@ -941,7 +937,7 @@
         if (banner) banner.innerText = 'Schule ' + aktiveSchuleId;
         if (roleEl) {
             if (zugang && zugang.eingeloggt) roleEl.innerText = formatRollenLabel(zugang.rolle);
-            else roleEl.innerText = (aktiveSchuleId === 3) ? 'Schüler' : 'Lehrer';
+            else roleEl.innerText = (aktiveSchuleId === 3) ? 'Schueler' : 'Lehrer';
         }
         [1, 2, 3].forEach(function(id) {
             var btn = document.getElementById('schoolBtn' + id);
@@ -1080,14 +1076,14 @@
         if (!container) return;
         var keys = Object.keys(draftPlaene || {});
         if (keys.length === 0) {
-            container.innerHTML = '<div style="color:#666;">Aktuell keine offenen Entwürfe gespeichert.</div>';
+            container.innerHTML = '<div style="color:#666;">Aktuell keine offenen Entwuerfe gespeichert.</div>';
             return;
         }
         container.innerHTML = keys.map(function(k) {
             var safeKey = k.replace(/'/g, "\\'");
             return '<div style="display:flex; justify-content:space-between; align-items:center; padding:4px 0; border-top:1px solid #e5e5ea; gap:6px;">' +
                 '<span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + k + '</span>' +
-                '<button type="button" class="stamm-btn-sm" style="background:#ff3b30;" onclick="loescheEinzelnenEntwurfKey(\'' + safeKey + '\')">Entwurf löschen</button>' +
+                '<button type="button" class="stamm-btn-sm" style="background:#ff3b30;" onclick="loescheEinzelnenEntwurfKey(\'' + safeKey + '\')">Entwurf loeschen</button>' +
                 '</div>';
         }).join('');
     }
@@ -1098,7 +1094,7 @@
         if (!istAdmin) { if (box) box.style.display = 'none'; return; }
         box.style.display = 'block';
         var hatEntwurf = Object.keys(draftPlaene).length > 0;
-        statusTxt.innerText = hatEntwurf ? "Unveröffentlichte Änderungen vorhanden – auf Veröffentlichen drücken!" : "Alle Pläne sind aktuell veröffentlicht.";
+        statusTxt.innerText = hatEntwurf ? "Unveroeffentlichte Aenderungen vorhanden - auf Veroeffentlichen druecken!" : "Alle Plaene sind aktuell veroeffentlicht.";
         statusTxt.style.color = hatEntwurf ? "#d35400" : "#27ae60";
         var objSel = document.getElementById('entwurfObjektSelect');
         befuelleEntwurfObjektSelect(objSel ? objSel.value : '');
@@ -1159,7 +1155,7 @@
             btnDel.type = 'button';
             btnDel.className = 'stamm-btn-sm';
             btnDel.style.background = '#ff3b30';
-            btnDel.textContent = 'Löschen';
+            btnDel.textContent = 'Loeschen';
             btnDel.addEventListener('click', function() { loescheEintrag('lehrer', kr); });
 
             actions.appendChild(btnUp);
@@ -1197,7 +1193,7 @@
             btnDel.type = 'button';
             btnDel.className = 'stamm-btn-sm';
             btnDel.style.background = '#ff3b30';
-            btnDel.textContent = 'Löschen';
+            btnDel.textContent = 'Loeschen';
             btnDel.addEventListener('click', function() { loescheEintrag('klassen', kl); });
 
             actions.appendChild(btnEdit);
@@ -1233,7 +1229,7 @@
             btnDel.type = 'button';
             btnDel.className = 'stamm-btn-sm';
             btnDel.style.background = '#ff3b30';
-            btnDel.textContent = 'Löschen';
+            btnDel.textContent = 'Loeschen';
             btnDel.addEventListener('click', function() { loescheEintrag('raeume', rm); });
 
             actions.appendChild(btnEdit);
@@ -1287,13 +1283,13 @@
             ? ((lehrerMeta[alterName] && lehrerMeta[alterName].passwort) || '')
             : (typ === 'klassen' ? (klassenPasswoerter[alterName] || '') : (raumPasswoerter[alterName] || ''));
 
-        var labelText = typ === 'lehrer' ? 'Kürzel' : (typ === 'klassen' ? 'Klasse' : 'Raum');
-        var neuName = prompt("Neuer Name für " + labelText + " '" + alterName + "':", alterName);
+        var labelText = typ === 'lehrer' ? 'Kuerzel' : (typ === 'klassen' ? 'Klasse' : 'Raum');
+        var neuName = prompt("Neuer Name fuer " + labelText + " '" + alterName + "':", alterName);
         if (neuName === null) return;
         neuName = neuName.trim();
         if (!neuName) return;
 
-        var neuPw = prompt("Passwort für '" + neuName + "' (leer = kein Passwort):", altPw);
+        var neuPw = prompt("Passwort fuer '" + neuName + "' (leer = kein Passwort):", altPw);
         if (neuPw === null) return;
         neuPw = neuPw.trim();
 
@@ -1341,8 +1337,8 @@
     }
 
     async function loescheEintrag(typ, name) {
-        var labelText = typ === 'lehrer' ? 'Kürzel' : (typ === 'klassen' ? 'Klasse' : 'Raum');
-        if (!confirm(labelText + " '" + name + "' wirklich löschen?")) return;
+        var labelText = typ === 'lehrer' ? 'Kuerzel' : (typ === 'klassen' ? 'Klasse' : 'Raum');
+        if (!confirm(labelText + " '" + name + "' wirklich loeschen?")) return;
 
         if (typ === 'lehrer') {
             delete lehrerMeta[name];
@@ -1400,7 +1396,7 @@
             passwortRueckkehrScreenId = aktiverScreen.id;
         }
         pendingObjektCallback = { key: lockKey, name: name, modus: modus, fn: onSuccess };
-        document.getElementById('objektPasswortLabel').innerText = "Passwort für " + name + ":";
+        document.getElementById('objektPasswortLabel').innerText = "Passwort fuer " + name + ":";
         var inp = document.getElementById('objektPasswortInput');
         inp.value = "";
         inp.type = "password";
@@ -1420,7 +1416,7 @@
             return;
         }
         if (eingegeben !== richtig) {
-            zeigeAppleInfoPopup("Falsches Passwort für " + pendingObjektCallback.name);
+            zeigeAppleInfoPopup("Falsches Passwort fuer " + pendingObjektCallback.name);
             return;
         }
         var k = pendingObjektCallback.modus + ":" + pendingObjektCallback.name + ":" + richtig;
@@ -1451,7 +1447,7 @@
             (schulnr === "20145862" && pass === "CvZ-8911" && rolle === "sekretariat") ||
             (rolle === "lehrer" && pass === "Y32-8911") ||
             (rolle === "schueler" && pass === "Y34-1312");
-        if (!gueltig) { alert("Falsches Passwort oder ungültige Zugangsdaten!"); return; }
+        if (!gueltig) { alert("Falsches Passwort oder ungueltige Zugangsdaten!"); return; }
         aktiveSchuleId = zielSchuleFuerLogin; localStorage.setItem('vpmobil24_aktive_schule', String(aktiveSchuleId));
         schulZugaenge[String(aktiveSchuleId)] = { eingeloggt: true, schulnr: schulnr, rolle: rolle, passwort: pass };
         localStorage.setItem('vpmobil24_schul_zugaenge', JSON.stringify(schulZugaenge));
@@ -1669,12 +1665,12 @@
                 '<button type="button" class="user-filter-icon" onclick="oeffneUnterrichtAuswahl()" title="Unterricht filtern">' +
                 '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3a5f9e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' +
                 '<circle cx="12" cy="8" r="4"></circle><path d="M5 20c1.5-3.5 12.5-3.5 14 0"></path></svg></button>' +
-                '<button type="button" class="status-dot" onclick="oeffneUnterrichtAuswahl()" title="Unterricht hinzufügen">' +
+                '<button type="button" class="status-dot" onclick="oeffneUnterrichtAuswahl()" title="Unterricht hinzufuegen">' +
                 '<svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="#34c759" stroke-width="2.2" stroke-linecap="round">' +
                 '<line x1="7" y1="2.5" x2="7" y2="11.5"></line><line x1="2.5" y1="7" x2="11.5" y2="7"></line></svg></button>';
         } else {
             slot.innerHTML =
-                '<button type="button" class="free-rooms-loupe-btn" onclick="oeffneFreieRaeume()" title="Unverplante Räume">' +
+                '<button type="button" class="free-rooms-loupe-btn" onclick="oeffneFreieRaeume()" title="Unverplante Raeume">' +
                 '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3b73e8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">' +
                 '<circle cx="10.5" cy="10.5" r="7"></circle><line x1="15.8" y1="15.8" x2="21" y2="21"></line></svg></button>';
         }
@@ -1683,7 +1679,7 @@
     function getWochenTageDaten(offset) {
         var now = new Date(), d = new Date(now.getFullYear(), now.getMonth(), now.getDate()), day = d.getDay();
         var montag = new Date(d.getFullYear(), d.getMonth(), d.getDate() + ((day === 0 ? -6 : 1) - day) + (offset * 7));
-        var monate = ["Jan.", "Feb.", "Mär.", "Apr.", "Mai", "Jun.", "Jul.", "Aug.", "Sep.", "Okt.", "Nov.", "Dez."], namen = ["Mo.", "Di.", "Mi.", "Do.", "Fr."], tage = [];
+        var monate = ["Jan.", "Feb.", "Maer.", "Apr.", "Mai", "Jun.", "Jul.", "Aug.", "Sep.", "Okt.", "Nov.", "Dez."], namen = ["Mo.", "Di.", "Mi.", "Do.", "Fr."], tage = [];
         for (var i = 0; i < 5; i++) {
             var temp = new Date(montag.getFullYear(), montag.getMonth(), montag.getDate() + i);
             tage.push({ kurz: namen[i], datum: temp.getDate() + "." + (temp.getMonth() + 1) + ".", titelDatum: temp.getDate() + ". " + monate[temp.getMonth()], jahr: temp.getFullYear(), wochenTyp: "A", dateObj: temp });
@@ -1902,7 +1898,7 @@
                     rowsHtml + '</div>';
             }
         }
-        document.getElementById('lehrerKompaktContainer').innerHTML = html || '<div style="text-align:center; padding:20px; color:#222; font-weight:400;">Keine Einträge in dieser Woche.</div>';
+        document.getElementById('lehrerKompaktContainer').innerHTML = html || '<div style="text-align:center; padding:20px; color:#222; font-weight:400;">Keine Eintraege in dieser Woche.</div>';
     }
 
     function klickeKompaktBlock(cellKey, blockSlot) {
@@ -1934,9 +1930,9 @@
             var l = (d['lehrer' + blockSlot] || '').trim();
             var r = (d['raum' + blockSlot] || '').trim();
             cardHtml = '<div class="block-preview-box">' +
-                '<div class="lesson-line-1 ' + (d['redF' + blockSlot] ? 'red-text-thin' : '') + '">' + (f || '—') + '</div>' +
-                '<div class="lesson-line-2 ' + (d['redL' + blockSlot] ? 'red-text-bold' : 'black-text-bold') + '">' + (l || '—') + '</div>' +
-                '<div class="lesson-line-3 ' + (d['redR' + blockSlot] ? 'red-text-thin' : '') + '">' + (r || '—') + '</div>' +
+                '<div class="lesson-line-1 ' + (d['redF' + blockSlot] ? 'red-text-thin' : '') + '">' + (f || '-') + '</div>' +
+                '<div class="lesson-line-2 ' + (d['redL' + blockSlot] ? 'red-text-bold' : 'black-text-bold') + '">' + (l || '-') + '</div>' +
+                '<div class="lesson-line-3 ' + (d['redR' + blockSlot] ? 'red-text-thin' : '') + '">' + (r || '-') + '</div>' +
                 '</div>';
         } else {
             cardHtml = '<div class="block-preview-box"><div class="lesson-line-1">Kein Eintrag</div></div>';
@@ -2060,7 +2056,7 @@
 
         var grid = document.getElementById('frRaeumeGrid');
         if (!liste.length) {
-            grid.innerHTML = '<div style="grid-column: 1 / -1; color:#666; font-size:14px; padding:10px 0;">Keine freien Räume in dieser Stunde.</div>';
+            grid.innerHTML = '<div style="grid-column: 1 / -1; color:#666; font-size:14px; padding:10px 0;">Keine freien Raeume in dieser Stunde.</div>';
             return;
         }
         grid.innerHTML = '';
@@ -2078,7 +2074,7 @@
 
     function oeffneUnterrichtAuswahl() {
         if (!aktuellesObjekt) return;
-        document.getElementById('unterrichtScreenTitel').innerText = "Unterricht auswählen (" + (datenKlassen.indexOf(aktuellesObjekt) !== -1 ? "Klasse " + aktuellesObjekt : aktuellesObjekt) + ")";
+        document.getElementById('unterrichtScreenTitel').innerText = "Unterricht auswaehlen (" + (datenKlassen.indexOf(aktuellesObjekt) !== -1 ? "Klasse " + aktuellesObjekt : aktuellesObjekt) + ")";
         document.getElementById('uAdminAddBar').style.display = istAdmin ? 'flex' : 'none';
         var liste = klassenUnterricht[aktuellesObjekt] || [], deaktivierte = userUnterrichtFilter[aktuellesObjekt] || [];
         tempUnterrichtSelection = liste.map(function(item) { return deaktivierte.indexOf(item.fach + "|" + getItemKuerzel(item)) === -1; });
@@ -2087,7 +2083,7 @@
 
     function renderUnterrichtKarten() {
         var container = document.getElementById('uKartenRaster'), liste = klassenUnterricht[aktuellesObjekt] || [];
-        if (liste.length === 0) { container.innerHTML = '<div style="grid-column: 1/-1; text-align:center; color:#666; padding:30px;">Noch keine Fächer hinterlegt.</div>'; return; }
+        if (liste.length === 0) { container.innerHTML = '<div style="grid-column: 1/-1; text-align:center; color:#666; padding:30px;">Noch keine Faecher hinterlegt.</div>'; return; }
         container.innerHTML = liste.map(function(item, idx) {
             var checked = tempUnterrichtSelection[idx], kr = getItemKuerzel(item), zebra = (Math.floor(idx / 2) % 2 === 1) ? ' zebra-alt' : '';
             var tools = istAdmin ? '<span class="u-admin-icon" onclick="event.stopPropagation(); oeffneUnterrichtEdit(' + idx + ')">Edit</span><span class="u-admin-icon" style="color:#ff3b30;" onclick="event.stopPropagation(); adminLoescheUnterricht(' + idx + ')">&times;</span>' : '';
@@ -2126,7 +2122,7 @@
         aktuellerUEditIndex = idx;
         var kr = getItemKuerzel(klassenUnterricht[aktuellesObjekt][idx]), m = lehrerMeta[kr] || { name: kr, passwort: "" };
         zeigeStandardModal();
-        document.getElementById('modalTitle').innerText = "Kürzel bearbeiten";
+        document.getElementById('modalTitle').innerText = "Kuerzel bearbeiten";
         document.getElementById('adminUnterrichtEditArea').style.display = 'block';
         document.getElementById('editUKuerzel').value = kr; document.getElementById('editUName').value = m.name || kr; document.getElementById('editUPasswort').value = m.passwort || '';
     }
@@ -2198,7 +2194,7 @@
         }
         zeigeStandardModal();
         var stundeNum = parseInt(String(cellKey).split('_')[0], 10);
-        var zusatzHinweis = stundeNum === 8 ? " · 8. Std. (Vertretung/Rot möglich)" : "";
+        var zusatzHinweis = stundeNum === 8 ? " · 8. Std. (Vertretung/Rot moeglich)" : "";
         document.getElementById('modalTitle').innerText = "Entwurf bearbeiten (" + aktuellesObjekt + ")" + zusatzHinweis;
 
         var previewInfo = hatAufsichtPopupDetails(d, planKey, cellKey)
@@ -2344,7 +2340,7 @@
         aktualisiereStartStatusZeilen();
         aktualisiereAdminStatusAnzeige();
         if (document.getElementById('planScreen').classList.contains('active') && aktuellesObjekt) zeigePlan();
-        alert("Alle Pläne erfolgreich in JSONBin veröffentlicht (" + zeitstempel + ")");
+        alert("Alle Plaene erfolgreich in JSONBin veroeffentlicht (" + zeitstempel + ")");
     }
 
     function closeModal() {
@@ -2355,8 +2351,8 @@
     }
 
     var JSONBIN_CONFIG = {
-        binId: "6b197cae75de94618d4ea922",
-        masterKey: "$2a$10$Q6Z/jZ.VURzgue.T4OKyHeizPfsDsnQ59tntoMhjjntNl4cWeCqla"
+        binId: "",
+        masterKey: ""
     };
 
     function fuehrePlaeneZusammen(lokalObj, cloudObj) {
@@ -2369,7 +2365,7 @@
     }
 
     async function ladeDatenAusCloud(manuell) {
-        if (istGeradeAmSpeichern) return;
+        if (istGeradeAmSpeichern || !JSONBIN_CONFIG.binId || !JSONBIN_CONFIG.masterKey) return;
         try {
             var url = "https://api.jsonbin.io/v3/b/" + encodeURIComponent(JSONBIN_CONFIG.binId) + "/latest?t=" + Date.now();
             var res = await fetch(url, {
@@ -2440,6 +2436,7 @@
     }
 
     async function speichereDatenInCloud(override) {
+        if (!JSONBIN_CONFIG.binId || !JSONBIN_CONFIG.masterKey) return true;
         istGeradeAmSpeichern = true;
         lastCloudError = "";
         var ov = override || {};
@@ -2490,9 +2487,13 @@
     }
 
     async function migriereLokaleDatenNachCloud() {
+        if (!JSONBIN_CONFIG.binId || !JSONBIN_CONFIG.masterKey) {
+            zeigeAppleInfoPopup("Kein JSONBin-Token hinterlegt. Lokale Daten sind gespeichert.");
+            return;
+        }
         var ok = await speichereDatenInCloud();
         if (ok) {
-            zeigeAppleInfoPopup("Alle lokalen Pläne & Entwürfe wurden erfolgreich in JSONBin hochgeladen!");
+            zeigeAppleInfoPopup("Alle lokalen Plaene & Entwuerfe wurden erfolgreich in JSONBin hochgeladen!");
         } else {
             alert("Fehler beim Hochladen in JSONBin:\n" + (lastCloudError || "Unbekannter Fehler"));
         }
