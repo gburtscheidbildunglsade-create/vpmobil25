@@ -13,6 +13,8 @@
         :root {
             --ios-font: "Arial", sans-serif;
             --bits-sans: "Arial", sans-serif;
+            --block-bg: #fdf7ea;
+            --exact-red: #d92323;
         }
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: "Arial", sans-serif; }
         body { font-family: "Arial", sans-serif; background-color: #ffffff; margin: 0; padding: 0; color: #000000; -webkit-font-smoothing: antialiased; }
@@ -22,8 +24,12 @@
         .ios-link { color: #007aff; text-decoration: none; cursor: pointer; font-weight: 400; display: inline-flex; align-items: center; gap: 6px; background: none; border: none; padding: 0; font-family: "Arial", sans-serif; font-size: 16px; }
         .ios-chevron-back { font-size: 28px; line-height: 1; font-weight: 300; color: #007aff; }
         .ios-week-title { font-weight: 600; font-size: 15px; color: #000000; text-align: center; }
-        .blue-sub-bar { background-color: #6e9be8; padding: 7px 14px; display: flex; justify-content: space-between; align-items: center; color: #000000; font-weight: 700; font-size: 15px; border-bottom: 1px solid #5982cb; }
-        .sub-bar-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+        .blue-sub-bar { background-color: #6e9be8; padding: 7px 14px; display: flex; justify-content: space-between; align-items: center; color: #000000; font-weight: 700; font-size: 15px; border-bottom: 1px solid #5982cb; gap: 8px; }
+        .sub-bar-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .sub-bar-right { display: inline-flex; align-items: center; gap: 8px; }
+        .zoom-controls { display: inline-flex; align-items: center; gap: 4px; background: rgba(255,255,255,0.35); border-radius: 6px; padding: 1px 5px; }
+        .zoom-btn { background: none; border: none; color: #000000; font-weight: 700; font-size: 14px; line-height: 1; padding: 2px 5px; cursor: pointer; font-family: "Arial", sans-serif; }
+        .zoom-label { font-size: 11px; font-weight: 700; min-width: 34px; text-align: center; }
         .sub-icon-btn { background: none; border: none; padding: 0; margin: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: #2f4f85; font-family: "Arial", sans-serif; }
         .sub-icon-btn.active-mode-btn { background-color: rgba(255, 255, 255, 0.45); border-radius: 5px; padding: 2px 5px; box-shadow: 0 0 0 1px rgba(255,255,255,0.65); }
         .user-filter-icon { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #486ca8; background-color: rgba(255, 255, 255, 0.25); display: inline-flex; align-items: center; justify-content: center; color: #3f639e; cursor: pointer; padding: 0; font-family: "Arial", sans-serif; }
@@ -60,7 +66,7 @@
         .school-btn-3 { background-color: #d65b5b; }
         .school-btn.active-school { outline: 2px solid #000000; outline-offset: -2px; }
         .status-footer-lines { margin-top: 10px; font-size: 12.5px; line-height: 1.45; color: #111111; text-align: left; }
-        .status-line-red { color: #d92b2b; font-weight: 500; }
+        .status-line-red { color: var(--exact-red); font-weight: 500; }
 
         /* AUSWAHL SCREEN */
         #auswahlScreen { background-color: #ffffff; min-height: 100vh; font-family: "Arial", sans-serif; }
@@ -68,6 +74,7 @@
         .auswahl-back-btn { background: none; border: none; color: #007aff; font-size: 30px; font-weight: 300; line-height: 1; padding: 4px 8px 4px 2px; cursor: pointer; z-index: 2; font-family: "Arial", sans-serif; }
         .auswahl-title { position: absolute; left: 0; right: 0; text-align: center; font-size: 17px; font-weight: 600; color: #000000; pointer-events: none; letter-spacing: -0.2px; }
         .segmented-tabs-bar { background-color: #e6e6e9; padding: 2px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid #d2d2d6; border-bottom: 1px solid #d2d2d6; }
+        .segmented-tabs-bar.hidden-for-student { display: none; }
         .seg-tab { background-color: #e6e6e9; color: #000000; text-align: center; padding: 7px 6px; font-size: 14px; font-weight: 400; cursor: pointer; border-radius: 3px; position: relative; user-select: none; letter-spacing: -0.1px; }
         .seg-tab:not(:last-child)::after { content: ""; position: absolute; right: 0; top: 6px; bottom: 6px; width: 1px; background-color: #c8c8cd; }
         .seg-tab.active { background-color: #ffffff; font-weight: 500; color: #000000; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); }
@@ -118,7 +125,8 @@
 
         /* STUNDENPLAN SCREEN */
         #planScreen { background-color: #9cb6d4; min-height: 100vh; padding-bottom: 40px; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
-        .plan-wrapper { padding: 8px 6px; overflow-x: auto; }
+        .plan-wrapper { padding: 8px 6px; overflow: auto; -webkit-overflow-scrolling: touch; max-height: calc(100vh - 96px); }
+        .plan-zoom-stage { transform-origin: top left; display: inline-block; }
         .schedule-table { width: auto; border-collapse: separate; border-spacing: 3px; table-layout: fixed; font-family: "Arial", sans-serif; }
         .hour-col-td { width: 44px; min-width: 44px; max-width: 44px; padding: 0; vertical-align: top; }
         .hour-col { background-color: #f9d8a7; width: 44px; min-width: 44px; max-width: 44px; height: 60px; min-height: 60px; max-height: 60px; border-radius: 5px; padding: 2px 1px; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-family: "Arial", sans-serif; }
@@ -131,15 +139,15 @@
         .day-export-time { font-size: 8px; color: #222; display: block; margin-top: 2px; line-height: 1.05; letter-spacing: -0.025em; white-space: nowrap; font-weight: 400; font-family: "Arial", sans-serif; }
         .schedule-table td.slot-cell { padding: 0; width: 64px; min-width: 64px; max-width: 64px; vertical-align: top; text-align: center; }
         .slot-stack { display: flex; flex-direction: column; gap: 3px; width: 64px; margin-bottom: 4px; }
-        .lesson-box { background-color: #ffffff; border-radius: 5px; padding: 2px 2px; width: 64px; height: 60px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: "Arial", sans-serif; }
+        .lesson-box { background-color: var(--block-bg); border-radius: 5px; padding: 2px 2px; width: 64px; height: 60px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: "Arial", sans-serif; }
         .lesson-box.empty-slot { background-color: transparent; box-shadow: none; }
         .lesson-box.draft-slot { border: 1.5px dashed #e67e22; background-color: #fffaf0; }
 
         .aufsicht-strip { background-color: #b4b6bc; color: #111111; border-radius: 4px; width: 64px; height: 22px; padding: 0 4px; margin-top: 3px; display: flex; align-items: center; justify-content: flex-start; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: "Arial", sans-serif; }
         .aufsicht-strip-text { font-size: 11px; line-height: 1; font-weight: 400; color: #111111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; text-align: left; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
 
-        .red-text-thin { color: #b80000 !important; font-weight: 400 !important; }
-        .red-text-bold { color: #b80000 !important; font-weight: 700 !important; }
+        .red-text-thin { color: var(--exact-red) !important; font-weight: 400 !important; }
+        .red-text-bold { color: var(--exact-red) !important; font-weight: 700 !important; }
         .black-text-bold { color: #000000 !important; font-weight: 700 !important; }
         .lesson-line-1 { font-size: 13px; color: #000000; font-weight: 400; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.18; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
         .lesson-line-2 { font-size: 14px; color: #000000; font-weight: 700; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.18; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
@@ -184,15 +192,15 @@
         .compact-day-block { margin-bottom: 10px; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
         .compact-day-header { background-color: #f9d8a7; border-radius: 5px; padding: 5px 8px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 400; color: #000000; margin-bottom: 3px; cursor: pointer; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow: visible; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
         .compact-row { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px; margin-bottom: 3px; align-items: stretch; }
-        .compact-hour-cell { background-color: #ffffff; border-radius: 5px; padding: 3px 2px; text-align: center; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-family: "Arial", sans-serif; }
+        .compact-hour-cell { background-color: var(--block-bg); border-radius: 5px; padding: 3px 2px; text-align: center; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-family: "Arial", sans-serif; }
         .compact-hour-num { font-size: 13px; font-weight: 400; color: #000000; line-height: 1.1; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
         .compact-hour-time { font-size: 9px; font-weight: 400; color: #333333; line-height: 1.1; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
         .compact-items-col { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-        .compact-lesson-card { background-color: #ffffff; border-radius: 5px; padding: 4px 8px; display: flex; align-items: center; gap: 10px; min-height: 30px; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-size: 12.5px; font-weight: 400; overflow: visible; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
+        .compact-lesson-card { background-color: var(--block-bg); border-radius: 5px; padding: 4px 8px; display: flex; align-items: center; gap: 10px; min-height: 30px; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-size: 12.5px; font-weight: 400; overflow: visible; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
         .compact-aufsicht-strip { background-color: #b4b6bc; border-radius: 4px; padding: 3px 8px; min-height: 22px; display: flex; align-items: center; position: relative; cursor: pointer; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-size: 11.5px; font-weight: 400; color: #111111; overflow: visible; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
 
         .block-preview-card { background: #f2f4f8; border: 1px solid #d0d7e2; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
-        .block-preview-box { background: #ffffff; border-radius: 8px; padding: 10px 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); display: flex; flex-direction: column; gap: 4px; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
+        .block-preview-box { background: var(--block-bg); border-radius: 8px; padding: 10px 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); display: flex; flex-direction: column; gap: 4px; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
         .block-preview-meta { font-size: 12.5px; font-weight: 400; color: #444444; margin-top: 8px; line-height: 1.4; }
 
         /* UNVERPLANTE RÄUME SCREEN */
@@ -218,27 +226,29 @@
         .fr-room-cell:active { background-color: #f2f2f7; }
         .fr-room-cell.occupied-room { color: #8e8e93; }
 
+        /* FILTERMENÜ (ZWEISPALTIG, IPHONE-ZEILENTAUGLICH) */
         #unterrichtScreen { background-color: #ffffff; min-height: 100vh; display: none; flex-direction: column; justify-content: space-between; font-family: "Arial", sans-serif; width: 100%; overflow-x: hidden; }
         #unterrichtScreen.active { display: flex; }
         .u-top-bar { background-color: #ffffff; padding: 12px 14px 8px 14px; display: flex; justify-content: space-between; align-items: center; }
-        .u-btn-text { color: #0066e6; font-size: 13px; font-weight: 600; cursor: pointer; text-transform: uppercase; letter-spacing: 0.2px; }
+        .u-btn-text { color: #0066e6; font-size: 14px; font-weight: 600; cursor: pointer; text-transform: uppercase; letter-spacing: 0.2px; }
         .u-title-wrap { background-color: #ffffff; padding: 6px 10px 10px 10px; text-align: center; border-bottom: 1px solid #e5e5ea; }
-        .u-title { font-size: 14.5px; font-weight: 700; color: #000000; }
-        .u-body { padding: 6px 8px 16px 8px; flex: 1; width: 100%; background-color: #ffffff; }
-        .u-admin-add-row { display: flex; gap: 6px; margin: 8px 0 12px 0; align-items: stretch; }
+        .u-title { font-size: 15px; font-weight: 700; color: #000000; }
+        .u-body { padding: 6px 6px 16px 6px; flex: 1; width: 100%; background-color: #ffffff; }
+        .u-admin-add-row { display: flex; gap: 6px; margin: 8px 0 10px 0; align-items: stretch; }
         .u-input { flex: 1; min-width: 0; background: #ffffff; border: 1px solid #c7c7cc; border-radius: 6px; padding: 8px 8px; font-size: 13.5px; outline: none; font-family: "Arial", sans-serif; }
         .u-add-btn { background-color: #2ecc71; color: white; border: none; border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; min-width: 42px; }
-        .u-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; row-gap: 0; width: 100%; }
-        .u-card { background-color: #ffffff; padding: 7px 6px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; min-height: 34px; min-width: 0; }
+        .u-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 6px; row-gap: 0; width: 100%; }
+        .u-card { background-color: #ffffff; padding: 8px 6px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; min-height: 40px; min-width: 0; }
         .u-card.zebra-alt { background-color: #f2f2f4; }
         .u-card-left { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
-        .u-check-badge { width: 16px; height: 16px; min-width: 16px; border-radius: 50%; background-color: #0066e6; color: #ffffff; font-size: 10.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+        .u-check-badge { width: 18px; height: 18px; min-width: 18px; border-radius: 50%; background-color: #0066e6; color: #ffffff; font-size: 11.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
         .u-check-badge.unchecked { background-color: transparent; border: 1.5px solid #0066e6; color: transparent; }
-        .u-card-label { font-size: 13px; color: #000000; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .u-card-actions { display: flex; align-items: center; gap: 4px; margin-left: 4px; flex-shrink: 0; }
-        .u-admin-icon { font-size: 11px; padding: 2px 4px; border-radius: 4px; background: rgba(0, 0, 0, 0.06); color: #333; }
-        .u-footer { background-color: #f4f4f6; padding: 10px 24px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e0e0e5; }
-        .u-footer-link { color: #0066e6; font-size: 14px; font-weight: 400; cursor: pointer; }
+        .u-card-label { font-size: 13.5px; color: #000000; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .u-card-actions { display: flex; align-items: center; gap: 3px; margin-left: 3px; flex-shrink: 0; }
+        .u-admin-icon { font-size: 10.5px; padding: 2px 4px; border-radius: 4px; background: rgba(0, 0, 0, 0.06); color: #333; }
+        .u-footer { background-color: #f4f4f6; padding: 11px 24px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e0e0e5; }
+        .u-footer-link { color: #0066e6; font-size: 15px; font-weight: 400; cursor: pointer; }
+
         .modal { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.35); justify-content:center; align-items:center; z-index:1000; padding: 15px; }
         .modal-content { background:white; padding:18px; border-radius:12px; width:100%; max-width:390px; text-align:left; box-shadow: 0 8px 25px rgba(0,0,0,0.3); max-height: 90vh; overflow-y: auto; }
         .modal-content.apple-alert { background-color: rgba(242, 243, 247, 0.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 13px; padding: 0; width: 310px; max-width: 88vw; text-align: center; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25); overflow: hidden; }
@@ -249,7 +259,9 @@
         .modal-info-text { font-size: 14px; color: #333; background: #f2f2f7; padding: 10px; border-radius: 6px; margin-bottom: 10px; white-space: pre-wrap; }
         .modal-btn { background:#0066e6; color:white; border:none; padding:10px 14px; margin-top:8px; border-radius:8px; cursor:pointer; font-weight:700; width: 100%; text-align: center; font-size: 15px; font-family: "Arial", sans-serif; }
         .modal-input { width: 100%; border: 1px solid #ccc; border-radius: 6px; padding: 8px; font-size: 14px; margin-top: 3px; font-family: "Arial", sans-serif; }
-        .sub-section-title { font-size: 12px; font-weight: 700; color: #666; margin-top: 10px; margin-bottom: 2px; text-transform: uppercase; }
+        .sub-section-header { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; margin-bottom: 2px; }
+        .sub-section-title { font-size: 12px; font-weight: 700; color: #666; text-transform: uppercase; }
+        .ausfall-btn { border: 1px solid var(--exact-red); background: #fff5f5; color: var(--exact-red); border-radius: 5px; padding: 2px 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; font-family: "Arial", sans-serif; }
     </style>
 </head>
 <body>
@@ -413,10 +425,10 @@
 <div id="auswahlScreen" class="screen">
     <div class="auswahl-top-header">
         <button type="button" class="auswahl-back-btn" onclick="schliesseAuswahlScreen()" title="Zurück">&lsaquo;</button>
-        <span class="auswahl-title">Auswahl</span>
+        <span class="auswahl-title" id="auswahlScreenTitle">Auswahl</span>
         <span style="width: 28px;"></span>
     </div>
-    <div class="segmented-tabs-bar">
+    <div class="segmented-tabs-bar" id="auswahlTabsBar">
         <div class="seg-tab" id="tabLehrerHead" onclick="wechselTab('lehrer')">Lehrer</div>
         <div class="seg-tab" id="tabKlassenHead" onclick="wechselTab('klassen')">Klassen</div>
         <div class="seg-tab" id="tabRaeumeHead" onclick="wechselTab('raeume')">Räume</div>
@@ -493,28 +505,37 @@
             <span id="planObjektTitel">06/1</span>
             <span id="planActionIconsSlot" style="display:inline-flex; align-items:center; gap:8px;"></span>
         </div>
-        <button type="button" class="refresh-btn-icon" onclick="ladeDatenAusCloud(true)" title="Aktualisieren">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2f66e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
-                <polyline points="21 3 21 9 15 9"></polyline>
-            </svg>
-        </button>
+        <div class="sub-bar-right">
+            <div class="zoom-controls" title="Nur Plan zoomen">
+                <button type="button" class="zoom-btn" onclick="aenderePlanZoom(-0.15)">-</button>
+                <span class="zoom-label" id="planZoomLabel">100%</span>
+                <button type="button" class="zoom-btn" onclick="aenderePlanZoom(0.15)">+</button>
+            </div>
+            <button type="button" class="refresh-btn-icon" onclick="ladeDatenAusCloud(true)" title="Aktualisieren">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2f66e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+                    <polyline points="21 3 21 9 15 9"></polyline>
+                </svg>
+            </button>
+        </div>
     </div>
     <div class="plan-wrapper" id="planContentWrapper">
-        <table class="schedule-table" id="planWochenTabelle">
-            <thead>
-                <tr>
-                    <th class="hour-col" style="background: transparent; box-shadow: none; height: auto; min-height: 0; max-height: none;"></th>
-                    <th class="day-header" id="th_0" onclick="klickeTagHeader(0)"></th>
-                    <th class="day-header" id="th_1" onclick="klickeTagHeader(1)"></th>
-                    <th class="day-header" id="th_2" onclick="klickeTagHeader(2)"></th>
-                    <th class="day-header" id="th_3" onclick="klickeTagHeader(3)"></th>
-                    <th class="day-header" id="th_4" onclick="klickeTagHeader(4)"></th>
-                </tr>
-            </thead>
-            <tbody id="stundenRasterKoerper"></tbody>
-        </table>
-        <div id="lehrerKompaktContainer" style="display:none;"></div>
+        <div class="plan-zoom-stage" id="planZoomStage">
+            <table class="schedule-table" id="planWochenTabelle">
+                <thead>
+                    <tr>
+                        <th class="hour-col" style="background: transparent; box-shadow: none; height: auto; min-height: 0; max-height: none;"></th>
+                        <th class="day-header" id="th_0" onclick="klickeTagHeader(0)"></th>
+                        <th class="day-header" id="th_1" onclick="klickeTagHeader(1)"></th>
+                        <th class="day-header" id="th_2" onclick="klickeTagHeader(2)"></th>
+                        <th class="day-header" id="th_3" onclick="klickeTagHeader(3)"></th>
+                        <th class="day-header" id="th_4" onclick="klickeTagHeader(4)"></th>
+                    </tr>
+                </thead>
+                <tbody id="stundenRasterKoerper"></tbody>
+            </table>
+            <div id="lehrerKompaktContainer" style="display:none;"></div>
+        </div>
     </div>
 </div>
 
@@ -584,7 +605,10 @@
         <div id="listenBlockPopupArea" style="display:none;"></div>
         <div id="modalInfoBox" class="modal-info-text" style="display:none;"></div>
         <div id="adminBearbeitenArea" style="display:none;">
-            <div class="sub-section-title">Block 1</div>
+            <div class="sub-section-header">
+                <span class="sub-section-title">Block 1</span>
+                <button type="button" class="ausfall-btn" onclick="setzeBlockAusfall(1)">--- Ausfall</button>
+            </div>
             <div style="display:flex; gap:6px;">
                 <input type="text" id="editFach1" class="modal-input" placeholder="Fach">
                 <input type="text" id="editLehrer1" class="modal-input" placeholder="Kürzel">
@@ -595,7 +619,10 @@
                 <label style="margin-left:8px;"><input type="checkbox" id="checkRedLehrer1"> Rot (Kürzel)</label>
                 <label style="margin-left:8px;"><input type="checkbox" id="checkRedRaum1"> Rot (Raum)</label>
             </div>
-            <div class="sub-section-title">Block 2</div>
+            <div class="sub-section-header">
+                <span class="sub-section-title">Block 2</span>
+                <button type="button" class="ausfall-btn" onclick="setzeBlockAusfall(2)">--- Ausfall</button>
+            </div>
             <div style="display:flex; gap:6px;">
                 <input type="text" id="editFach2" class="modal-input" placeholder="Fach">
                 <input type="text" id="editLehrer2" class="modal-input" placeholder="Kürzel">
@@ -606,7 +633,10 @@
                 <label style="margin-left:8px;"><input type="checkbox" id="checkRedLehrer2"> Rot (Kürzel)</label>
                 <label style="margin-left:8px;"><input type="checkbox" id="checkRedRaum2"> Rot (Raum)</label>
             </div>
-            <div class="sub-section-title">Block 3</div>
+            <div class="sub-section-header">
+                <span class="sub-section-title">Block 3</span>
+                <button type="button" class="ausfall-btn" onclick="setzeBlockAusfall(3)">--- Ausfall</button>
+            </div>
             <div style="display:flex; gap:6px;">
                 <input type="text" id="editFach3" class="modal-input" placeholder="Fach">
                 <input type="text" id="editLehrer3" class="modal-input" placeholder="Kürzel">
@@ -656,7 +686,6 @@
     </div>
 </div>
 
-<!-- HAUPT-APP-LOGIK -->
 <script>
     var datenKlassen = JSON.parse(localStorage.getItem('vplan25_klassen_list') || 'null') || [
         "01/1", "01/2", "01/3", "01/4", "02/1", "02/2", "02/3", "02/4", "03/1", "03/2", "03/3", "03/4", "04/1", "04/2", "04/3", "04/4",
@@ -715,6 +744,7 @@
     var aktuellesObjekt = '';
     var schnelleWocheOffset = 0;
     var kompaktListenAnsicht = false;
+    var planZoom = parseFloat(localStorage.getItem('vplan25_plan_zoom') || '1') || 1;
     var frStundeAktuell = 1;
     var istEingeloggt = false;
     var istAdmin = false;
@@ -757,13 +787,41 @@
     ];
 
     function logoSvgZuDataUrl() {
-        var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="512" height="512"><rect width="200" height="200" fill="#ffffff"/><text x="22" y="122" font-family="Arial, sans-serif" font-weight="800" font-size="88" fill="#5aa2e6">L</text><text x="72" y="122" font-family="Arial, sans-serif" font-weight="800" font-size="88" fill="#1838e8">M</text><line x1="22" y1="184" x2="188" y2="18" stroke="#c8cdd4" stroke-width="5" stroke-linecap="round"/><text x="56" y="168" font-family="Arial, sans-serif" font-style="italic" font-weight="700" font-size="34" fill="#0d0d0d">25</text><text x="92" y="168" font-family="Arial, sans-serif" font-style="italic" font-weight="700" font-size="68" fill="#0d0d0d">Vp</text></svg>';
+        var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="512" height="512">' +
+            '<rect width="220" height="220" rx="44" fill="#ffffff"/>' +
+            '<path d="M26 24h34v96h52v28H26z" fill="#5aa2e6"/>' +
+            '<path d="M84 24h34l28 66 28-66h34l-46 102h-32z" fill="#1838e8"/>' +
+            '<path d="M162 24h36l-34 78h-28z" fill="#779ff5" opacity="0.65"/>' +
+            '<line x1="16" y1="204" x2="206" y2="18" stroke="#9ea8f0" stroke-width="5" stroke-linecap="round"/>' +
+            '<text x="48" y="176" font-family="Arial, sans-serif" font-style="italic" font-weight="700" font-size="38" fill="#0d0d0d">25</text>' +
+            '<text x="98" y="182" font-family="Arial, sans-serif" font-style="italic" font-weight="700" font-size="78" fill="#0d0d0d">Vp</text>' +
+            '</svg>';
         return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     }
 
     function initialisiereAppIconsUndManifest() {
         var headerImg = document.getElementById('headerLogoImg');
         if (headerImg) headerImg.src = logoSvgZuDataUrl();
+    }
+
+    function aenderePlanZoom(delta) {
+        planZoom = Math.min(2.2, Math.max(0.7, Math.round((planZoom + delta) * 100) / 100));
+        localStorage.setItem('vplan25_plan_zoom', String(planZoom));
+        wendePlanZoomAn();
+    }
+
+    function wendePlanZoomAn() {
+        var stage = document.getElementById('planZoomStage');
+        var label = document.getElementById('planZoomLabel');
+        if (stage) stage.style.transform = 'scale(' + planZoom + ')';
+        if (label) label.innerText = Math.round(planZoom * 100) + '%';
+    }
+
+    function setzeBlockAusfall(slotNum) {
+        var fachInp = document.getElementById('editFach' + slotNum);
+        var redFachChk = document.getElementById('checkRedFach' + slotNum);
+        if (fachInp) fachInp.value = '---';
+        if (redFachChk) redFachChk.checked = true;
     }
 
     function sortiereAlphabetisch(a, b) {
@@ -1418,9 +1476,18 @@
         if (aktiverScreen && aktiverScreen.id !== 'auswahlScreen' && aktiverScreen.id !== 'objektPasswortScreen') auswahlRueckkehrScreenId = aktiverScreen.id;
         auswahlAlsFavoritModus = !!alsFavorit;
         if (!alsFavorit) aktiverFavoritSlotIndex = null;
-        if (istSchueler && modus !== 'klassen') modus = 'klassen';
+        if (istSchueler) modus = 'klassen';
         aktuellerModus = modus || 'klassen';
         aktualisiereSchulHeader();
+
+        var tabsBar = document.getElementById('auswahlTabsBar');
+        var titleEl = document.getElementById('auswahlScreenTitle');
+        if (tabsBar) {
+            if (istSchueler) tabsBar.classList.add('hidden-for-student');
+            else tabsBar.classList.remove('hidden-for-student');
+        }
+        if (titleEl) titleEl.innerText = istSchueler ? 'Klassen' : 'Auswahl';
+
         zeigeScreen('auswahlScreen');
         wechselTab(aktuellerModus);
         ladeDatenAusCloud(false);
@@ -1429,19 +1496,16 @@
     function schliesseAuswahlScreen() { auswahlAlsFavoritModus = false; aktiverFavoritSlotIndex = null; zeigeScreen(auswahlRueckkehrScreenId || 'hauptmenueScreen'); }
 
     function wechselTab(modus) {
-        if (istSchueler && modus !== 'klassen') return;
+        if (istSchueler) {
+            aktuellerModus = 'klassen';
+            filterListe();
+            return;
+        }
         aktuellerModus = modus;
         ['tabLehrerHead', 'tabKlassenHead', 'tabRaeumeHead'].forEach(function(id) { document.getElementById(id).classList.remove('active', 'disabled'); });
-        if (istSchueler) {
-            document.getElementById('tabLehrerHead').classList.add('disabled');
-            document.getElementById('tabRaeumeHead').classList.add('disabled');
-            document.getElementById('tabKlassenHead').classList.add('active');
-            aktuellerModus = 'klassen';
-        } else {
-            if (modus === 'lehrer') document.getElementById('tabLehrerHead').classList.add('active');
-            if (modus === 'klassen') document.getElementById('tabKlassenHead').classList.add('active');
-            if (modus === 'raeume') document.getElementById('tabRaeumeHead').classList.add('active');
-        }
+        if (modus === 'lehrer') document.getElementById('tabLehrerHead').classList.add('active');
+        if (modus === 'klassen') document.getElementById('tabKlassenHead').classList.add('active');
+        if (modus === 'raeume') document.getElementById('tabRaeumeHead').classList.add('active');
         filterListe();
     }
 
@@ -1658,6 +1722,7 @@
         if (!aktuellesObjekt) return;
         document.getElementById('planObjektTitel').innerText = aktuellesObjekt;
         aktualisierePlanAktionsIcons();
+        wendePlanZoomAn();
         var wochenDaten = getWochenTageDaten(schnelleWocheOffset);
         document.getElementById('planWocheTitel').innerText = wochenDaten[0].titelDatum + " - " + wochenDaten[4].titelDatum + " " + wochenDaten[4].jahr + " (" + wochenDaten[0].wochenTyp + ")";
         var planKey = getKlassenPlanKey(), aktiverPlanDaten = istAdmin ? (draftPlaene[planKey] || publishedPlaene[planKey] || {}) : (publishedPlaene[planKey] || {});
@@ -2206,9 +2271,6 @@
         document.getElementById('listenBlockPopupArea').style.display = 'none';
     }
 
-    // =========================================================================
-    // JSONBIN CLOUD-SYNC FUNKTIONEN (ALLE ENTWÜRFE & PLÄNE GERÄTEÜBERGREIFEND)
-    // =========================================================================
     var JSONBIN_CONFIG = {
         binId: "6b197cae75de94618d4ea922",
         masterKey: "$2a$10$Q6Z/jZ.VURzgue.T4OKyHeizPfsDsnQ59tntoMhjjntNl4cWeCqla"
@@ -2355,6 +2417,7 @@
 
     function starteApp() {
         initialisiereAppIconsUndManifest();
+        wendePlanZoomAn();
         sortiereListenUndSpeichereLokal();
         wendeZugangFuerSchuleAn(aktiveSchuleId);
         aktualisiereSucheZeitstempel();
