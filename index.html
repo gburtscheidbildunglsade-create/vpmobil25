@@ -7,7 +7,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Vplan25">
     <meta name="application-name" content="Vplan25">
-    <meta name="theme-color" content="#6e9be8">
+    <meta name="theme-color" content="#4b7ec4">
     <title>Vplan25</title>
     <style>
         :root {
@@ -15,6 +15,32 @@
             --bits-sans: "Arial", sans-serif;
             --block-bg: #fdf7ea;
             --exact-red: #d92323;
+            --school-accent: #4b7ec4;
+            --school-tile: #4b7ec4;
+            --school-empty: #d4d5d8;
+            --school-subbar: #6e9be8;
+            --school-subbar-border: #5982cb;
+        }
+        body.school-theme-1 {
+            --school-accent: #4b7ec4;
+            --school-tile: #4b7ec4;
+            --school-empty: #d4d5d8;
+            --school-subbar: #6e9be8;
+            --school-subbar-border: #5982cb;
+        }
+        body.school-theme-2 {
+            --school-accent: #78828c;
+            --school-tile: #78828c;
+            --school-empty: #d4d5d8;
+            --school-subbar: #8c96a0;
+            --school-subbar-border: #6f7882;
+        }
+        body.school-theme-3 {
+            --school-accent: #cc5c5c;
+            --school-tile: #cc5c5c;
+            --school-empty: #d4d5d8;
+            --school-subbar: #d87474;
+            --school-subbar-border: #b85b5b;
         }
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: "Arial", sans-serif; }
         body { font-family: "Arial", sans-serif; background-color: #ffffff; margin: 0; padding: 0; color: #000000; -webkit-font-smoothing: antialiased; }
@@ -24,12 +50,9 @@
         .ios-link { color: #007aff; text-decoration: none; cursor: pointer; font-weight: 400; display: inline-flex; align-items: center; gap: 6px; background: none; border: none; padding: 0; font-family: "Arial", sans-serif; font-size: 16px; }
         .ios-chevron-back { font-size: 28px; line-height: 1; font-weight: 300; color: #007aff; }
         .ios-week-title { font-weight: 600; font-size: 15px; color: #000000; text-align: center; }
-        .blue-sub-bar { background-color: #6e9be8; padding: 7px 14px; display: flex; justify-content: space-between; align-items: center; color: #000000; font-weight: 700; font-size: 15px; border-bottom: 1px solid #5982cb; gap: 8px; }
+        .blue-sub-bar { background-color: var(--school-subbar); padding: 7px 14px; display: flex; justify-content: space-between; align-items: center; color: #000000; font-weight: 700; font-size: 15px; border-bottom: 1px solid var(--school-subbar-border); gap: 8px; }
         .sub-bar-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
         .sub-bar-right { display: inline-flex; align-items: center; gap: 8px; }
-        .zoom-controls { display: inline-flex; align-items: center; gap: 4px; background: rgba(255,255,255,0.35); border-radius: 6px; padding: 1px 5px; }
-        .zoom-btn { background: none; border: none; color: #000000; font-weight: 700; font-size: 14px; line-height: 1; padding: 2px 5px; cursor: pointer; font-family: "Arial", sans-serif; }
-        .zoom-label { font-size: 11px; font-weight: 700; min-width: 34px; text-align: center; }
         .sub-icon-btn { background: none; border: none; padding: 0; margin: 0; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: #2f4f85; font-family: "Arial", sans-serif; }
         .sub-icon-btn.active-mode-btn { background-color: rgba(255, 255, 255, 0.45); border-radius: 5px; padding: 2px 5px; box-shadow: 0 0 0 1px rgba(255,255,255,0.65); }
         .user-filter-icon { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #486ca8; background-color: rgba(255, 255, 255, 0.25); display: inline-flex; align-items: center; justify-content: center; color: #3f639e; cursor: pointer; padding: 0; font-family: "Arial", sans-serif; }
@@ -43,27 +66,28 @@
         .home-app-title { font-size: 17px; font-weight: 700; color: #000000; display: inline-flex; align-items: center; gap: 7px; }
         .home-title-logo { width: 22px; height: 22px; border-radius: 5px; display: inline-block; vertical-align: middle; }
         .home-burger { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); cursor: pointer; padding: 6px; display: inline-flex; align-items: center; justify-content: center; background: none; border: none; }
-        .home-blue-banner { background-color: #3b73e8; color: #ffffff; text-align: center; padding: 10px 12px; line-height: 1.25; }
-        .home-school-title { font-size: 16px; font-weight: 700; color: #ffffff; }
+        .home-blue-banner { background-color: var(--school-accent); color: #ffffff; text-align: center; padding: 9px 12px; line-height: 1.3; }
+        .home-school-title { font-size: 16px; font-weight: 600; color: #ffffff; }
+        .home-role-subtitle { font-size: 13px; font-weight: 400; color: #ffffff; opacity: 0.95; margin-top: 2px; }
         .home-content { padding: 14px 12px 10px 12px; }
         .admin-upload-box { background-color: #f8f9fb; border: 1px solid #d1d5db; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
         .upload-btn { background-color: #34c759; color: #ffffff; border: none; padding: 10px 14px; border-radius: 6px; font-size: 14px; font-weight: 700; width: 100%; cursor: pointer; font-family: "Arial", sans-serif; }
         .draft-badge { font-size: 12px; color: #d35400; font-weight: 700; margin-top: 6px; display: block; text-align: center; }
         .stp-panel-box { background-color: #f4f7fc; border: 1px solid #c7d7f5; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; }
-        .stp-btn { border: none; border-radius: 6px; padding: 9px 10px; font-size: 13px; font-weight: 700; cursor: pointer; color: #ffffff; width: 100%; background-color: #3b73e8; font-family: "Arial", sans-serif; }
+        .stp-btn { border: none; border-radius: 6px; padding: 9px 10px; font-size: 13px; font-weight: 700; cursor: pointer; color: #ffffff; width: 100%; background-color: var(--school-accent); font-family: "Arial", sans-serif; }
         .fav-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-        .fav-tile { background-color: #d4d5d8; color: #ffffff; border-radius: 5px; height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; cursor: pointer; text-align: center; padding: 8px; user-select: none; }
-        .fav-tile.filled { background-color: #5b87e5; }
-        .fav-tile.search-tile { background-color: #3b73e8; color: #ffffff; }
+        .fav-tile { background-color: var(--school-empty); color: #ffffff; border-radius: 5px; height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; cursor: pointer; text-align: center; padding: 8px; user-select: none; }
+        .fav-tile.filled { background-color: var(--school-tile); }
+        .fav-tile.search-tile { background-color: var(--school-accent); color: #ffffff; }
         .fav-remove-x { position: absolute; top: 6px; right: 8px; font-size: 16px; line-height: 1; color: #ffffff; opacity: 0.9; cursor: pointer; padding: 2px 4px; }
-        .fav-star { font-size: 32px; line-height: 1; color: #ffffff; margin-bottom: 6px; }
+        .fav-star { font-size: 30px; line-height: 1; color: #ffffff; margin-bottom: 6px; }
         .fav-label { font-size: 13.5px; font-weight: 400; color: #ffffff; line-height: 1.2; }
         .fav-search-icon { margin-bottom: 6px; display: inline-flex; align-items: center; justify-content: center; }
         .schools-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
         .school-btn { border: none; border-radius: 5px; height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #ffffff; font-size: 14px; font-weight: 500; cursor: pointer; padding: 6px; font-family: "Arial", sans-serif; }
-        .school-btn-1 { background-color: #3b73e8; }
+        .school-btn-1 { background-color: #4b7ec4; }
         .school-btn-2 { background-color: #78828c; }
-        .school-btn-3 { background-color: #d65b5b; }
+        .school-btn-3 { background-color: #cc5c5c; }
         .school-btn.active-school { outline: 2px solid #000000; outline-offset: -2px; }
         .status-footer-lines { margin-top: 10px; font-size: 12.5px; line-height: 1.45; color: #111111; text-align: left; }
         .status-line-red { color: var(--exact-red); font-weight: 500; }
@@ -126,7 +150,6 @@
         /* STUNDENPLAN SCREEN */
         #planScreen { background-color: #9cb6d4; min-height: 100vh; padding-bottom: 40px; font-family: "Arial", sans-serif; letter-spacing: -0.025em; }
         .plan-wrapper { padding: 8px 6px; overflow: auto; -webkit-overflow-scrolling: touch; max-height: calc(100vh - 96px); }
-        .plan-zoom-stage { transform-origin: top left; display: inline-block; }
         .schedule-table { width: auto; border-collapse: separate; border-spacing: 3px; table-layout: fixed; font-family: "Arial", sans-serif; }
         .hour-col-td { width: 44px; min-width: 44px; max-width: 44px; padding: 0; vertical-align: top; }
         .hour-col { background-color: #f9d8a7; width: 44px; min-width: 44px; max-width: 44px; height: 60px; min-height: 60px; max-height: 60px; border-radius: 5px; padding: 2px 1px; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 1px 1px rgba(0,0,0,0.08); font-family: "Arial", sans-serif; }
@@ -213,7 +236,7 @@
         .fr-control-row:last-child { border-bottom: none; }
         .fr-day-select { border: none; background: transparent; font-size: 15px; color: #000000; font-family: "Arial", sans-serif; outline: none; text-align: right; cursor: pointer; }
         .fr-hour-stepper { display: inline-flex; align-items: center; gap: 14px; font-size: 15px; color: #000000; }
-        .fr-step-btn { background: none; border: none; color: #3b73e8; font-size: 20px; line-height: 1; padding: 0 4px; cursor: pointer; font-family: "Arial", sans-serif; }
+        .fr-step-btn { background: none; border: none; color: var(--school-accent); font-size: 20px; line-height: 1; padding: 0 4px; cursor: pointer; font-family: "Arial", sans-serif; }
         .fr-toggle { position: relative; display: inline-block; width: 46px; height: 26px; }
         .fr-toggle input { opacity: 0; width: 0; height: 0; }
         .fr-slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #e5e5ea; transition: 0.2s; border-radius: 26px; }
@@ -264,7 +287,7 @@
         .ausfall-btn { border: 1px solid var(--exact-red); background: #fff5f5; color: var(--exact-red); border-radius: 5px; padding: 2px 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; font-family: "Arial", sans-serif; }
     </style>
 </head>
-<body>
+<body class="school-theme-1">
 
 <div id="zugangsdatenScreen" class="screen">
     <div class="zugang-top-nav">
@@ -324,15 +347,18 @@
     <div class="home-top-header">
         <span class="home-app-title">
             <img id="headerLogoImg" class="home-title-logo" alt="Vplan25 Logo">
-            <span>Vplan25</span>
+            <span>VpMobil24</span>
         </span>
         <button type="button" class="home-burger" onclick="zeigeScreen('einstellungenScreen')" title="Menü">
-            <svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="#3b73e8" stroke-width="1.8" stroke-linecap="round">
+            <svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="#4b7ec4" stroke-width="1.8" stroke-linecap="round">
                 <line x1="2" y1="3" x2="20" y2="3"></line><line x1="2" y1="8" x2="20" y2="8"></line><line x1="2" y1="13" x2="20" y2="13"></line>
             </svg>
         </button>
     </div>
-    <div class="home-blue-banner"><div class="home-school-title" id="schulBannerText">Schule 1</div></div>
+    <div class="home-blue-banner">
+        <div class="home-school-title" id="schulBannerText">Schule 1</div>
+        <div class="home-role-subtitle" id="schulRolleText">Lehrer</div>
+    </div>
     <div class="home-content">
         <div id="adminUploadContainer" class="admin-upload-box" style="display: none;">
             <button type="button" id="uploadBtn" class="upload-btn" onclick="veroeffentlicheAllePlaene()">Alle Pläne veröffentlichen</button>
@@ -506,11 +532,6 @@
             <span id="planActionIconsSlot" style="display:inline-flex; align-items:center; gap:8px;"></span>
         </div>
         <div class="sub-bar-right">
-            <div class="zoom-controls" title="Nur Plan zoomen">
-                <button type="button" class="zoom-btn" onclick="aenderePlanZoom(-0.15)">-</button>
-                <span class="zoom-label" id="planZoomLabel">100%</span>
-                <button type="button" class="zoom-btn" onclick="aenderePlanZoom(0.15)">+</button>
-            </div>
             <button type="button" class="refresh-btn-icon" onclick="ladeDatenAusCloud(true)" title="Aktualisieren">
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2f66e8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
@@ -520,22 +541,20 @@
         </div>
     </div>
     <div class="plan-wrapper" id="planContentWrapper">
-        <div class="plan-zoom-stage" id="planZoomStage">
-            <table class="schedule-table" id="planWochenTabelle">
-                <thead>
-                    <tr>
-                        <th class="hour-col" style="background: transparent; box-shadow: none; height: auto; min-height: 0; max-height: none;"></th>
-                        <th class="day-header" id="th_0" onclick="klickeTagHeader(0)"></th>
-                        <th class="day-header" id="th_1" onclick="klickeTagHeader(1)"></th>
-                        <th class="day-header" id="th_2" onclick="klickeTagHeader(2)"></th>
-                        <th class="day-header" id="th_3" onclick="klickeTagHeader(3)"></th>
-                        <th class="day-header" id="th_4" onclick="klickeTagHeader(4)"></th>
-                    </tr>
-                </thead>
-                <tbody id="stundenRasterKoerper"></tbody>
-            </table>
-            <div id="lehrerKompaktContainer" style="display:none;"></div>
-        </div>
+        <table class="schedule-table" id="planWochenTabelle">
+            <thead>
+                <tr>
+                    <th class="hour-col" style="background: transparent; box-shadow: none; height: auto; min-height: 0; max-height: none;"></th>
+                    <th class="day-header" id="th_0" onclick="klickeTagHeader(0)"></th>
+                    <th class="day-header" id="th_1" onclick="klickeTagHeader(1)"></th>
+                    <th class="day-header" id="th_2" onclick="klickeTagHeader(2)"></th>
+                    <th class="day-header" id="th_3" onclick="klickeTagHeader(3)"></th>
+                    <th class="day-header" id="th_4" onclick="klickeTagHeader(4)"></th>
+                </tr>
+            </thead>
+            <tbody id="stundenRasterKoerper"></tbody>
+        </table>
+        <div id="lehrerKompaktContainer" style="display:none;"></div>
     </div>
 </div>
 
@@ -739,12 +758,21 @@
     var auswahlAlsFavoritModus = false;
     var aktiverFavoritSlotIndex = null;
 
-    var favoriten = JSON.parse(localStorage.getItem('vpmobil24_favoriten') || '[]');
+    var favoritenNachSchule = JSON.parse(localStorage.getItem('vpmobil24_favoriten_by_school') || 'null');
+    if (!favoritenNachSchule || typeof favoritenNachSchule !== 'object') {
+        var legacyFavs = JSON.parse(localStorage.getItem('vpmobil24_favoriten') || '[]');
+        favoritenNachSchule = { "1": Array.isArray(legacyFavs) ? legacyFavs : [], "2": [], "3": [] };
+    }
+    function getFavoritenFuerSchule(schuleId) {
+        var key = String(schuleId || aktiveSchuleId);
+        if (!Array.isArray(favoritenNachSchule[key])) favoritenNachSchule[key] = [];
+        return favoritenNachSchule[key];
+    }
+
     var aktuellerModus = 'klassen';
     var aktuellesObjekt = '';
     var schnelleWocheOffset = 0;
     var kompaktListenAnsicht = false;
-    var planZoom = parseFloat(localStorage.getItem('vplan25_plan_zoom') || '1') || 1;
     var frStundeAktuell = 1;
     var istEingeloggt = false;
     var istAdmin = false;
@@ -786,6 +814,33 @@
         { stunde: 8, start: "14:35", ende: "15:20" }
     ];
 
+    function getAktuelleMontagIso() {
+        var now = new Date();
+        var d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        var day = d.getDay();
+        var montag = new Date(d.getFullYear(), d.getMonth(), d.getDate() + ((day === 0 ? -6 : 1) - day));
+        return montag.getFullYear() + '-' + String(montag.getMonth() + 1).padStart(2, '0') + '-' + String(montag.getDate()).padStart(2, '0');
+    }
+
+    function ladeGespeicherteWocheOffsetFuerSchule(schuleId) {
+        var currentMonday = getAktuelleMontagIso();
+        var stored = JSON.parse(localStorage.getItem('vpmobil24_week_state') || '{}');
+        var entry = stored[String(schuleId)];
+        if (!entry || entry.anchorMonday !== currentMonday) {
+            stored[String(schuleId)] = { anchorMonday: currentMonday, offset: 0 };
+            localStorage.setItem('vpmobil24_week_state', JSON.stringify(stored));
+            return 0;
+        }
+        return parseInt(entry.offset || 0, 10) || 0;
+    }
+
+    function speichereWocheOffsetFuerSchule(schuleId, offset) {
+        var currentMonday = getAktuelleMontagIso();
+        var stored = JSON.parse(localStorage.getItem('vpmobil24_week_state') || '{}');
+        stored[String(schuleId)] = { anchorMonday: currentMonday, offset: offset };
+        localStorage.setItem('vpmobil24_week_state', JSON.stringify(stored));
+    }
+
     function logoSvgZuDataUrl() {
         var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="512" height="512">' +
             '<rect width="220" height="220" rx="44" fill="#ffffff"/>' +
@@ -802,19 +857,6 @@
     function initialisiereAppIconsUndManifest() {
         var headerImg = document.getElementById('headerLogoImg');
         if (headerImg) headerImg.src = logoSvgZuDataUrl();
-    }
-
-    function aenderePlanZoom(delta) {
-        planZoom = Math.min(2.2, Math.max(0.7, Math.round((planZoom + delta) * 100) / 100));
-        localStorage.setItem('vplan25_plan_zoom', String(planZoom));
-        wendePlanZoomAn();
-    }
-
-    function wendePlanZoomAn() {
-        var stage = document.getElementById('planZoomStage');
-        var label = document.getElementById('planZoomLabel');
-        if (stage) stage.style.transform = 'scale(' + planZoom + ')';
-        if (label) label.innerText = Math.round(planZoom * 100) + '%';
     }
 
     function setzeBlockAusfall(slotNum) {
@@ -862,6 +904,14 @@
         aktualisiereStartStatusZeilen();
     }
 
+    function formatRollenLabel(rolle) {
+        if (rolle === 'admin') return 'Admin';
+        if (rolle === 'sekretariat') return 'Sekretariat';
+        if (rolle === 'stundenplan') return 'Stundenplan';
+        if (rolle === 'schueler') return 'Schüler';
+        return 'Lehrer';
+    }
+
     function wendeZugangFuerSchuleAn(schuleId) {
         var zugang = schulZugaenge[String(schuleId)] || null;
         if (zugang && zugang.eingeloggt) {
@@ -874,15 +924,25 @@
         } else {
             istEingeloggt = false; istAdmin = false; istSekretariat = false; istStundenplanZugang = false; istSchueler = false;
         }
+        schnelleWocheOffset = ladeGespeicherteWocheOffsetFuerSchule(schuleId);
         aktualisiereSchulHeader();
         aktualisiereAdminStatusAnzeige();
     }
 
     function aktualisiereSchulHeader() {
+        document.body.classList.remove('school-theme-1', 'school-theme-2', 'school-theme-3');
+        document.body.classList.add('school-theme-' + aktiveSchuleId);
+
         var banner = document.getElementById('schulBannerText');
+        var roleEl = document.getElementById('schulRolleText');
         var einstNr = document.getElementById('einstAktiveSchuleNr');
+        var zugang = schulZugaenge[String(aktiveSchuleId)] || null;
         if (einstNr) einstNr.innerText = String(aktiveSchuleId);
         if (banner) banner.innerText = 'Schule ' + aktiveSchuleId;
+        if (roleEl) {
+            if (zugang && zugang.eingeloggt) roleEl.innerText = formatRollenLabel(zugang.rolle);
+            else roleEl.innerText = (aktiveSchuleId === 3) ? 'Schüler' : 'Lehrer';
+        }
         [1, 2, 3].forEach(function(id) {
             var btn = document.getElementById('schoolBtn' + id);
             if (!btn) return;
@@ -896,7 +956,7 @@
         if (aktiverScreen && aktiverScreen.id !== 'zugangsdatenScreen') vorherigerScreenId = aktiverScreen.id;
         var bestehender = schulZugaenge[String(schuleId)];
         document.getElementById('inputSchulnummer').value = bestehender ? bestehender.schulnr : '';
-        document.getElementById('inputBenutzer').value = bestehender ? bestehender.rolle : 'schueler';
+        document.getElementById('inputBenutzer').value = bestehender ? bestehender.rolle : (schuleId === 3 ? 'schueler' : 'lehrer');
         document.getElementById('inputPasswort').value = bestehender ? bestehender.passwort : '';
         zeigeScreen('zugangsdatenScreen');
     }
@@ -958,7 +1018,9 @@
         el.innerHTML = (sucheText ? '<div>' + sucheText + '</div>' : '') + downloadHtml;
     }
 
-    function speichereFavoritenLokal() { localStorage.setItem('vpmobil24_favoriten', JSON.stringify(favoriten)); }
+    function speichereFavoritenLokal() {
+        localStorage.setItem('vpmobil24_favoriten_by_school', JSON.stringify(favoritenNachSchule));
+    }
 
     function zeigeAppleInfoPopup(text) {
         document.getElementById('modalBoxContainer').style.display = 'none';
@@ -999,7 +1061,7 @@
         var typ = document.getElementById('entwurfTypSelect').value;
         var name = document.getElementById('entwurfObjektSelect').value;
         if (!name) return;
-        ladePlanAnsicht(name, typ, 0);
+        ladePlanAnsicht(name, typ, schnelleWocheOffset);
     }
 
     async function loescheEinzelnenEntwurfKey(planKey) {
@@ -1266,9 +1328,11 @@
         }
 
         if (aktuellesObjekt === alterName) aktuellesObjekt = neuName;
-        favoriten = favoriten.map(function(f) {
-            if (f.modus === typ && f.name === alterName) return { name: neuName, modus: f.modus };
-            return f;
+        Object.keys(favoritenNachSchule).forEach(function(sKey) {
+            favoritenNachSchule[sKey] = (favoritenNachSchule[sKey] || []).map(function(f) {
+                if (f.modus === typ && f.name === alterName) return { name: neuName, modus: f.modus };
+                return f;
+            });
         });
         speichereFavoritenLokal();
         sortiereListenUndSpeichereLokal();
@@ -1291,7 +1355,11 @@
             delete raumPasswoerter[name];
         }
 
-        favoriten = favoriten.filter(function(f) { return !(f.modus === typ && f.name === name); });
+        Object.keys(favoritenNachSchule).forEach(function(sKey) {
+            favoritenNachSchule[sKey] = (favoritenNachSchule[sKey] || []).filter(function(f) {
+                return !(f.modus === typ && f.name === name);
+            });
+        });
         speichereFavoritenLokal();
         if (aktuellesObjekt === name && aktuellerModus === typ) {
             aktuellesObjekt = '';
@@ -1401,7 +1469,8 @@
         if (!raster) return;
         raster.innerHTML = '';
 
-        var sichtbareFavs = favoriten.filter(function(f) {
+        var favsSchule = getFavoritenFuerSchule(aktiveSchuleId);
+        var sichtbareFavs = favsSchule.filter(function(f) {
             return !(istSchueler && f.modus !== 'klassen');
         });
 
@@ -1410,13 +1479,13 @@
             var tile = document.createElement('div');
 
             if (fav) {
-                var realIdx = favoriten.indexOf(fav);
+                var realIdx = favsSchule.indexOf(fav);
                 tile.className = 'fav-tile filled';
                 tile.innerHTML =
                     '<span class="fav-remove-x">&times;</span>' +
                     '<span class="fav-star">&#9734;</span>' +
                     '<span class="fav-label"></span>';
-                tile.querySelector('.fav-label').textContent = fav.name;
+                tile.querySelector('.fav-label').textContent = 'Plan ' + fav.name;
 
                 var removeBtn = tile.querySelector('.fav-remove-x');
                 removeBtn.addEventListener('click', (function(idx) {
@@ -1467,8 +1536,17 @@
         raster.appendChild(searchTile);
     }
 
-    function loescheFavoriten(index) { favoriten.splice(index, 1); speichereFavoritenLokal(); erstelleFavoritenRaster(); }
-    function oeffneFavoritAuswahl(slotIndex) { aktiverFavoritSlotIndex = slotIndex; zeigeAuswahl(istSchueler ? 'klassen' : aktuellerModus, true); }
+    function loescheFavoriten(index) {
+        var favsSchule = getFavoritenFuerSchule(aktiveSchuleId);
+        favsSchule.splice(index, 1);
+        speichereFavoritenLokal();
+        erstelleFavoritenRaster();
+    }
+
+    function oeffneFavoritAuswahl(slotIndex) {
+        aktiverFavoritSlotIndex = slotIndex;
+        zeigeAuswahl(istSchueler ? 'klassen' : aktuellerModus, true);
+    }
 
     function zeigeAuswahl(modus, alsFavorit) {
         if (!istEingeloggt) { oeffneZugangFuerSchule(aktiveSchuleId); return; }
@@ -1530,18 +1608,19 @@
     function waehleAuswahlEintrag(name, modus) {
         pruefeObjektZugriffUndAusfuehren(name, modus, function() {
             if (auswahlAlsFavoritModus) {
-                var idx = favoriten.findIndex(function(f) { return f.name === name && f.modus === modus; });
-                if (idx > -1) favoriten.splice(idx, 1);
+                var favsSchule = getFavoritenFuerSchule(aktiveSchuleId);
+                var idx = favsSchule.findIndex(function(f) { return f.name === name && f.modus === modus; });
+                if (idx > -1) favsSchule.splice(idx, 1);
                 else {
                     if (typeof aktiverFavoritSlotIndex === 'number' && aktiverFavoritSlotIndex >= 0 && aktiverFavoritSlotIndex < 5) {
-                        favoriten.splice(aktiverFavoritSlotIndex, 0, { name: name, modus: modus });
-                        if (favoriten.length > 5) favoriten.pop();
-                    } else favoriten.push({ name: name, modus: modus });
+                        favsSchule.splice(aktiverFavoritSlotIndex, 0, { name: name, modus: modus });
+                        if (favsSchule.length > 5) favsSchule.pop();
+                    } else favsSchule.push({ name: name, modus: modus });
                 }
                 speichereFavoritenLokal();
             }
             auswahlAlsFavoritModus = false; aktiverFavoritSlotIndex = null;
-            ladePlanAnsicht(name, modus, 0);
+            ladePlanAnsicht(name, modus, ladeGespeicherteWocheOffsetFuerSchule(aktiveSchuleId));
         });
     }
 
@@ -1550,12 +1629,16 @@
         if (istSchueler && modus !== 'klassen') return;
         pruefeObjektZugriffUndAusfuehren(name, modus, function() {
             aktuellesObjekt = name; aktuellerModus = modus || 'klassen'; aktualisiereSchulHeader();
-            schnelleWocheOffset = (typeof customOffset === 'number') ? customOffset : 0;
+            schnelleWocheOffset = (typeof customOffset === 'number') ? customOffset : ladeGespeicherteWocheOffsetFuerSchule(aktiveSchuleId);
             aktualisiereSucheZeitstempel(); zeigePlan();
         });
     }
 
-    function wocheWechseln(r) { schnelleWocheOffset += r; zeigePlan(); }
+    function wocheWechseln(r) {
+        schnelleWocheOffset += r;
+        speichereWocheOffsetFuerSchule(aktiveSchuleId, schnelleWocheOffset);
+        zeigePlan();
+    }
 
     function deaktiviereListenAnsicht() {
         if (!kompaktListenAnsicht) return;
@@ -1720,9 +1803,9 @@
 
     function zeigePlan() {
         if (!aktuellesObjekt) return;
+        schnelleWocheOffset = ladeGespeicherteWocheOffsetFuerSchule(aktiveSchuleId);
         document.getElementById('planObjektTitel').innerText = aktuellesObjekt;
         aktualisierePlanAktionsIcons();
-        wendePlanZoomAn();
         var wochenDaten = getWochenTageDaten(schnelleWocheOffset);
         document.getElementById('planWocheTitel').innerText = wochenDaten[0].titelDatum + " - " + wochenDaten[4].titelDatum + " " + wochenDaten[4].jahr + " (" + wochenDaten[0].wochenTyp + ")";
         var planKey = getKlassenPlanKey(), aktiverPlanDaten = istAdmin ? (draftPlaene[planKey] || publishedPlaene[planKey] || {}) : (publishedPlaene[planKey] || {});
@@ -2417,7 +2500,6 @@
 
     function starteApp() {
         initialisiereAppIconsUndManifest();
-        wendePlanZoomAn();
         sortiereListenUndSpeichereLokal();
         wendeZugangFuerSchuleAn(aktiveSchuleId);
         aktualisiereSucheZeitstempel();
@@ -2433,6 +2515,8 @@
             if (document.visibilityState === "visible") {
                 ladeDatenAusCloud(false);
                 aktualisiereStartStatusZeilen();
+                schnelleWocheOffset = ladeGespeicherteWocheOffsetFuerSchule(aktiveSchuleId);
+                if (document.getElementById('planScreen').classList.contains('active') && aktuellesObjekt) zeigePlan();
             } else {
                 leereDownloadAnzeigeBeimVerlassen();
             }
